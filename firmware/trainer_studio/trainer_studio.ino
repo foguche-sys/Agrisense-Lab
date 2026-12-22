@@ -4,9 +4,11 @@
   Board (Tools > Board): "XIAO_ESP32S3" for 2026 kits (standard Radio Board) or "Heltec WiFi LoRa 32(V3)".
 
   Pins (Trainer Board v2, FIELD I/O):         XIAO_ESP32S3 (2026)              Heltec V3 (first kits)
-    RS485 probe  MAX3485  TX                  D3 / GPIO4                       GPIO4
-                          RX (direct: 3.3 V)  D7 / GPIO44                      GPIO40
-                          DE/RE               D2 / GPIO3                       GPIO41
+    RS485 probe  MAX3485  TX                  D3 / GPIO4 -> module RX (DI)      GPIO4
+                          RX (direct: 3.3 V)  D7 / GPIO44 <- module TX (RO)     GPIO40
+                          DE/RE               D2 / GPIO3 -> module DE           GPIO41
+                 (21 Dec: the Lonely Binary module labels TX/RX from ITS side, so CROSS them as above.
+                  The 7-in-1 probes name A/B the other way: module A -> GX16 pin 4, module B -> pin 3.)
     Module bus (Wire)     SDA / SCL           D4 / D5 (GPIO5 / GPIO6)          GPIO5 / GPIO6
     STUDENT port (Wire1)  SDA / SCL           D0 / D1 (GPIO1 / GPIO2)          GPIO38 / GPIO39
     Screen                0.96" OLED 0x3C on the module bus                    (built-in screen not used)

@@ -12,8 +12,10 @@
   The same sketch runs field nodes A-D (set SEND_MODE to SEND_LORA). It picks the pins for the board you
   choose in Tools > Board:
     "XIAO_ESP32S3" (2026 kits: Seeed XIAO ESP32S3 + Wio-SX1262 on the standard Radio Board)
-       RS485 TX D3/GPIO4  RX D7/GPIO44  DE/RE D2/GPIO3   4800 baud, address 1
-       (deck: 5 V MAX485, RX through the 1k/2k divider; field nodes: 3.3 V MAX3485, RX straight)
+       RS485 TX D3/GPIO4 -> module RX (DI)   RX D7/GPIO44 <- module TX (RO)   DE/RE D2/GPIO3 -> module DE
+       4800 baud, address 1.  The RS485 module labels TX/RX from ITS side: CROSS them as above.
+       (deck: 5 V MAX485, module TX through the 1k/2k divider to D7; field nodes: 3.3 V MAX3485, straight)
+       Probe A/B (21 Dec): module/chip A -> GX16 pin 4, B -> pin 3 (the 7-in-1 probes name A/B the other way).
        Pod rail + screen  SDA D4/GPIO5  SCL D5/GPIO6 (3.3 V): AIR pod AHT20 0x38, LIGHT pod BH1750 0x23,
                           0.96" OLED 0x3C
        12 V monitor  D0/GPIO1 through 47k/10k divider (optional)  Button D1/GPIO2 to GND (or the XIAO's BOOT key)
