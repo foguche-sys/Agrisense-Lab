@@ -163,13 +163,22 @@ def test_trainer_pump_rules(client, app, db):
     i = ids(db)
     tok = login(client, "teacher")      # teachers may switch without unlocking
     s = lambda v: client.post(f"/api/studio/{i['t1']}/set", json={"feed": "agri03-team-1.pump", "value": v}, headers={"X-CSRF": tok})
-    # the demo pump went OFF moments ago -> resting
-    assert "resting" in s("ON").json["error"]
-    db.run("UPDATE datapoints SET created_at = '2020-01-01T00:00:00Z' WHERE value = 'OFF'")
-    db.commit()
+    key = device_key(app, "TR-DEM1")
+    # the demo pump has only ever reported OFF (never ran) -> no rest
     assert s("ON").json["ok"]
-    cmds = client.get("/api/v1/commands", headers={"X-Device-Key": device_key(app, "TR-DEM1")}).json["commands"]
+    cmds = client.get("/api/v1/commands", headers={"X-Device-Key": key}).json["commands"]
     assert cmds == ["SET,pump,ON,30"]
+    s("OFF")
+    # just switched off -> resting
+    assert "resting" in s("ON").json["error"]
+    # the real switch-off was long ago; the Trainer keeps re-reporting "OFF" every few seconds while idle.
+    # Those reports must not restart the 60 s rest (it never ended before this fix).
+    db.run("UPDATE datapoints SET created_at = '2020-01-01T00:00:00Z' WHERE value IN ('ON', 'OFF')")
+    db.commit()
+    for _ in range(3):
+        client.post("/api/v1/ingest", json={"feeds": {"pump": "OFF"}}, headers={"X-Device-Key": key})
+    assert s("ON").json["ok"]
+    client.get("/api/v1/commands", headers={"X-Device-Key": key})
     s("OFF")
     # tank low blocks the pump
     client.post("/api/v1/ingest", json={"feeds": {"tank": "LOW"}}, headers={"X-Device-Key": device_key(app, "TR-DEM1")})

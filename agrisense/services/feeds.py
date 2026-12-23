@@ -96,7 +96,13 @@ def history(db, feed_id, since=None, until=None, limit=5000):
 
 
 def last_off_at(db, feed_id):
-    return db.val("SELECT created_at FROM datapoints WHERE feed_id = ? AND value = 'OFF' ORDER BY created_at DESC LIMIT 1", feed_id)
+    """When the output last switched ON -> OFF. A Trainer re-reports "OFF" every few seconds while idle;
+    counting those as fresh switch-offs kept the pump's 60 s rest from ever ending."""
+    on = last_on_at(db, feed_id)
+    if not on:
+        return None
+    return db.val("SELECT created_at FROM datapoints WHERE feed_id = ? AND value = 'OFF' AND created_at >= ? "
+                  "ORDER BY created_at ASC LIMIT 1", feed_id, on)
 
 
 def last_on_at(db, feed_id):
