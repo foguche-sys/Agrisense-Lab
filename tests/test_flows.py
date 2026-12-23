@@ -476,3 +476,14 @@ def test_grow_light_dims_and_clamps(client, app, db):
     assert s("ON")["value"] == "100" and s("OFF")["value"] == "0"
     cmds = client.get("/api/v1/commands", headers={"X-Device-Key": device_key(app, "TR-DEM1")}).json["commands"]
     assert cmds == ["SET,growlight,100", "SET,growlight,40", "SET,growlight,100", "SET,growlight,0"]
+
+
+def test_toggle_on_off_works_on_number_outputs(client, app, db):
+    """A dashboard toggle sends ON/OFF; motor, LED bar and vent take numbers (was: 'could not convert string to float')."""
+    i = ids(db)
+    tok = login(client, "teacher")
+    s = lambda comp, v: client.post(f"/api/studio/{i['t1']}/set", json={"feed": f"agri03-team-1.{comp}", "value": v}, headers={"X-CSRF": tok}).json
+    assert s("motor", "ON")["value"] == "100" and s("motor", "OFF")["value"] == "0"
+    assert s("ledbar", "ON")["value"] == "10" and s("ledbar", "OFF")["value"] == "0"
+    assert s("vent", "ON")["value"] == "90" and s("vent", "OFF")["value"] == "0"
+    assert s("motor", "-40")["value"] == "-40"       # sliders still send numbers

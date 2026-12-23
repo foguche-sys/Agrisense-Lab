@@ -169,6 +169,8 @@ def set_output(db, team, comp, value, actor_id=None, memberships=None, by_action
         if off and off > ago(seconds=TRAINER_PUMP_REST):
             wait = TRAINER_PUMP_REST - int(parse_ts(now()).timestamp() - parse_ts(off).timestamp())
             raise SafetyError(f"The pump is resting. Try again in {max(wait, 1)} s.")
+    if comp in ("vent", "ledbar", "motor") and value.upper() in ("ON", "OFF"):   # a dashboard toggle sends ON/OFF
+        value = {"vent": "90", "ledbar": "10", "motor": "100"}[comp] if value.upper() == "ON" else "0"
     if comp == "vent":
         v = max(0, min(180, int(float(value))))
         value = str(v)

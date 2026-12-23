@@ -122,7 +122,8 @@
       var s = state[b.dataset.feed] || {}, v = s.value, type = b.dataset.type;
       var at = $(".block-at", b); if (at) at.textContent = (s.simulated ? "simulated · " : "") + ago(s.at);
       if (type === "toggle") {
-        var sw = $(".switch", b), on = String(v).toUpperCase() === "ON";
+        var u = String(v).toUpperCase(), num = parseFloat(v);
+        var sw = $(".switch", b), on = u === "ON" || (!isNaN(num) && num !== 0);   // grow light 100, motor -50, LED bar 10 = on
         if (!sw.dataset.busy) sw.setAttribute("aria-checked", on ? "true" : "false");
         $(".toggle-state", b).textContent = v ? String(v).toUpperCase() : "OFF";
       } else if (type === "slider") {
