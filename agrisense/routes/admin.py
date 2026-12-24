@@ -140,22 +140,29 @@ def edit_class(cid):
                          tray_id=trays[n % len(trays)]["id"] if trays else None)
             msg += f" Added {i} team{'s' if i != 1 else ''}."
         elif want < len(teams):
-            # Only empty teams go: no students, no Trainer, nothing saved. Others stay, and we say which.
+            # Only unused teams go (no students, no Trainer, no readings, requests, notes or rules), last first.
+            # Its empty feeds and dashboards go with it. The first `want` teams are never touched.
             removed, kept = 0, []
-            for t in reversed(teams):
-                if len(teams) - removed <= want:
-                    break
-                used = any(d.val(f"SELECT COUNT(*) FROM {tb} WHERE team_id = ?", t["id"]) for tb in
-                           ("memberships", "devices", "feeds", "pump_requests", "observations", "dashboards", "actions", "journals"))
+            for t in reversed(teams[want:]):
+                used = [why for why, sql in (
+                    ("students", "SELECT COUNT(*) FROM memberships WHERE team_id = ?"),
+                    ("a Trainer", "SELECT COUNT(*) FROM devices WHERE team_id = ?"),
+                    ("readings", "SELECT COUNT(*) FROM datapoints dp JOIN feeds f ON f.id = dp.feed_id WHERE f.team_id = ?"),
+                    ("pump requests", "SELECT COUNT(*) FROM pump_requests WHERE team_id = ?"),
+                    ("observations", "SELECT COUNT(*) FROM observations WHERE team_id = ?"),
+                    ("rules", "SELECT COUNT(*) FROM actions WHERE team_id = ?"),
+                    ("journals", "SELECT COUNT(*) FROM journals WHERE team_id = ?")) if d.val(sql, t["id"])]
                 if used:
-                    kept.append(t["name"])
+                    kept.append(f"{t['name']} ({', '.join(used)})")
                     continue
+                d.run("DELETE FROM feeds WHERE team_id = ?", t["id"])
+                d.run("DELETE FROM dashboards WHERE team_id = ?", t["id"])
                 d.run("DELETE FROM teams WHERE id = ?", t["id"])
                 removed += 1
             if removed:
-                msg += f" Removed {removed} empty team{'s' if removed != 1 else ''}."
-            if len(teams) - removed > want:
-                msg += f" Kept {', '.join(reversed(kept))}: they have students, a Trainer or saved data. Move those first."
+                msg += f" Removed {removed} unused team{'s' if removed != 1 else ''}."
+            if kept:
+                msg += f" Kept {'; '.join(reversed(kept))}. Move or clear those first if you want them gone."
     log(d, "class.edit", jdump({"name": name, "kit_id": kit_id, "teams": f.get("teams")}), school_id=school["id"])
     ok(msg)
     return back
