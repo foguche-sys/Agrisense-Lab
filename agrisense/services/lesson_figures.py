@@ -65,6 +65,18 @@ F = {
     "states": (L + "state_machine.png", "The safe watering program's two states"),
     "api": (L + "api_flow.png", "Talking to the cloud API: POST to send, GET to read, with the team key"),
     "careers": (L + "careers.png", "Six precision agriculture careers and what they do"),
+    # how it works inside (labelled science diagrams)
+    "how_relay": (L + "how_relay.png", "How a relay works: a tiny signal makes the coil a magnet, the arm clicks over and 12 V reaches the load"),
+    "how_hbridge": (L + "how_hbridge.png", "How the motor driver (H-bridge) reverses a motor: closing opposite switches flips + and −"),
+    "how_pwm": (L + "how_pwm.png", "How PWM sets brightness and speed: 12 V switched on and off fast; the % of time ON sets the average"),
+    "how_servo": (L + "how_servo.png", "How a servo knows its angle: a 1 to 2 ms pulse every 20 ms sets 0 to 180 degrees"),
+    "how_polyfuse": (L + "how_polyfuse.png", "How a polyfuse protects a post: it heats and cuts the current on overload, then resets when cool"),
+    "how_i2c": (L + "how_i2c.png", "How the I2C bus works: two shared wires and an address for every chip"),
+    "how_rs485": (L + "how_rs485.png", "How RS485 beats noise: each bit is the difference between wires A and B"),
+    "how_adc": (L + "how_adc.png", "How the ADS1115 turns a smooth voltage into numbers, and volts into kPa"),
+    "how_pressure": (L + "how_pressure.png", "How the pressure sensor works: water bends a diaphragm and the sensor turns the bend into volts"),
+    "how_float": (L + "how_float.png", "How the float switch works: a magnet in the float closes a reed switch when the tank is full"),
+    "how_soilprobe": (L + "how_soilprobe.png", "How the soil probe senses water: water holds an electric field 20 times better than soil"),
     # website screenshots
     "web_dashboard": (L + "web_dashboard.jpg", "A team dashboard on the AgriSense website (screenshot)"),
     "web_rules": (L + "web_rules.jpg", "The Rules page: your rules on the left, ready-made rules on the right (screenshot)"),
@@ -107,3 +119,9 @@ BY_LESSON = {
 
 def figures(code):
     return [F[k] for k in BY_LESSON.get(code, []) if k in F]
+
+
+# Science of the hidden parts: placed right after each lesson's first two pictures.
+for _c, _ks in {'0.2': ['how_polyfuse'], '0.3': ['how_i2c', 'how_rs485', 'how_adc'], '0.4': ['how_soilprobe', 'how_rs485', 'how_adc', 'how_pressure', 'how_float', 'how_i2c'], '0.5': ['how_relay', 'how_hbridge', 'how_pwm', 'how_servo'], '0.6': ['how_float', 'how_pressure'], '1.2': ['how_soilprobe'], '1.3': ['how_relay', 'how_pressure', 'how_float'], '1.6': ['how_rs485', 'how_soilprobe'], '3.2': ['how_pwm'], '3.3': ['how_relay', 'how_servo'], '3.4': ['how_adc'], '3.5': ['how_hbridge', 'how_pwm'], '3.6': ['how_pressure'], '6.1': [], '7.1': ['how_i2c']}.items():
+    _cur = BY_LESSON.setdefault(_c, [])
+    BY_LESSON[_c] = _cur[:2] + [k for k in _ks if k not in _cur] + _cur[2:]
