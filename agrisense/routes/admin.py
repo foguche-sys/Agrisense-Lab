@@ -39,7 +39,7 @@ def overview():
     d = db()
     sid = school["id"]
     stats = {
-        "classes": d.val("SELECT COUNT(*) AS n FROM classes WHERE school_id = ?", sid),
+        "classes": d.val("SELECT COUNT(*) AS n FROM classes WHERE school_id = ? AND archived_at IS NULL", sid),
         "students": d.val("SELECT COUNT(*) AS n FROM memberships m JOIN classes c ON c.id = m.class_id WHERE c.school_id = ? AND m.role = 'student'", sid),
         "teachers": d.val("SELECT COUNT(DISTINCT m.user_id) AS n FROM memberships m JOIN classes c ON c.id = m.class_id WHERE c.school_id = ? AND m.role IN ('teacher','co_teacher')", sid),
         "devices": d.val("SELECT COUNT(*) AS n FROM devices WHERE school_id = ? AND status != 'retired'", sid),
@@ -47,7 +47,7 @@ def overview():
     }
     alerts = d.q("SELECT * FROM alerts WHERE school_id = ? AND resolved_at IS NULL ORDER BY created_at DESC LIMIT 10", sid)
     kits = d.q("SELECT * FROM kits WHERE school_id = ? ORDER BY name", sid)
-    classes = d.q("SELECT c.*, k.name AS kit_name FROM classes c LEFT JOIN kits k ON k.id = c.kit_id WHERE c.school_id = ? ORDER BY c.name", sid)
+    classes = d.q("SELECT c.*, k.name AS kit_name FROM classes c LEFT JOIN kits k ON k.id = c.kit_id WHERE c.school_id = ? AND c.archived_at IS NULL ORDER BY c.name", sid)
     schools = [d.one("SELECT id, name FROM schools WHERE id = ?", i) for i in ids]
     sub = d.one("SELECT s.*, p.name AS plan FROM subscriptions s JOIN plans p ON p.id = s.plan_id WHERE s.org_id = ? ORDER BY s.created_at DESC", school["org_id"])
     dpa = d.one("SELECT * FROM privacy_agreements WHERE org_id = ?", school["org_id"])

@@ -30,7 +30,7 @@
     <td colspan="1"><form method="post" id="cf-{{ c.id }}" action="{{ url_for('admin.edit_class', cid=c.id, school=school.id) }}">{{ csrf() }}<input type="hidden" name="do" value="edit">
       <input name="name" value="{{ c.name }}" aria-label="Name of {{ c.code }}" style="min-width:180px"></form></td>
     <td><code>{{ c.code }}</code></td>
-    <td><select name="kit_id" form="cf-{{ c.id }}" aria-label="Kit of {{ c.code }}" style="width:auto"><option value="">No kit (simulated data)</option>{% for k in kits %}<option value="{{ k.id }}" {{ 'selected' if c.kit_id == k.id }}>{{ k.name }}</option>{% endfor %}</select></td>
+    <td><select name="kit_id" form="cf-{{ c.id }}" autocomplete="off" aria-label="Kit of {{ c.code }}" style="width:auto"><option value="">No kit (simulated data)</option>{% for k in kits %}<option value="{{ k.id }}" {{ 'selected' if c.kit_id == k.id }}>{{ k.name }}</option>{% endfor %}</select></td>
     <td>{{ c.n_teams }}</td>
     <td><button class="btn small" form="cf-{{ c.id }}">Save</button>
       <form class="inline" method="post" action="{{ url_for('admin.edit_class', cid=c.id, school=school.id) }}" data-confirm="Archive {{ c.name }} ({{ c.code }})? It disappears from lists and students can't sign in to it. You can restore it later.">{{ csrf() }}<input type="hidden" name="do" value="archive"><button class="btn small">Archive</button></form></td>
