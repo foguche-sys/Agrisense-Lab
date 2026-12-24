@@ -773,7 +773,7 @@ LABS["0.9"] = {
               "Your teacher installs it; students never change it. The Build Deck's XIAO runs build_deck_node: it sends tray E's readings. "
               "The UNO R4 WiFi is YOURS: you write and upload code to it in lessons 1.10 and 6.1 to 6.8.",
               "THE LIBRARY. AgriSenseStudent is ready-made code that lets your UNO talk to the Trainer through the Qwiic cable with simple commands. "
-              "It also contains every program for this course as examples: ReadSoil, LedFace and AskForWater (lesson 1.10) and Lesson6_1 to Lesson6_8 (Unit 6)."],
+              "It also contains every program for this course as examples: ReadSoil, LedFace and AskForWater (lesson 1.10), Lesson6_1 to Lesson6_8 (Unit 6) and Lesson7_3 to Lesson7_5 (Unit 7, IoT)."],
     "parts": [
         ("trainer.begin()", "In setup()", "Starts talking to the Trainer", "Call once"),
         ("trainer.update()", "In loop()", "Gets fresh readings; false if no answer", "if (trainer.update()) { ... }"),
@@ -797,8 +797,8 @@ LABS["0.9"] = {
          "do": ["Click Download the student code library on this page and save AgriSenseStudent.zip.",
                 "Arduino IDE: Sketch > Include Library > Add .ZIP Library, choose the zip. Cloud Editor: Libraries > Import, choose the zip.",
                 "Open File > Examples > AgriSenseStudent. Count the examples."],
-         "see": "11 examples: AskForWater, LedFace, ReadSoil and Lesson6_1 to Lesson6_8.", "fix": ["Examples missing: close and reopen the editor after adding the library."],
-         "check": "You can see all 11 examples."},
+         "see": "14 examples: AskForWater, LedFace, ReadSoil, Lesson6_1 to Lesson6_8 and Lesson7_3 to Lesson7_5.", "fix": ["Examples missing: close and reopen the editor after adding the library."],
+         "check": "You can see all 14 examples."},
         {"title": "Run your first example", "why": "A working example proves the whole chain: computer, UNO, cable and Trainer.",
          "do": ["Open File > Examples > AgriSenseStudent > ReadSoil. Plug the Qwiic cable into STUDENT QWIIC.",
                 "Click Upload. Open the Serial Monitor at 115200 baud."],
@@ -823,7 +823,7 @@ GUIDES["0.9"] = {
     "before": ["Install the Arduino IDE (or set up Cloud Editor accounts) and the UNO R4 board package on every computer.",
                "Download AgriSenseStudent.zip from this page and test adding it on one computer.", "Trainer running trainer_studio and online."],
     "plan": [(5, "Which code runs where."), (10, "Set up the editor."), (10, "Add the library."), (15, "Run ReadSoil."), (5, "Cheat sheet.")],
-    "expect": ["11 examples after adding the library.", "ReadSoil values match Our tray within about 1 %."],
+    "expect": ["14 examples after adding the library.", "ReadSoil values match Our tray within about 1 %."],
     "answers": ["It runs the safety rules and talks to the website; a mistake could disable the pump interlocks, so only the teacher installs it.",
                 "All the details of talking to the Trainer over the Qwiic cable; students use simple commands instead.",
                 "trainer.probeOk()."],

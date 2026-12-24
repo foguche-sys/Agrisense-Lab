@@ -138,8 +138,17 @@ MAP.update({
     "6.5": dict(ngss=[("MS-LS1-5", "supports")], sep=[5], ccc=[2, 3], csta=["3A-AP-13", "2-AP-12"], afnr=["PS.02.01"]),
     "6.6": dict(ngss=[("HS-ESS3-4", "supports")], sep=[3, 4], ccc=[1], csta=["2-DA-08", "3A-DA-11"], afnr=["PST.05.01"]),
     "6.7": dict(ngss=[("HS-ETS1-3", "primary")], sep=[2, 6], ccc=[4, 7], csta=["3A-AP-16", "2-AP-17", "3A-AP-13"], afnr=["PST.05.02", "ESS.03.03"]),
+    "7.1": dict(ngss=[("HS-ETS1-2", "supports")], sep=[2, 8], ccc=[4], csta=["2-CS-02", "3A-IC-24"], afnr=["PST.05.02"]),
+    "7.2": dict(ngss=[("HS-ETS1-2", "supports")], sep=[8], ccc=[4], csta=["3B-DA-06", "2-DA-08"], afnr=["PST.05.01"]),
+    "7.3": dict(ngss=[("HS-ETS1-2", "primary")], sep=[3, 5, 8], ccc=[4], csta=["2-CS-02", "3A-AP-16", "2-DA-08"], afnr=["PST.05.02", "PS.02.01"]),
+    "7.4": dict(ngss=[("HS-ETS1-3", "supports")], sep=[2, 6], ccc=[4, 7], csta=["3A-AP-16", "2-AP-17"], afnr=["PST.05.02"]),
+    "7.5": dict(ngss=[("HS-ETS1-3", "supports")], sep=[3, 4], ccc=[3], csta=["2-DA-08", "3B-DA-06"], afnr=["PST.05.01", "PST.05.03"]),
+    "7.6": dict(ngss=[("HS-ETS1-3", "supports")], sep=[7], ccc=[2], csta=["3A-IC-24", "3B-IC-25"], afnr=["PST.05.02"]),
     "6.8": dict(ngss=[("HS-ETS1-2", "primary"), ("HS-ETS1-3", "primary")], sep=[1, 6, 8], ccc=[4], csta=["3A-AP-16", "3A-AP-13", "2-AP-17"], afnr=["PST.05.02"]),
 })
+
+from .catalog import LESSONS as _LESSONS  # noqa: E402  keep MAP in lesson order
+MAP = {c: MAP[c] for c, *_ in _LESSONS if c in MAP}
 
 
 def short_codes(code):

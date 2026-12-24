@@ -484,8 +484,9 @@ GUIDES = {
 from .lab_unit0 import GUIDES as _U0  # noqa: E402
 from .lab_unit5 import GUIDES as _U5  # noqa: E402
 from .lab_unit6 import GUIDES as _U6  # noqa: E402
+from .lab_unit7 import GUIDES as _U7  # noqa: E402
 from .catalog import LESSONS as _ORDER  # noqa: E402
-_ALL = {**_U0, **GUIDES, **_U5, **_U6}
+_ALL = {**_U0, **GUIDES, **_U5, **_U6, **_U7}
 GUIDES = {c: _ALL[c] for c, *_ in _ORDER if c in _ALL}
 
 

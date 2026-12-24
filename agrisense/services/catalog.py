@@ -120,6 +120,19 @@ LESSONS = [
      "2 × 45 min", "r4", "", ["Set your numbers", "Upload the code", "Locked, then unlocked", "Check the result"]),
     ("6.8", "Capstone: Farm Monitor", "lab", "Start from the Farm Monitor code, add two features for a real user, test them and present your design.",
      "2 × 45 min", "r4", "", ["Upload the code", "Choose your features", "Build and test", "Present"]),
+    # Unit 7: the Internet of Things on the farm (devices, networks, cloud API, apps, security)
+    ("7.1", "What is IoT? Your kit in four layers", "activity", "Find every device, network, cloud service and app in the kit and trace how one reading becomes one action.",
+     "45 min", "kit", "", ["Find the things", "Name the networks", "Explore the cloud", "Draw the four layers"]),
+    ("7.2", "Feeds, keys and the cloud API", "lab", "Make a custom feed, make a team key and read your feeds as JSON through the API.",
+     "45 min", "data", "", ["Make a custom feed", "Make the team key", "Read the JSON", "Call the API from a browser"]),
+    ("7.3", "Send your own data to the cloud", "lab", "Turn the UNO R4 into an IoT sensor: work out VPD and post it to your own feed over Wi-Fi every minute, then chart it and add an alert.",
+     "2 × 45 min", "r4", "", ["Make the vpd feed", "Upload the code", "Chart it", "Add an alert"]),
+    ("7.4", "Control from the cloud", "lab", "Make the UNO read its set point from a cloud feed, change it from the website while it runs, and test the fail-safe.",
+     "45 min", "r4", "", ["Make the set-point feed", "Upload the code", "Change it from the cloud", "Test the fail-safe"]),
+    ("7.5", "How far does Wi-Fi reach? Wi-Fi vs LoRa", "lab", "Walk-test Wi-Fi signal strength with the UNO, graph it, and decide when a farm needs LoRa radio instead.",
+     "45 min", "r4", "", ["Upload the code", "Walk test", "Graph", "Wi-Fi or LoRa?"]),
+    ("7.6", "Keep the connected farm safe", "activity", "List IoT risks, revoke and replace a key, match risks to protections and write a farm security checklist.",
+     "45 min", "data", "", ["Spot the risks", "Revoke and replace a key", "Match risks to protections", "Write the farm checklist"]),
 ]
 
 KIT_NOTE = {  # what the optional Field add-on changes; every lesson runs on the Starter kit (or the Virtual plan, in simulation)

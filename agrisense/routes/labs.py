@@ -16,6 +16,8 @@ TOOLS = {  # where the work happens for each lab: (endpoint, label)
     "3.7": ("studio.dashboards", "Open the Field Studio"), "5.3": ("student.tray", "Open our tray"), "5.4": ("student.tray", "Open our tray"),
     "5.5": ("data.explorer", "Open the data"), "5.6": ("student.tray", "Open our tray"), "5.7": ("ai.zones", "Open AI Lab zones"), "5.8": ("data.explorer", "Open the data"),
     "6.2": ("student.tray", "Open our tray"),
+    "7.1": ("studio.feeds", "Open the feeds"), "7.2": ("studio.code", "Open API & keys"), "7.3": ("studio.feeds", "Open the feeds"),
+    "7.4": ("studio.feeds", "Open the feeds"), "7.6": ("studio.code", "Open API & keys"),
     "1.1": ("student.tray", "Open our tray"), "1.2": ("student.tray", "Open our tray"), "1.3": ("studio.dashboards", "Open the Field Studio"),
     "1.4": ("student.tray", "Open our tray"), "1.5": ("student.tray", "Open our tray"), "1.6": ("student.tray", "Open our tray"),
     "1.7": ("data.explorer", "Open the data"), "1.8": ("studio.dashboards", "Open the Field Studio"), "1.9": ("studio.dashboards", "Open the Field Studio"),
