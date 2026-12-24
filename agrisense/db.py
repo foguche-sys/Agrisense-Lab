@@ -75,6 +75,7 @@ class Database:
         ("orgs", "approved", "INTEGER NOT NULL DEFAULT 1"),
         ("orgs", "approved_at", "TEXT"),
         ("classes", "sim_auto_approve", "INTEGER NOT NULL DEFAULT 0"),
+        ("classes", "archived_at", "TEXT"),
     ]
 
     def init_schema(self):

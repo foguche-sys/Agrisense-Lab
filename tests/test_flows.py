@@ -496,3 +496,28 @@ def test_toggle_on_off_works_on_number_outputs(client, app, db):
     assert s("ledbar", "ON")["value"] == "10" and s("ledbar", "OFF")["value"] == "0"
     assert s("vent", "ON")["value"] == "90" and s("vent", "OFF")["value"] == "0"
     assert s("motor", "-40")["value"] == "-40"       # sliders still send numbers
+
+
+def test_class_rename_change_kit_archive_restore(client, db):
+    i = ids(db)
+    tok = login(client, "admin")
+    client.post(f"/admin/kits?school={i['school']}", data={"_csrf": tok, "name": "Soil bench 2"})
+    kit2 = db.val("SELECT id FROM kits WHERE name = 'Soil bench 2'")
+    letter = lambda team_id: db.val("SELECT tr.letter FROM teams t JOIN trays tr ON tr.id = t.tray_id WHERE t.id = ?", team_id)
+    before = letter(i["t1"])
+    r = client.post(f"/admin/classes/{i['cls']}?school={i['school']}", data={"_csrf": tok, "do": "edit", "name": "Period 3 (bench 2)", "kit_id": kit2})
+    assert r.status_code == 302
+    assert db.val("SELECT kit_id FROM classes WHERE id = ?", i["cls"]) == kit2
+    assert db.val("SELECT name FROM classes WHERE id = ?", i["cls"]) == "Period 3 (bench 2)"
+    assert letter(i["t1"]) == before                                      # same tray letter, new kit
+    assert db.val("SELECT tr.kit_id FROM teams t JOIN trays tr ON tr.id = t.tray_id WHERE t.id = ?", i["t1"]) == kit2
+    # archive: hidden from the class list and the roles table, students can't sign in, nothing deleted
+    client.post(f"/admin/classes/{i['cls']}?school={i['school']}", data={"_csrf": tok, "do": "archive"})
+    html = client.get(f"/admin/people?school={i['school']}").get_data(as_text=True)
+    assert "Restore" in html
+    assert db.val("SELECT COUNT(*) AS n FROM teams WHERE class_id = ?", i["cls"]) > 0
+    from agrisense.rbac import classes_for
+    teacher_ms = db.q("SELECT * FROM memberships WHERE class_id = ? AND role = 'teacher'", i["cls"])
+    assert i["cls"] not in [c["id"] if isinstance(c, dict) else c for c in (classes_for(db, teacher_ms) or [])]
+    client.post(f"/admin/classes/{i['cls']}?school={i['school']}", data={"_csrf": tok, "do": "restore"})
+    assert db.val("SELECT archived_at FROM classes WHERE id = ?", i["cls"]) is None

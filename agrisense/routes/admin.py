@@ -67,18 +67,64 @@ def people():
     need("people.manage", school_id=school["id"])
     d = db()
     sid = school["id"]
-    classes = d.q("SELECT * FROM classes WHERE school_id = ? ORDER BY name", sid)
+    classes = d.q("""SELECT c.*, k.name AS kit_name, (SELECT COUNT(*) FROM teams t WHERE t.class_id = c.id) AS n_teams
+                     FROM classes c LEFT JOIN kits k ON k.id = c.kit_id WHERE c.school_id = ? AND c.archived_at IS NULL ORDER BY c.name""", sid)
+    archived = d.q("SELECT * FROM classes WHERE school_id = ? AND archived_at IS NOT NULL ORDER BY name", sid)
     staff = d.q("""SELECT u.id, u.name, u.email, u.last_login, m.role, m.id AS mid, m.class_id, m.expires_at, c.name AS class_name
                    FROM memberships m JOIN users u ON u.id = m.user_id LEFT JOIN classes c ON c.id = m.class_id
-                   WHERE (m.school_id = ? OR c.school_id = ?) AND m.role != 'student' ORDER BY u.name""", sid, sid)
+                   WHERE (m.school_id = ? OR c.school_id = ?) AND m.role != 'student' AND c.archived_at IS NULL ORDER BY u.name""", sid, sid)
     students = d.q("""SELECT u.id, u.name, u.last_login, c.name AS class_name, t.name AS team FROM memberships m
                       JOIN users u ON u.id = m.user_id JOIN classes c ON c.id = m.class_id LEFT JOIN teams t ON t.id = m.team_id
                       WHERE c.school_id = ? AND m.role = 'student' ORDER BY c.name, u.name""", sid)
     kits = d.q("SELECT * FROM kits WHERE school_id = ?", sid)
     mine = {m["role"] for m in g.memberships}
     assignable = sorted({r for role in mine for r in ASSIGNABLE_BY.get(role, set())} - {"student", "owner", "ops", "support", "finance", "content", "sales"})
-    return render_template("admin/people.html", school=school, classes=classes, staff=staff, students=students, kits=kits,
+    return render_template("admin/people.html", school=school, classes=classes, archived=archived, staff=staff, students=students, kits=kits,
                            assignable=assignable)
+
+
+@bp.route("/classes/<cid>", methods=["POST"])
+def edit_class(cid):
+    """Rename a class, move it to another kit (teams keep their tray letter), archive or restore it."""
+    school, _ = pick_school()
+    need("classes.manage", school_id=school["id"])
+    d = db()
+    cls = d.one("SELECT * FROM classes WHERE id = ? AND school_id = ?", cid, school["id"])
+    if not cls:
+        abort(404)
+    f = request.form
+    act = f.get("do")
+    back = redirect(url_for("admin.people", school=school["id"]))
+    if act == "archive":
+        d.update("classes", cid, archived_at=now())
+        log(d, "class.archive", cls["name"], school_id=school["id"])
+        ok(f"{cls['name']} ({cls['code']}) is archived. Nothing was deleted: restore it at the bottom of this page.")
+        return back
+    if act == "restore":
+        d.update("classes", cid, archived_at=None)
+        log(d, "class.restore", cls["name"], school_id=school["id"])
+        ok(f"{cls['name']} ({cls['code']}) is back.")
+        return back
+    name = (f.get("name") or "").strip()[:120] or cls["name"]
+    kit_id = f.get("kit_id") or None
+    if kit_id and not d.val("SELECT id FROM kits WHERE id = ? AND school_id = ?", kit_id, school["id"]):
+        abort(400)
+    cols = {"name": name}
+    if kit_id != cls["kit_id"]:
+        cols["kit_id"] = kit_id
+        cols["sim_enabled"] = 0 if kit_id else 1
+        new_trays = d.q("SELECT * FROM trays WHERE kit_id = ? ORDER BY letter", kit_id) if kit_id else []
+        by_letter = {t["letter"]: t for t in new_trays}
+        for i, team in enumerate(d.q("SELECT * FROM teams WHERE class_id = ? ORDER BY name", cid)):
+            old = d.one("SELECT letter FROM trays WHERE id = ?", team["tray_id"]) if team["tray_id"] else None
+            tray = by_letter.get(old["letter"]) if old else None
+            if not tray and new_trays:
+                tray = new_trays[i % len(new_trays)]
+            d.update("teams", team["id"], tray_id=tray["id"] if tray else None)
+    d.update("classes", cid, **cols)
+    log(d, "class.edit", jdump({"name": name, "kit_id": kit_id}), school_id=school["id"])
+    ok(f"{name} saved." + (" Teams kept their tray letters on the new kit." if "kit_id" in cols and kit_id else ""))
+    return back
 
 
 @bp.route("/classes", methods=["POST"])

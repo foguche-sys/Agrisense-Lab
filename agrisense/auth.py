@@ -193,7 +193,7 @@ def check_staff_login(email, password):
 def check_student_login(class_code, user_id, pics):
     db = get_db()
     cls = db.one("SELECT * FROM classes WHERE code = ?", (class_code or "").upper().strip())
-    if not cls:
+    if not cls or cls.get("archived_at"):
         return None, "wrong"
     m = db.one("SELECT * FROM memberships WHERE user_id = ? AND class_id = ? AND role = 'student'", user_id, cls["id"])
     if not m:

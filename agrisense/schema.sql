@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS classes (
   sim_speed INTEGER NOT NULL DEFAULT 60, -- simulated minutes per real minute
   pump_requests_allowed INTEGER NOT NULL DEFAULT 1,
   controls_unlocked_until TEXT,          -- IoT Studio outputs usable until this time
+  archived_at TEXT,                      -- set when a school archives the class (hidden, nothing deleted)
   created_at TEXT NOT NULL
 );
 

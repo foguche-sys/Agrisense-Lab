@@ -189,6 +189,8 @@ def classes_for(db, memberships):
             ids += [r["id"] for r in db.q("SELECT id FROM classes WHERE school_id = ? ORDER BY name", m["school_id"])]
         elif m["role"] == "client_admin" and m["org_id"]:
             ids += [r["id"] for r in db.q("SELECT c.id FROM classes c JOIN schools s ON s.id = c.school_id WHERE s.org_id = ? ORDER BY c.name", m["org_id"])]
+    archived = {r["id"] for r in db.q("SELECT id FROM classes WHERE archived_at IS NOT NULL")} if ids else set()
+    ids = [i for i in ids if i not in archived]
     seen, out = set(), []
     for i in ids:
         if i not in seen:
