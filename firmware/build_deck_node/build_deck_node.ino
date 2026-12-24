@@ -42,7 +42,7 @@
 #include "agrisense_radio.h"
 #endif
 
-#define FW_VERSION "deck-1.1.1"
+#define FW_VERSION "deck-1.1.2"
 #define RS485_TX 4
 #define POD_SDA 5
 #define POD_SCL 6
@@ -124,7 +124,7 @@ void draw() {
 
 #if SEND_MODE == SEND_WIFI
 void sendReading() {
-  if (WiFi.status() != WL_CONNECTED) { sendStatus = "no Wi-Fi"; return; }
+  if (WiFi.status() != WL_CONNECTED) { sendStatus = "no Wi-Fi"; Serial.println("[send] no Wi-Fi"); return; }
   JsonDocument doc;
   doc["firmware"] = FW_VERSION; doc["rssi"] = WiFi.RSSI();
   if (supplyV > 1) doc["supply_v"] = supplyV;
@@ -138,6 +138,10 @@ void sendReading() {
   http.setTimeout(5000);
   int code = http.POST(body);
   sendStatus = code == 200 ? "sent" : "HTTP " + String(code);
+  // What happened, for the Serial Monitor (115200): what we sent and what the website answered
+  Serial.printf("[send] Wi-Fi %d dBm  ->  %s\n  body: %s\n", WiFi.RSSI(), sendStatus.c_str(), body.c_str());
+  if (code > 0) Serial.printf("  website says: %s\n", http.getString().c_str());
+  else Serial.printf("  no answer from %s (%s)\n", API_BASE, http.errorToString(code).c_str());
   http.end();
 }
 #else
