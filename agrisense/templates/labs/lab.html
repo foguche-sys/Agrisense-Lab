@@ -12,6 +12,9 @@
   <div class="stack">
     <div class="card"><div class="eyebrow">Your goal</div><h2 style="margin-top:4px">{{ c.goal }}</h2></div>
     {% if c.intro %}<div class="card"><h2>How it works</h2>{% for p in c.intro %}<p>{{ p }}</p>{% endfor %}</div>{% endif %}
+    {% if c.figures %}<div class="card"><h2>Pictures and diagrams</h2><div class="fig-grid">
+      {% for f in c.figures %}<figure class="lab-fig"><a href="{{ url_for('static', filename='img/' ~ f[0]) }}" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='img/' ~ f[0]) }}" alt="{{ f[1] }}" loading="lazy"></a><figcaption>{{ f[1] }}</figcaption></figure>{% endfor %}
+      </div><p class="hint">Click a picture to open it full size.</p></div>{% endif %}
     {% if c.parts %}<div class="card"><h2>Parts and connections</h2><div class="table-wrap"><table class="t"><tr><th>Part</th><th>Where</th><th>What it does</th><th>How it connects</th></tr>
       {% for p in c.parts %}<tr><td><b>{{ p[0] }}</b></td><td>{{ p[1] }}</td><td>{{ p[2] }}</td><td>{{ p[3] }}</td></tr>{% endfor %}</table></div></div>{% endif %}
     {% for s in c.steps %}

@@ -647,6 +647,9 @@ from .lab_unit7 import LABS as _U7  # noqa: E402  Unit 7: IoT on the farm
 from .catalog import LESSONS as _ORDER  # noqa: E402
 _ALL = {**_U0, **_deepen(LABS), **_U5, **_U6, **_U7}
 LABS = {c: _ALL[c] for c, *_ in _ORDER if c in _ALL}
+from .lesson_figures import figures as _figures  # noqa: E402  pictures and diagrams for every lesson
+for _c, _lab in LABS.items():
+    _lab["figures"] = _figures(_c)
 
 
 def lab(code):
