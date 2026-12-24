@@ -521,3 +521,23 @@ def test_class_rename_change_kit_archive_restore(client, db):
     assert i["cls"] not in [c["id"] if isinstance(c, dict) else c for c in (classes_for(db, teacher_ms) or [])]
     client.post(f"/admin/classes/{i['cls']}?school={i['school']}", data={"_csrf": tok, "do": "restore"})
     assert db.val("SELECT archived_at FROM classes WHERE id = ?", i["cls"]) is None
+
+
+def test_teacher_renames_and_adds_team(client, app):
+    tok = login(client, "teacher")
+    with app.app_context():
+        from agrisense.db import get_db
+        d = get_db()
+        c = d.one("SELECT * FROM classes WHERE code = 'AGRI03'")
+        t = d.one("SELECT * FROM teams WHERE class_id = ? ORDER BY name LIMIT 1", c["id"])
+        n = d.val("SELECT COUNT(*) FROM teams WHERE class_id = ?", c["id"])
+    page = client.get(f"/teach/{c['id']}/teams").text
+    assert 'value="rename_team"' in page and "Add a team" in page
+    client.post(f"/teach/{c['id']}/teams", data={"_csrf": tok, "do": "rename_team", "team_id": t["id"], "name": "Tomato Team"})
+    client.post(f"/teach/{c['id']}/teams", data={"_csrf": tok, "do": "add_team"})
+    with app.app_context():
+        from agrisense.db import get_db
+        d = get_db()
+        t2 = d.one("SELECT * FROM teams WHERE id = ?", t["id"])
+        assert t2["name"] == "Tomato Team" and t2["slug"] == t["slug"]
+        assert d.val("SELECT COUNT(*) FROM teams WHERE class_id = ?", c["id"]) == n + 1

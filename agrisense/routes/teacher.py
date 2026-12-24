@@ -196,6 +196,27 @@ def teams(cid):
             if m and t:
                 d.update("memberships", m["id"], team_id=t["id"])
                 ok("Student moved.")
+        elif act == "rename_team":
+            t = d.one("SELECT * FROM teams WHERE id = ? AND class_id = ?", f.get("team_id"), cid)
+            name = (f.get("name") or "").strip()[:60]
+            if t and name:
+                d.update("teams", t["id"], name=name)   # the slug (feed and IoT name) stays, so data and keys keep working
+                log(d, "team.rename", f"{t['name']} -> {name}", school_id=cls["school_id"])
+                ok(f"Team renamed to {name}.")
+        elif act == "add_team":
+            n = d.val("SELECT COUNT(*) FROM teams WHERE class_id = ?", cid) or 0
+            if n >= 20:
+                err("A class can have up to 20 teams.")
+            else:
+                prefix = cls["code"].lower()
+                i = n + 1
+                while d.val("SELECT id FROM teams WHERE slug = ?", f"{prefix}-team-{i}"):
+                    i += 1
+                trays = d.q("SELECT * FROM trays WHERE kit_id = ? ORDER BY letter", cls["kit_id"]) if cls["kit_id"] else []
+                d.insert("teams", id=new_id("tm"), class_id=cid, name=f"Team {i}", slug=f"{prefix}-team-{i}",
+                         tray_id=trays[n % len(trays)]["id"] if trays else None)
+                log(d, "team.add", f"Team {i}", school_id=cls["school_id"])
+                ok(f"Team {i} added.")
         elif act == "tray":
             t = d.one("SELECT * FROM teams WHERE id = ? AND class_id = ?", f.get("team_id"), cid)
             tray = d.one("SELECT * FROM trays WHERE id = ? AND kit_id = ?", f.get("tray_id"), cls["kit_id"]) if f.get("tray_id") else None

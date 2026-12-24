@@ -4,12 +4,13 @@
 <div class="page-head"><div><div class="eyebrow">{{ cls.name }} · class code <span class="mono">{{ cls.code }}</span></div><h1>Teams & students</h1></div>
   {% if allowed('people.manage', class_id=cls.id) %}<div class="row">
     <form method="post" data-confirm="Give every student in {{ cls.name }} new pictures and print new cards? Their old pictures stop working right away.">{{ csrf() }}<input type="hidden" name="do" value="reset_all"><button class="btn">Print new cards for the class</button></form>
+    <form method="post">{{ csrf() }}<input type="hidden" name="do" value="add_team"><button class="btn">Add a team</button></form>
     <a class="btn" href="{{ url_for('admin.people', school=cls.school_id) }}">Add students</a></div>{% endif %}</div>
 {{ teach_tabs(cls, 'teams') }}
 {% set manage = allowed('people.manage', class_id=cls.id) %}
 <div class="grid g3">
 {% for t in teams %}
-  <div class="card"><div class="card-head"><h3>{{ t.name }}</h3><small class="mono faint">{{ t.slug }}</small></div>
+  <div class="card"><div class="card-head">{% if manage %}<form method="post" class="row" style="flex:1">{{ csrf() }}<input type="hidden" name="do" value="rename_team"><input type="hidden" name="team_id" value="{{ t.id }}"><input name="name" value="{{ t.name }}" maxlength="60" required aria-label="Team name" style="font-weight:600;flex:1"><button class="btn small">Rename</button></form>{% else %}<h3>{{ t.name }}</h3>{% endif %}<small class="mono faint">{{ t.slug }}</small></div>
     {% if manage and trays %}<form method="post" class="row" style="margin-bottom:10px">{{ csrf() }}<input type="hidden" name="do" value="tray"><input type="hidden" name="team_id" value="{{ t.id }}">
       <select name="tray_id" style="width:auto">{% for tr in trays %}<option value="{{ tr.id }}" {{ 'selected' if t.tray_id == tr.id }}>Tray {{ tr.letter }} · {{ tr.label }}</option>{% endfor %}</select><button class="btn small">Set tray</button></form>
     {% else %}<p class="muted">Tray {{ t.letter or '—' }}</p>{% endif %}
