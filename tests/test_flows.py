@@ -541,3 +541,18 @@ def test_teacher_renames_and_adds_team(client, app):
         t2 = d.one("SELECT * FROM teams WHERE id = ?", t["id"])
         assert t2["name"] == "Tomato Team" and t2["slug"] == t["slug"]
         assert d.val("SELECT COUNT(*) FROM teams WHERE class_id = ?", c["id"]) == n + 1
+
+
+def test_class_team_count_dropdown(client, db):
+    i = ids(db)
+    tok = login(client, "admin")
+    n = lambda: db.val("SELECT COUNT(*) AS n FROM teams WHERE class_id = ?", i["cls"])
+    kit = db.val("SELECT kit_id FROM classes WHERE id = ?", i["cls"])
+    start = n()
+    url = f"/admin/classes/{i['cls']}?school={i['school']}"
+    client.post(url, data={"_csrf": tok, "do": "edit", "name": "P3", "kit_id": kit, "teams": str(start + 3)})
+    assert n() == start + 3
+    client.post(url, data={"_csrf": tok, "do": "edit", "name": "P3", "kit_id": kit, "teams": "1"})
+    # the three new empty teams go; the seeded teams have students so they stay
+    assert n() == start
+    assert 'name="teams"' in client.get(f"/admin/people?school={i['school']}").get_data(as_text=True)

@@ -122,8 +122,42 @@ def edit_class(cid):
                 tray = new_trays[i % len(new_trays)]
             d.update("teams", team["id"], tray_id=tray["id"] if tray else None)
     d.update("classes", cid, **cols)
-    log(d, "class.edit", jdump({"name": name, "kit_id": kit_id}), school_id=school["id"])
-    ok(f"{name} saved." + (" Teams kept their tray letters on the new kit." if "kit_id" in cols and kit_id else ""))
+    msg = f"{name} saved." + (" Teams kept their tray letters on the new kit." if "kit_id" in cols and kit_id else "")
+    want = f.get("teams")
+    if want and want.isdigit():
+        want = max(1, min(20, int(want)))
+        teams = sorted(d.q("SELECT * FROM teams WHERE class_id = ?", cid), key=lambda t: (len(t["slug"]), t["slug"]))
+        if want > len(teams):
+            trays = d.q("SELECT * FROM trays WHERE kit_id = ? ORDER BY letter", kit_id) if kit_id else []
+            prefix = cls["code"].lower()
+            i = 0
+            for n in range(len(teams), want):
+                i += 1
+                k = n + 1
+                while d.val("SELECT id FROM teams WHERE slug = ?", f"{prefix}-team-{k}"):
+                    k += 1
+                d.insert("teams", id=new_id("tm"), class_id=cid, name=f"Team {k}", slug=f"{prefix}-team-{k}",
+                         tray_id=trays[n % len(trays)]["id"] if trays else None)
+            msg += f" Added {i} team{'s' if i != 1 else ''}."
+        elif want < len(teams):
+            # Only empty teams go: no students, no Trainer, nothing saved. Others stay, and we say which.
+            removed, kept = 0, []
+            for t in reversed(teams):
+                if len(teams) - removed <= want:
+                    break
+                used = any(d.val(f"SELECT COUNT(*) FROM {tb} WHERE team_id = ?", t["id"]) for tb in
+                           ("memberships", "devices", "feeds", "pump_requests", "observations", "dashboards", "actions", "journals"))
+                if used:
+                    kept.append(t["name"])
+                    continue
+                d.run("DELETE FROM teams WHERE id = ?", t["id"])
+                removed += 1
+            if removed:
+                msg += f" Removed {removed} empty team{'s' if removed != 1 else ''}."
+            if len(teams) - removed > want:
+                msg += f" Kept {', '.join(reversed(kept))}: they have students, a Trainer or saved data. Move those first."
+    log(d, "class.edit", jdump({"name": name, "kit_id": kit_id, "teams": f.get("teams")}), school_id=school["id"])
+    ok(msg)
     return back
 
 

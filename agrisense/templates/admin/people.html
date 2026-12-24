@@ -24,14 +24,14 @@
 </div>
 
 <div class="card" id="classes" style="margin-top:20px"><div class="card-head"><h2>Classes</h2></div>
-  <p class="muted">Rename a class or move it to another kit (each team keeps its tray letter). Archive hides a class you no longer use, with its teacher rows; nothing is deleted.</p>
+  <p class="muted">Rename a class, move it to another kit (each team keeps its tray letter) or change how many teams it has, then click Save. Archive hides a class you no longer use, with its teacher rows; nothing is deleted.</p>
   {% if classes %}<div class="table-wrap"><table class="t"><tr><th>Name</th><th>Code</th><th>Kit</th><th>Teams</th><th></th></tr>
   {% for c in classes %}<tr>
     <td colspan="1"><form method="post" id="cf-{{ c.id }}" action="{{ url_for('admin.edit_class', cid=c.id, school=school.id) }}">{{ csrf() }}<input type="hidden" name="do" value="edit">
       <input name="name" value="{{ c.name }}" aria-label="Name of {{ c.code }}" style="min-width:180px"></form></td>
     <td><code>{{ c.code }}</code></td>
     <td><select name="kit_id" form="cf-{{ c.id }}" autocomplete="off" aria-label="Kit of {{ c.code }}" style="width:auto"><option value="">No kit (simulated data)</option>{% for k in kits %}<option value="{{ k.id }}" {{ 'selected' if c.kit_id == k.id }}>{{ k.name }}</option>{% endfor %}</select></td>
-    <td>{{ c.n_teams }}</td>
+    <td><select name="teams" form="cf-{{ c.id }}" autocomplete="off" aria-label="Number of teams in {{ c.code }}" style="width:auto">{% for n in range(1, 21) %}<option value="{{ n }}" {{ 'selected' if c.n_teams == n }}>{{ n }}</option>{% endfor %}</select></td>
     <td><button class="btn small" form="cf-{{ c.id }}">Save</button>
       <form class="inline" method="post" action="{{ url_for('admin.edit_class', cid=c.id, school=school.id) }}" data-confirm="Archive {{ c.name }} ({{ c.code }})? It disappears from lists and students can't sign in to it. You can restore it later.">{{ csrf() }}<input type="hidden" name="do" value="archive"><button class="btn small">Archive</button></form></td>
   </tr>{% endfor %}</table></div>{% else %}<p class="muted">No classes yet.</p>{% endif %}
