@@ -16,6 +16,10 @@ LESSONS = [
      "45 min", "trainer", "", ["LED bar, buzzer, servo", "Fan through relay 2", "Motor speed and direction", "Grow light dimming"]),
     ("0.6", "Water station, Build Deck and student Arduino", "lab", "Follow the water, test the pump's safety stops, send a Build Deck reading to tray E and ask for water from the UNO R4.",
      "45 min", "kit", "", ["Follow the water", "Test the safety stops", "Follow a Build Deck reading", "Ask from the student Arduino"]),
+    ("0.7", "The Coding panel and sensor sockets", "lab", "Link posts to read a voltage and a switch, plug a sensor into Sensor Socket 1, wire it to the I2C bus, then break the link and fix it.",
+     "45 min", "trainer", "", ["Add the post feeds", "Read a voltage on A1", "Read a switch on D1", "Sensor in Socket 1", "Break it and fix it"]),
+    ("0.8", "Multimeter skills: volts, ohms and continuity", "lab", "Measure DC volts, resistance and continuity the right way, use Ohm's law to estimate a pump's current, and find a planted fault.",
+     "45 min", "trainer", "", ["Know your meter", "DC volts", "Resistance", "Ohm's law", "Find the fault"]),
     ("1.1", "Meet the soil bench", "activity", "Tour the five trays, name each soil and predict which one holds the most water.",
      "30 min", "bench", "HS-LS2-1,SEP-1", ["Predict", "Observe the trays", "Record first readings"]),
     ("1.2", "Reading the probe", "activity", "What moisture, temperature, EC and pH mean; move the Trainer's probe from tray to tray and record every reading.",
@@ -69,6 +73,8 @@ LESSONS = [
      "45 min", "climate", "ETS1-2,SEP-3", ["Speed and direction", "Time a shade cloth", "Plan the shade", "Link it to light"]),
     ("3.6", "Is the irrigation healthy?", "lab", "Use pump pressure to tell a healthy line from a blocked or leaking one, and make a troubleshooting chart.",
      "45 min", "trainer", "ETS1-3,SEP-3,SEP-4", ["Normal pressure", "Blocked line", "Leak", "Troubleshooting chart"]),
+    ("3.7", "Automate the greenhouse", "lab", "Build a closed-loop automation (water, cool, light and two alarms), test every rule by changing its sensor, and compare it with a timer.",
+     "2 × 45 min", "climate", "", ["Plan the loop", "Add the rules", "Test each rule", "Open loop versus closed loop"]),
     # Unit 4: precision farm decisions
     ("4.1", "Water by the weather", "lab", "Find how temperature, humidity and light change how fast soil dries, then predict tomorrow's water need from a forecast.",
      "2 × 45 min", "data", "HS-ESS3-4,SEP-4,SEP-5", ["Download", "Daily numbers", "Find the link", "Predict tomorrow"]),
@@ -78,6 +84,23 @@ LESSONS = [
      "45 min", "map", "SEP-4,SEP-8", ["Collect positions", "Add the readings", "Colour the map", "Draw the zones"]),
     ("4.4", "Variable-rate plan", "lab", "Write a watering plan with a different amount for each zone, and show the water and money it saves.",
      "2 × 45 min", "data", "HS-ESS3-4,SEP-5,SEP-7", ["Uniform plan", "Variable-rate plan", "Savings", "Pitch it"]),
+    # Unit 5: precision ag business, careers and communication (completes the high school curriculum's units 4, 6, 7, 8 and 9)
+    ("5.1", "Careers in precision ag", "activity", "Match careers to the kit skills you used, research one, plan a job shadow and write a dated training plan.",
+     "2 × 45 min", "class", "", ["Match careers to skills", "Research one career", "Plan a job shadow", "Write your training plan"]),
+    ("5.2", "The customer call", "activity", "Listen to a grower, write the invoice from a list of inputs and explain your prescription and its cost.",
+     "45 min", "class", "", ["Listen to the grower", "Write the invoice", "Explain the prescription", "Swap and score"]),
+    ("5.3", "Read a soil test, make a recommendation", "lab", "Read a lab soil report, compare it with the probe and write a fertilizer recommendation for a yield goal.",
+     "45 min", "bench", "", ["Read the report", "Compare with the probe", "Write the recommendation", "Match a crop"]),
+    ("5.4", "Calibrate a sensor", "lab", "Two-point calibration of the probe's moisture in dry and saturated soil, check EC against a standard, and correct a reading.",
+     "45 min", "bench", "", ["Low point", "High point", "EC standard", "Correct a reading"]),
+    ("5.5", "What does a sensor pay back?", "lab", "Work out ROI and payback of soil sensors from your own savings, find the best fertilizer rate, and plan for risk.",
+     "45 min", "data", "", ["Benefit per year", "Cost and ROI", "Marginal input", "Plan for risk"]),
+    ("5.6", "Fertigation and EC", "lab", "Mix nutrient solutions of known strength, measure their EC with the probe, graph it and scale a safe rate to a tank.",
+     "45 min", "bench", "", ["Mix three strengths", "Measure EC", "Graph and target", "Scale up"]),
+    ("5.7", "Map legend makeover", "activity", "Redesign your zone map's legend and colours so a grower reads it in five seconds, then test it.",
+     "45 min", "map", "", ["Critique", "Classes and colours", "Redraw", "Five-second test"]),
+    ("5.8", "From zones to the field", "lab", "Write your zones as a GeoJSON file with a rate each, open it in QGIS and export a shapefile for a spreader.",
+     "2 × 45 min", "map", "", ["List the corners", "Write the GeoJSON", "Open it in GIS", "Export for the spreader"]),
 ]
 
 KIT_NOTE = {  # what the optional Field add-on changes; every lesson runs on the Starter kit (or the Virtual plan, in simulation)
@@ -88,7 +111,7 @@ KIT_NOTE = {  # what the optional Field add-on changes; every lesson runs on the
     "4.3": "Field add-on: map your own field nodes outdoors",
     "4.4": "Field add-on: zones from a real field",
 }
-EQUIPMENT = {"kit": "Whole kit", "bench": "Soil bench", "trainer": "Trainer board", "deck": "Build deck", "r4": "Student Arduino", "data": "Data", "ai": "AI Lab",
+EQUIPMENT = {"kit": "Whole kit", "class": "Classroom", "bench": "Soil bench", "trainer": "Trainer board", "deck": "Build deck", "r4": "Student Arduino", "data": "Data", "ai": "AI Lab",
              "climate": "Trainer + pods", "sim": "Simulation", "map": "Map"}
 
 RENUMBER_2026 = {"1.3": "1.7", "1.6": "1.3", "1.7": "1.8", "1.8": "1.9", "1.9": "1.11"}

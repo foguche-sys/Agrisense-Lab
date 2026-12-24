@@ -64,6 +64,8 @@ MAP = {
     "0.4": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3, 4], ccc=[2, 4], csta=["2-CS-02", "2-DA-08"], afnr=["PST.05.01", "PST.05.02"]),
     "0.5": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3, 6], ccc=[5, 6], csta=["3B-CS-02", "2-CS-03"], afnr=["PST.05.01", "PST.03.04"]),
     "0.6": dict(ngss=[("HS-ETS1-3", "supports")], sep=[2, 3], ccc=[4, 7], csta=["2-CS-02", "3A-CS-03"], afnr=["PST.05.02", "ESS.03.03"]),
+    "0.7": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3, 6], ccc=[4], csta=["2-CS-02", "3B-CS-02", "2-CS-03"], afnr=["PST.05.02", "PST.05.01"]),
+    "0.8": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3, 5], ccc=[3, 5], csta=["2-CS-03", "3A-CS-03"], afnr=["PST.05.01", "PST.03.04"]),
     "1.1": dict(ngss=[("MS-LS1-5", "supports"), ("HS-ESS2-5", "supports")], sep=[1, 3], ccc=[6, 2],
                 csta=["2-DA-08"], afnr=["PS.02.02", "PS.02.01"]),
     "1.2": dict(ngss=[("HS-ESS2-5", "supports")], sep=[3, 4], ccc=[3],
@@ -108,6 +110,7 @@ MAP = {
                 csta=["3B-CS-02", "2-CS-02"], afnr=["PST.05.02", "PST.05.01"]),
     "3.6": dict(ngss=[("HS-ETS1-3", "primary")], sep=[3, 4], ccc=[2, 7],
                 csta=["3A-CS-03", "2-CS-03"], afnr=["PST.03.04", "ESS.03.03"]),
+    "3.7": dict(ngss=[("HS-ETS1-3", "primary"), ("HS-ETS1-2", "supports")], sep=[2, 6], ccc=[2, 4, 7], csta=["2-AP-12", "2-AP-17", "3A-AP-16"], afnr=["PST.05.02", "PS.02.01", "ESS.03.03"]),
     "4.1": dict(ngss=[("HS-ESS3-4", "primary"), ("HS-ESS2-5", "supports")], sep=[4, 5], ccc=[2, 1],
                 csta=["3A-DA-12", "3B-DA-05"], afnr=["ESS.03.03", "PS.02.02"]),
     "4.2": dict(ngss=[("MS-ETS1-4", "primary"), ("HS-ETS1-3", "primary")], sep=[2, 5], ccc=[4],
@@ -117,6 +120,17 @@ MAP = {
     "4.4": dict(ngss=[("HS-ESS3-4", "primary"), ("HS-ETS1-3", "primary")], sep=[5, 6, 7], ccc=[3],
                 csta=["3B-DA-06", "3A-DA-12"], afnr=["PS.03.02", "ESS.03.03"]),
 }
+
+MAP.update({
+    "5.1": dict(ngss=[("HS-ETS1-3", "supports")], sep=[8], ccc=[], csta=["3A-IC-24"], afnr=[]),
+    "5.2": dict(ngss=[("HS-ETS1-3", "supports")], sep=[7, 8], ccc=[3], csta=["3A-IC-24"], afnr=["PS.03.02"]),
+    "5.3": dict(ngss=[("HS-ESS3-4", "supports")], sep=[4, 6], ccc=[2], csta=["3B-DA-06"], afnr=["PS.02.03", "PS.03.02"]),
+    "5.4": dict(ngss=[("HS-ETS1-3", "supports")], sep=[3, 5], ccc=[3], csta=["2-DA-08", "3B-DA-06"], afnr=["PST.05.01"]),
+    "5.5": dict(ngss=[("HS-ETS1-3", "primary")], sep=[5, 7], ccc=[3], csta=["3A-DA-12"], afnr=["PS.03.02"]),
+    "5.6": dict(ngss=[("HS-ESS3-4", "supports")], sep=[3, 5], ccc=[3], csta=["3A-DA-12"], afnr=["PS.02.03"]),
+    "5.7": dict(ngss=[("HS-ESS3-4", "supports")], sep=[8], ccc=[1], csta=["3A-DA-11"], afnr=["PST.05.03"]),
+    "5.8": dict(ngss=[("HS-ESS3-4", "supports")], sep=[2, 8], ccc=[1, 4], csta=["3A-DA-11", "3B-DA-06"], afnr=["PST.05.03", "PS.03.02"]),
+})
 
 
 def short_codes(code):

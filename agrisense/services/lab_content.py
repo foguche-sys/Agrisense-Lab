@@ -641,7 +641,10 @@ LABS = {
 
 from .lab_details import apply as _deepen  # noqa: E402  deeper steps for Labs 1-4 (Dec 2026)
 from .lab_unit0 import LABS as _U0  # noqa: E402  Unit 0 (Know Your Kit) comes first
-LABS = {**_U0, **_deepen(LABS)}
+from .lab_unit5 import LABS as _U5  # noqa: E402  Unit 5: business, careers and communication
+from .catalog import LESSONS as _ORDER  # noqa: E402
+_ALL = {**_U0, **_deepen(LABS), **_U5}
+LABS = {c: _ALL[c] for c, *_ in _ORDER if c in _ALL}
 
 
 def lab(code):
