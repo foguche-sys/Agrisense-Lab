@@ -10,7 +10,7 @@
   <p><b>Goal:</b> {{ c.goal }} <span class="muted">({{ lesson.duration }})</span></p>
   {% if c.safety %}<p class="sheet-safety"><b>Safety:</b> {{ c.safety|join(' ') }}</p>{% endif %}
   <h2>Steps</h2>
-  {% for s in c.steps %}<div class="sheet-step"><span class="box"></span><div><b>{{ loop.index }}. {{ s.title }}.</b> {{ s.do|join(' ') }}<br>{% if s.see %}<small><b>You should see:</b> {{ s.see }}</small><br>{% endif %}<small class="muted">Done when: {{ s.check }}</small></div></div>{% endfor %}
+  {% for s in c.steps %}<div class="sheet-step"><span class="box"></span><div><b>{{ loop.index }}. {{ s.title }}.</b> {{ s.do|join(' ') }}<br>{% if s.code %}<small><b>Code:</b> copy it from this lab's page on the website, or File &gt; Examples &gt; AgriSenseStudent.</small><br>{% endif %}{% if s.see %}<small><b>You should see:</b> {{ s.see }}</small><br>{% endif %}<small class="muted">Done when: {{ s.check }}</small></div></div>{% endfor %}
   {% if lesson.code in ('1.1','1.7','2.1') %}<h2>My prediction (before you look)</h2><div class="lines"><div></div><div></div></div>{% endif %}
   <h2>Data</h2>
   <table class="sheet-table"><tr>{% for h in c.table %}<th>{{ h }}</th>{% endfor %}</tr>

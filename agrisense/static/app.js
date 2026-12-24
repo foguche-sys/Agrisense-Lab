@@ -238,3 +238,11 @@
     ctl.addEventListener("change", upd); upd();
   });
 })();
+
+// Lab pages: copy a code block to the clipboard
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-copy-code]");
+  if (!b) return;
+  const code = b.closest(".code-wrap").querySelector("pre code").innerText;
+  navigator.clipboard.writeText(code).then(() => { const t = b.textContent; b.textContent = "Copied"; setTimeout(() => (b.textContent = t), 1500); });
+});

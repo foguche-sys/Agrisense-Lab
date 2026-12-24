@@ -17,6 +17,7 @@
     <div class="card lab-step"><div class="row between"><h3 style="margin:0"><span class="step-no">{{ loop.index }}</span>{{ s.title }}</h3></div>
       {% if s.why %}<p class="muted" style="margin:8px 0 0"><b>Why:</b> {{ s.why }}</p>{% endif %}
       <ol style="margin:10px 0;padding-left:20px">{% for d in s.do %}<li style="margin-bottom:4px">{{ d }}</li>{% endfor %}</ol>
+      {% if s.code %}<div class="code-wrap"><div class="row between"><b>The code</b><button type="button" class="btn small" data-copy-code>Copy code</button></div><pre class="code"><code>{{ s.code }}</code></pre></div>{% endif %}
       {% if s.see %}<div class="see-it"><b>What you should see:</b> {{ s.see }}</div>{% endif %}
       {% if s.fix %}<details style="margin:6px 0"><summary><b>If not, try this</b></summary><ul style="margin:6px 0;padding-left:18px">{% for f in s.fix %}<li>{{ f }}</li>{% endfor %}</ul></details>{% endif %}
       {% if s.tip %}<p class="hint" style="margin:4px 0"><b>Tip:</b> {{ s.tip }}</p>{% endif %}

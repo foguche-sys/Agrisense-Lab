@@ -130,6 +130,14 @@ MAP.update({
     "5.6": dict(ngss=[("HS-ESS3-4", "supports")], sep=[3, 5], ccc=[3], csta=["3A-DA-12"], afnr=["PS.02.03"]),
     "5.7": dict(ngss=[("HS-ESS3-4", "supports")], sep=[8], ccc=[1], csta=["3A-DA-11"], afnr=["PST.05.03"]),
     "5.8": dict(ngss=[("HS-ESS3-4", "supports")], sep=[2, 8], ccc=[1, 4], csta=["3A-DA-11", "3B-DA-06"], afnr=["PST.05.03", "PS.03.02"]),
+    "6.1": dict(ngss=[("HS-ETS1-2", "supports")], sep=[5], ccc=[4], csta=["2-AP-12", "2-AP-17"], afnr=["PST.05.02"]),
+    "6.2": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3, 5], ccc=[4], csta=["2-CS-02", "2-DA-08"], afnr=["PST.05.01"]),
+    "6.3": dict(ngss=[("HS-ETS1-3", "supports")], sep=[5, 6], ccc=[2], csta=["2-AP-12", "2-AP-17"], afnr=["PST.05.02", "PS.02.02"]),
+    "6.4": dict(ngss=[("HS-ETS1-3", "supports")], sep=[4, 5], ccc=[1], csta=["2-AP-12", "3A-DA-12"], afnr=["PST.05.01"]),
+    "6.5": dict(ngss=[("MS-LS1-5", "supports")], sep=[5], ccc=[2, 3], csta=["3A-AP-13", "2-AP-12"], afnr=["PS.02.01"]),
+    "6.6": dict(ngss=[("HS-ESS3-4", "supports")], sep=[3, 4], ccc=[1], csta=["2-DA-08", "3A-DA-11"], afnr=["PST.05.01"]),
+    "6.7": dict(ngss=[("HS-ETS1-3", "primary")], sep=[2, 6], ccc=[4, 7], csta=["3A-AP-16", "2-AP-17", "3A-AP-13"], afnr=["PST.05.02", "ESS.03.03"]),
+    "6.8": dict(ngss=[("HS-ETS1-2", "primary"), ("HS-ETS1-3", "primary")], sep=[1, 6, 8], ccc=[4], csta=["3A-AP-16", "3A-AP-13", "2-AP-17"], afnr=["PST.05.02"]),
 })
 
 

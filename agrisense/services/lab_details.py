@@ -149,7 +149,15 @@ D = {
         "intro": ["A rule (an Action) is if-then logic: IF moisture < refill point THEN pump ON for 20 s. The teacher approves any rule that can run the pump, "
                   "and the Trainer's safety limits still apply (30 s maximum, 60 s rest, tank OK)."],
         "steps": [{"why": "The refill point depends on your soil and crop.", "see": "A number from Our tray's advisor, such as 20.5 % for bare salty loam.", "fix": []},
-                  {"why": "A rule only runs once the teacher approves it.", "see": "Your rule shows approved.", "fix": ["Waiting for approval: remind your teacher."]},
+                  {"why": "A rule only runs once the teacher approves it.", "see": "Your rule shows approved.", "fix": ["Waiting for approval: remind your teacher.",
+                   "The Save button refuses: For is above the pump maximum or Wait is below the pump rest; use 20 s and 300 s."],
+                   "more": ["HOW TO WRITE ANY RULE (Field Studio > Rules > New rule), field by field:",
+                            "Name: a clear name, for example 'Water tray B at 20.5 %'.",
+                            "When feed: the sensor to watch, here your team's moisture feed.  is: is below.  value: your refill point (just the number).",
+                            "Then: turn ON.  Output: pump.  For (s): 20.",
+                            "Wait before repeating (s): 300, so the water has time to soak in before the rule can fire again.",
+                            "Only from / to: the hours it may run, for example 08:00 to 16:00 (school day). Click Save.",
+                            "Read the sentence the website writes back, for example 'When moisture is below 20.5, turn ON pump for 20 s; wait 300 s before repeating'. If it says what you meant, the rule is right."]},
                   {"why": "Testing and tuning is how engineers make a rule work in real life.",
                    "see": "The decision log shows a run soon after moisture drops below the threshold, and moisture rises back above it.",
                    "fix": ["It waters too often: increase the seconds a little so each run lasts longer.",
@@ -244,7 +252,9 @@ D = {
             "ffa": ["CDE practice: Floriculture and Nursery/Landscape.", "Ownership SAE link: microgreens or seedlings under grow lights.", "Career Ready Practices: CRP.02, CRP.01."],
             "exit": "How many hours at your chosen setting reach a DLI of 14?"},
     "3.3": {"intro": ["One rule (ON above a temperature) makes the fan switch on and off rapidly near the set point. A dead band (ON above one value, OFF below a lower one) "
-                      "stops that chatter, saving the fan and power. Greenhouses use the vent first and the fan when the vent is not enough."],
+                      "stops that chatter, saving the fan and power. Greenhouses use the vent first and the fan when the vent is not enough.",
+                      "Writing the rules (you learned this in lesson 1.9): Field Studio > Rules > New rule. Rule 1: When feed air-temp is above your ON point, Then turn ON, Output fan, For 120 s, "
+                      "Wait 60 s (the minimum). Rule 2: When feed air-temp is below your OFF point, Then turn OFF, Output fan. Save each and read the sentence the website writes back."],
             "steps": [{"why": "Set points come from your room.", "see": "Two numbers 1 °C apart.", "fix": []},
                       {"why": "A single rule shows the problem.", "see": "Several switches in 5 minutes.", "fix": ["Fan never starts: warm the pod longer, or lower the ON point."]},
                       {"why": "The dead band is the fix.", "see": "Fewer switches than with one rule.", "fix": []},

@@ -101,6 +101,23 @@ LESSONS = [
      "45 min", "map", "", ["Critique", "Classes and colours", "Redraw", "Five-second test"]),
     ("5.8", "From zones to the field", "lab", "Write your zones as a GeoJSON file with a rate each, open it in QGIS and export a shapefile for a spreader.",
      "2 × 45 min", "map", "", ["List the corners", "Write the GeoJSON", "Open it in GIS", "Export for the spreader"]),
+    # Unit 6: Code the Farm (student Arduino UNO R4 WiFi + AgriSenseStudent library; full code on every lab page)
+    ("6.1", "Hello, farm: your first program", "lab", "Upload your first program to the UNO R4: blink its LED, print to the Serial Monitor and change the code.",
+     "45 min", "r4", "", ["Upload the code", "Read the code", "Make it yours"]),
+    ("6.2", "Read every sensor", "lab", "Use the AgriSenseStudent library to read every Trainer sensor from your own code and check it against the website.",
+     "45 min", "r4", "", ["Upload the code", "Check against the website", "Test the checks"]),
+    ("6.3", "Decide with if and else", "lab", "Classify the soil as dry, OK or wet, show moisture on the LED bar and beep when it is dry.",
+     "45 min", "r4", "", ["Set your numbers", "Upload the code", "Test every branch"]),
+    ("6.4", "Loops, arrays and averages", "lab", "Store the last 10 readings in an array and smooth noisy data with a moving average.",
+     "45 min", "r4", "", ["Upload the code", "Make noise", "Change N"]),
+    ("6.5", "Functions: VPD for the greenhouse", "lab", "Write functions that turn air temperature and humidity into VPD and judge the air for plants.",
+     "45 min", "r4", "", ["Upload the code", "Check by hand", "Change the air"]),
+    ("6.6", "Build a data logger", "lab", "Log every sensor as CSV, paste it into a spreadsheet and graph it.",
+     "45 min", "r4", "", ["Upload the code", "Collect data", "Copy into a spreadsheet"]),
+    ("6.7", "Safe automatic watering", "lab", "Write a state machine that asks for water, waits for it to soak in and checks the result, handling every Trainer answer.",
+     "2 × 45 min", "r4", "", ["Set your numbers", "Upload the code", "Locked, then unlocked", "Check the result"]),
+    ("6.8", "Capstone: Farm Monitor", "lab", "Start from the Farm Monitor code, add two features for a real user, test them and present your design.",
+     "2 × 45 min", "r4", "", ["Upload the code", "Choose your features", "Build and test", "Present"]),
 ]
 
 KIT_NOTE = {  # what the optional Field add-on changes; every lesson runs on the Starter kit (or the Virtual plan, in simulation)
