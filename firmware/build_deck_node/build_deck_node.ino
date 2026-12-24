@@ -42,7 +42,7 @@
 #include "agrisense_radio.h"
 #endif
 
-#define FW_VERSION "deck-1.1.0"
+#define FW_VERSION "deck-1.1.1"
 #define RS485_TX 4
 #define POD_SDA 5
 #define POD_SCL 6
@@ -82,7 +82,11 @@ bool readProbe() {
   while (Serial1.available()) Serial1.read();
   digitalWrite(RS485_DE, HIGH); Serial1.write(q, 8); Serial1.flush(); digitalWrite(RS485_DE, LOW);
   uint8_t r[19]; size_t got = 0; uint32_t t0 = millis();
-  while (got < 19 && millis() - t0 < 400) if (Serial1.available()) r[got++] = Serial1.read();
+  while (got < 19 && millis() - t0 < 400) if (Serial1.available()) {
+    uint8_t b = Serial1.read();
+    if (got == 0 && b != 0x01) continue;              // skip a stray 0x00 some RS485 modules make when DE drops
+    r[got++] = b;
+  }
   if (got < 19 || r[0] != 0x01 || r[1] != 0x03 || crc16(r, 17) != (uint16_t)(r[17] | (r[18] << 8))) return false;
   moist = ((r[3] << 8) | r[4]) / 10.0;                // check your probe's datasheet: register map and scaling
   stemp = (int16_t)((r[5] << 8) | r[6]) / 10.0;

@@ -53,7 +53,7 @@
 #include "secrets.h"
 #include "agrisense_protocol.h"
 
-#define FW_VERSION "trainer-1.5.0"
+#define FW_VERSION "trainer-1.5.1"
 #define PCA_GROW 2
 #define PCA_MOTOR 1
 #define MCP_AIN1 14
@@ -129,7 +129,11 @@ bool readProbe(float &moist, float &temp, float &ec, float &ph) {
   while (Serial1.available()) Serial1.read();
   digitalWrite(RS485_DE, HIGH); Serial1.write(q, 8); Serial1.flush(); digitalWrite(RS485_DE, LOW);
   uint8_t r[13]; size_t n = 0; uint32_t t0 = millis();
-  while (n < 13 && millis() - t0 < 300) if (Serial1.available()) r[n++] = Serial1.read();
+  while (n < 13 && millis() - t0 < 300) if (Serial1.available()) {
+    uint8_t b = Serial1.read();
+    if (n == 0 && b != 0x01) continue;                 // skip a stray 0x00 some RS485 modules make when DE drops
+    r[n++] = b;
+  }
   if (n < 13 || r[0] != 0x01 || r[1] != 0x03 || crc16(r, 11) != (uint16_t)(r[11] | (r[12] << 8))) return false;
   moist = ((r[3] << 8) | r[4]) / 10.0;               // check your probe's datasheet: register map and scaling
   temp  = (int16_t)((r[5] << 8) | r[6]) / 10.0;
