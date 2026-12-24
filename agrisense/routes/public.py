@@ -202,7 +202,8 @@ def download(name):
     """Teacher files (lab sheets, course PDF, the student Arduino library). Only signed-in teachers and admins of an
     approved school, and AgriSense staff, can download them; they are not in /static, so a shared link does not work."""
     staff = any(m["role"] in PLATFORM_ROLES for m in g.memberships)
-    if not (staff or is_teacherish(g.memberships)):
+    student_file = name == "AgriSenseStudent.zip" and g.user is not None     # students download the coding library too
+    if not (staff or is_teacherish(g.memberships) or student_file):
         abort(403)
     if name not in os.listdir(DOWNLOADS):
         abort(404)

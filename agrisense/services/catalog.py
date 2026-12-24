@@ -20,6 +20,8 @@ LESSONS = [
      "45 min", "trainer", "", ["Add the post feeds", "Read a voltage on A1", "Read a switch on D1", "Sensor in Socket 1", "Break it and fix it"]),
     ("0.8", "Multimeter skills: volts, ohms and continuity", "lab", "Measure DC volts, resistance and continuity the right way, use Ohm's law to estimate a pump's current, and find a planted fault.",
      "45 min", "trainer", "", ["Know your meter", "DC volts", "Resistance", "Ohm's law", "Find the fault"]),
+    ("0.9", "Meet the coding tools", "activity", "Learn which code runs where, set up the Arduino editor and the AgriSenseStudent library with every course program, and run ReadSoil.",
+     "45 min", "r4", "", ["Which code runs where", "Set up the editor", "Add the library", "Run your first example", "Read the cheat sheet"]),
     ("1.1", "Meet the soil bench", "activity", "Tour the five trays, name each soil and predict which one holds the most water.",
      "30 min", "bench", "HS-LS2-1,SEP-1", ["Predict", "Observe the trays", "Record first readings"]),
     ("1.2", "Reading the probe", "activity", "What moisture, temperature, EC and pH mean; move the Trainer's probe from tray to tray and record every reading.",

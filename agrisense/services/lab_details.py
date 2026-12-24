@@ -335,7 +335,21 @@ D = {
 }
 
 
+def _ex(name):
+    """The student library's example program, shown on the lab page so students can copy it."""
+    import os
+    p = os.path.join(os.path.dirname(__file__), "..", "..", "firmware", "AgriSenseStudent", "examples", name, name + ".ino")
+    try:
+        with open(p) as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
 def apply(labs):
+    D["1.10"]["steps"][1]["code"] = _ex("ReadSoil")
+    D["1.10"]["steps"][2]["code"] = _ex("LedFace")
+    D["1.10"]["steps"][3]["code"] = _ex("AskForWater")
     """Merge the deeper instructions into LABS (called once from lab_content)."""
     for code, d in D.items():
         lab = labs.get(code)
@@ -344,7 +358,7 @@ def apply(labs):
         if d.get("intro"):
             lab["intro"] = d["intro"]
         for step, extra in zip(lab["steps"], d.get("steps", [])):
-            for k in ("why", "see", "fix", "tip"):
+            for k in ("why", "see", "fix", "tip", "code"):
                 if extra.get(k):
                     step[k] = extra[k]
             if extra.get("more"):

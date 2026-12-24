@@ -762,3 +762,81 @@ FFA.update({
 })
 for _c in ("0.7", "0.8", "3.7"):
     LABS[_c]["ffa"] = FFA[_c]
+
+LABS["0.9"] = {
+    "hook": "Three computers run code in your kit. You will write code for one of them all year. Before you start, learn the tools, set them up once, "
+            "and get every program you will use in this course onto your computer.",
+    "goal": "Know which code runs where, set up the Arduino editor and the AgriSenseStudent library, learn its commands, and run your first example.",
+    "need": ["UNO R4 WiFi, USB-C cable and Qwiic cable", "A Chromebook or laptop", "The AgriSenseStudent library zip (Download button on this page)", "Trainer Board running"],
+    "safety": ["Plug the Qwiic cable into STUDENT QWIIC on the Controller panel only."],
+    "intro": ["THREE COMPUTERS, THREE PROGRAMS. The Trainer's XIAO runs trainer_studio: it reads the sensors, runs the safety rules and talks to the website. "
+              "Your teacher installs it; students never change it. The Build Deck's XIAO runs build_deck_node: it sends tray E's readings. "
+              "The UNO R4 WiFi is YOURS: you write and upload code to it in lessons 1.10 and 6.1 to 6.8.",
+              "THE LIBRARY. AgriSenseStudent is ready-made code that lets your UNO talk to the Trainer through the Qwiic cable with simple commands. "
+              "It also contains every program for this course as examples: ReadSoil, LedFace and AskForWater (lesson 1.10) and Lesson6_1 to Lesson6_8 (Unit 6)."],
+    "parts": [
+        ("trainer.begin()", "In setup()", "Starts talking to the Trainer", "Call once"),
+        ("trainer.update()", "In loop()", "Gets fresh readings; false if no answer", "if (trainer.update()) { ... }"),
+        ("trainer.moisture(), soilTemp(), ec(), ph()", "Anywhere after update()", "Soil readings: %, °C, µS/cm, pH", "Serial.println(trainer.moisture(), 1);"),
+        ("trainer.airTemp(), humidity(), light(), pressure()", "After update()", "AIR pod, LIGHT pod and pump pressure", "check hasAir(), hasLight() first"),
+        ("trainer.probeOk(), tankOk(), pumpOn(), unlocked()", "After update()", "true or false checks", "if (!trainer.probeOk()) return;"),
+        ("trainer.askForWater(s)", "When you want water", "Asks for 1 to 20 s; returns AS_OK or a REFUSED code", "AgriSenseStudent::reason(code) gives the words"),
+        ("trainer.ledBar(n), trainer.beep(s)", "Any time", "LED bar 0 to 10 segments; short beep", "trainer.ledBar(5);"),
+    ],
+    "steps": [
+        {"title": "Which code runs where", "why": "Knowing which computer you are programming avoids uploading to the wrong board.",
+         "do": ["Find the three computers: the Trainer's XIAO (Controller panel), the Build Deck's XIAO, and your UNO R4.",
+                "Write next to each: its program's name, who changes it, and what it does."],
+         "see": "Three rows: trainer_studio (teacher), build_deck_node (teacher), your code (you).", "fix": [], "check": "The first three rows of the table filled."},
+        {"title": "Set up the editor", "why": "You do this once per computer.",
+         "do": ["Open the Arduino editor (Cloud Editor in the browser on a Chromebook, or the Arduino IDE on a laptop).",
+                "Arduino IDE only: Tools > Board > Boards Manager, search UNO R4, install Arduino UNO R4 Boards.",
+                "Plug in the UNO. Choose the board Arduino UNO R4 WiFi and its port."],
+         "see": "The editor shows Arduino UNO R4 WiFi and a port.", "fix": ["No port: try another USB-C cable; some only charge."], "check": "Board and port selected."},
+        {"title": "Add the library and all the course code", "why": "One download gives you every program for the year.",
+         "do": ["Click Download the student code library on this page and save AgriSenseStudent.zip.",
+                "Arduino IDE: Sketch > Include Library > Add .ZIP Library, choose the zip. Cloud Editor: Libraries > Import, choose the zip.",
+                "Open File > Examples > AgriSenseStudent. Count the examples."],
+         "see": "11 examples: AskForWater, LedFace, ReadSoil and Lesson6_1 to Lesson6_8.", "fix": ["Examples missing: close and reopen the editor after adding the library."],
+         "check": "You can see all 11 examples."},
+        {"title": "Run your first example", "why": "A working example proves the whole chain: computer, UNO, cable and Trainer.",
+         "do": ["Open File > Examples > AgriSenseStudent > ReadSoil. Plug the Qwiic cable into STUDENT QWIIC.",
+                "Click Upload. Open the Serial Monitor at 115200 baud."],
+         "code": "", "see": "A line every 2 seconds: Moisture … %  Soil temp … C  EC …  pH ….",
+         "fix": ["No answer from the Trainer: the cable is in the Coding panel's Qwiic socket, or the Trainer is not running trainer_studio."],
+         "check": "ReadSoil prints soil readings."},
+        {"title": "Read the cheat sheet", "why": "You will use these commands in every coding lab.",
+         "do": ["Read the commands in the Parts and connections table above. For each, write one thing you could build with it."],
+         "see": "An idea for every command.", "fix": [], "check": "Ideas written in your journal."},
+    ],
+    "table": ["Computer", "Program", "Who changes it", "What it does"],
+    "rows": ["Trainer XIAO", "Build Deck XIAO", "UNO R4 WiFi", "Library examples (how many?)"],
+    "questions": ["Why are students not allowed to change the Trainer's program?", "What does the AgriSenseStudent library save you from writing?",
+                  "Which command would you use to check the probe before using a moisture reading?"],
+    "challenge": "Open the LedFace example and find the lines that draw the happy face. Change one 0 to a 1 and upload: what changed on the LED grid?",
+    "exit": "Name the program that runs on each of the three computers.",
+    "words": {"Firmware": "The program that runs on a device's controller.", "Library": "Ready-made code you add to your editor.", "Example": "A complete program inside a library you can open and upload."},
+    "ffa": ["CDE practice: ATMS emerging technology (programming tools).", "Career Ready Practices: CRP.11."],
+}
+GUIDES["0.9"] = {
+    "big_idea": "Three controllers run three programs; students program only the UNO, with one library that holds every course program.",
+    "before": ["Install the Arduino IDE (or set up Cloud Editor accounts) and the UNO R4 board package on every computer.",
+               "Download AgriSenseStudent.zip from this page and test adding it on one computer.", "Trainer running trainer_studio and online."],
+    "plan": [(5, "Which code runs where."), (10, "Set up the editor."), (10, "Add the library."), (15, "Run ReadSoil."), (5, "Cheat sheet.")],
+    "expect": ["11 examples after adding the library.", "ReadSoil values match Our tray within about 1 %."],
+    "answers": ["It runs the safety rules and talks to the website; a mistake could disable the pump interlocks, so only the teacher installs it.",
+                "All the details of talking to the Trainer over the Qwiic cable; students use simple commands instead.",
+                "trainer.probeOk()."],
+    "trouble": [("Cloud Editor will not import the zip", "Check the browser allows downloads; or use the IDE on a laptop."),
+                ("Two boards connected at once", "Unplug the Trainer's USB from the student computer so the UNO's port is easy to pick.")],
+    "assess": ["All three computers named with their program.", "Library added and ReadSoil running."],
+    "support": "Do the setup on the projector step by step while teams follow.", "stretch": "LedFace pixel challenge.",
+    "backup": "Computers not ready: do steps 1 and 5 on paper and set up next lesson.",
+}
+FFA["0.9"] = LABS["0.9"]["ffa"]
+import os as _os  # noqa: E402
+try:
+    with open(_os.path.join(_os.path.dirname(__file__), "..", "..", "firmware", "AgriSenseStudent", "examples", "ReadSoil", "ReadSoil.ino")) as _f:
+        LABS["0.9"]["steps"][3]["code"] = _f.read()
+except OSError:
+    pass
