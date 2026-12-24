@@ -10,9 +10,16 @@
 <div class="grid side">
   <div class="stack">
     <div class="card"><div class="eyebrow">Your goal</div><h2 style="margin-top:4px">{{ c.goal }}</h2></div>
+    {% if c.intro %}<div class="card"><h2>How it works</h2>{% for p in c.intro %}<p>{{ p }}</p>{% endfor %}</div>{% endif %}
+    {% if c.parts %}<div class="card"><h2>Parts and connections</h2><div class="table-wrap"><table class="t"><tr><th>Part</th><th>Where</th><th>What it does</th><th>How it connects</th></tr>
+      {% for p in c.parts %}<tr><td><b>{{ p[0] }}</b></td><td>{{ p[1] }}</td><td>{{ p[2] }}</td><td>{{ p[3] }}</td></tr>{% endfor %}</table></div></div>{% endif %}
     {% for s in c.steps %}
     <div class="card lab-step"><div class="row between"><h3 style="margin:0"><span class="step-no">{{ loop.index }}</span>{{ s.title }}</h3></div>
-      <ul style="margin:10px 0">{% for d in s.do %}<li>{{ d }}</li>{% endfor %}</ul>
+      {% if s.why %}<p class="muted" style="margin:8px 0 0"><b>Why:</b> {{ s.why }}</p>{% endif %}
+      <ol style="margin:10px 0;padding-left:20px">{% for d in s.do %}<li style="margin-bottom:4px">{{ d }}</li>{% endfor %}</ol>
+      {% if s.see %}<div class="see-it"><b>What you should see:</b> {{ s.see }}</div>{% endif %}
+      {% if s.fix %}<details style="margin:6px 0"><summary><b>If not, try this</b></summary><ul style="margin:6px 0;padding-left:18px">{% for f in s.fix %}<li>{{ f }}</li>{% endfor %}</ul></details>{% endif %}
+      {% if s.tip %}<p class="hint" style="margin:4px 0"><b>Tip:</b> {{ s.tip }}</p>{% endif %}
       <div class="done-when"><b>You're done when:</b> {{ s.check }}</div></div>
     {% endfor %}
     <div class="card"><h2>Data table</h2>
@@ -26,6 +33,8 @@
     <div class="card"><h2>You need</h2><ul style="margin:0;padding-left:18px">{% for n in c.need %}<li>{{ n }}</li>{% endfor %}</ul></div>
     {% if c.safety %}<div class="card" style="border-color:var(--warn)"><h2 style="color:var(--warn-ink)">Safety</h2><ul style="margin:0;padding-left:18px">{% for n in c.safety %}<li>{{ n }}</li>{% endfor %}</ul></div>{% endif %}
     <div class="card"><h2>Words to know</h2>{% for w, d in c.words.items() %}<p style="margin:0 0 8px"><b>{{ w }}</b>: {{ d }}</p>{% endfor %}</div>
+    {% if c.ffa %}<div class="card"><h2>FFA, SAE and careers</h2><ul style="margin:0;padding-left:18px">{% for n in c.ffa %}<li>{{ n }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if c.exit %}<div class="card"><div class="eyebrow">Exit ticket</div><p style="margin:4px 0 0"><b>{{ c.exit }}</b></p></div>{% endif %}
     <div class="card advisor ok"><div class="eyebrow">Finished early?</div><h3 style="margin:4px 0 0">{{ c.challenge }}</h3></div>
   </div>
 </div>

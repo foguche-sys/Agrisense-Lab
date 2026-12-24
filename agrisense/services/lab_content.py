@@ -639,5 +639,10 @@ LABS = {
 }
 
 
+from .lab_details import apply as _deepen  # noqa: E402  deeper steps for Labs 1-4 (Dec 2026)
+from .lab_unit0 import LABS as _U0  # noqa: E402  Unit 0 (Know Your Kit) comes first
+LABS = {**_U0, **_deepen(LABS)}
+
+
 def lab(code):
     return LABS.get(code)

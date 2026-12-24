@@ -58,6 +58,12 @@ AFNR_PATHWAYS = {"PST": "Power, Structural & Technical Systems", "PS": "Plant Sy
 
 # lesson -> dict(ngss=[(code, "primary"|"supports")], sep=[..], ccc=[..], csta=[..], afnr=[..])
 MAP = {
+    "0.1": dict(ngss=[("HS-ETS1-2", "supports")], sep=[2], ccc=[4, 6], csta=["3B-CS-02"], afnr=["PST.05.02"]),
+    "0.2": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3], ccc=[5], csta=["2-CS-03"], afnr=["PST.05.01", "PST.03.04"]),
+    "0.3": dict(ngss=[("HS-ETS1-2", "supports")], sep=[2, 3], ccc=[4], csta=["2-CS-02", "3B-CS-02"], afnr=["PST.05.02"]),
+    "0.4": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3, 4], ccc=[2, 4], csta=["2-CS-02", "2-DA-08"], afnr=["PST.05.01", "PST.05.02"]),
+    "0.5": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3, 6], ccc=[5, 6], csta=["3B-CS-02", "2-CS-03"], afnr=["PST.05.01", "PST.03.04"]),
+    "0.6": dict(ngss=[("HS-ETS1-3", "supports")], sep=[2, 3], ccc=[4, 7], csta=["2-CS-02", "3A-CS-03"], afnr=["PST.05.02", "ESS.03.03"]),
     "1.1": dict(ngss=[("MS-LS1-5", "supports"), ("HS-ESS2-5", "supports")], sep=[1, 3], ccc=[6, 2],
                 csta=["2-DA-08"], afnr=["PS.02.02", "PS.02.01"]),
     "1.2": dict(ngss=[("HS-ESS2-5", "supports")], sep=[3, 4], ccc=[3],

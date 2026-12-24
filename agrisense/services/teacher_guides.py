@@ -481,5 +481,9 @@ GUIDES = {
 }
 
 
+from .lab_unit0 import GUIDES as _U0  # noqa: E402
+GUIDES = {**_U0, **GUIDES}
+
+
 def guide(code):
     return GUIDES.get(code)

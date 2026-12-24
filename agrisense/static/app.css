@@ -248,3 +248,4 @@ details summary { cursor: pointer; font-weight: 600; }
 @media print { .btn, button { display: none !important; } }
 
 .module-video{width:100%;border-radius:10px;margin:12px 0 6px;background:#000;aspect-ratio:16/9}
+.see-it { background: var(--info-soft); border-left: 4px solid var(--info, #3b82f6); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 14px; }

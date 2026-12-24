@@ -3,7 +3,7 @@ from agrisense.services import catalog as C
 from agrisense.services import lab_content as L
 from agrisense.services import standards as S
 
-ORDER = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11", "2.1", "2.2", "2.3", "2.4", "2.5",
+ORDER = ["0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11", "2.1", "2.2", "2.3", "2.4", "2.5",
          "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "4.1", "4.2", "4.3", "4.4"]
 
 
@@ -27,7 +27,7 @@ def test_old_numbering_moves_rows_with_their_content(db):
     C.seed_catalog(db)
     assert db.val("SELECT code FROM lessons WHERE id = ?", drying_id) == "1.7"
     assert db.val("SELECT title FROM lessons WHERE code = '1.3'") == "Build the Trainer pump loop"
-    assert db.val("SELECT COUNT(*) AS n FROM lessons") == 26
+    assert db.val("SELECT COUNT(*) AS n FROM lessons") == len(ORDER)
 
 
 def test_new_lab_pages_and_sheets(client, db):
@@ -37,4 +37,4 @@ def test_new_lab_pages_and_sheets(client, db):
         assert L.LABS[code]["goal"][:30] in page
         assert "Claim, evidence, reasoning" in client.get(f"/labs/{code}/sheet").get_data(as_text=True)
     home = client.get("/").get_data(as_text=True)
-    assert "26 lessons" in home and "Build deck" in home and "Student Arduino" in home and "Simulation" in home
+    assert f"{len(ORDER)} lessons" in home and "Build deck" in home and "Student Arduino" in home and "Simulation" in home

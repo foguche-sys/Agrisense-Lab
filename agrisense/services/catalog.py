@@ -3,6 +3,19 @@ from ..db import jdump, new_id
 
 # Lab 1 runs on the Starter kit, in this order; the Field add-on only adds logging in every tray and outdoors (KIT_NOTE).
 LESSONS = [
+    # Unit 0: Know Your Kit (before Lab 1): every part, where it plugs in, what it does, and how to check it with a meter
+    ("0.1", "Meet your lab kit", "activity", "Find, name and explain every part of the Starter kit, sort them by job (sense, think, act, communicate, show) and follow every cable.",
+     "45 min", "kit", "", ["Unpack and check", "Tour the Trainer Board", "Sort by job", "Follow the cables"]),
+    ("0.2", "Power up safely and use a multimeter", "activity", "Power the Trainer in the right order, read its screen and measure 3.3 V, 5 V and 12 V; beep-test a lead.",
+     "45 min", "trainer", "", ["Power up in order", "Set up the meter", "Measure the power posts", "Beep test a lead"]),
+    ("0.3", "The controller and the data path", "lab", "Follow a reading from a knob to the website and a command back to the fan; time both and explain the delay.",
+     "45 min", "trainer", "", ["Draw the data path", "Time a reading", "Time a command", "Explain the difference"]),
+    ("0.4", "Sensors and how they connect", "lab", "Connect the soil probe, pressure sensor, float switch and the AIR and LIGHT pods, and prove each one works by changing what it measures.",
+     "45 min", "trainer", "", ["Connect the probe", "Change the probe reading", "Float and pressure", "AIR and LIGHT pods"]),
+    ("0.5", "Outputs and how they connect", "lab", "Switch the LED bar, buzzer, servo, fan, motor and grow light from the dashboard and measure the 12 V that reaches each one.",
+     "45 min", "trainer", "", ["LED bar, buzzer, servo", "Fan through relay 2", "Motor speed and direction", "Grow light dimming"]),
+    ("0.6", "Water station, Build Deck and student Arduino", "lab", "Follow the water, test the pump's safety stops, send a Build Deck reading to tray E and ask for water from the UNO R4.",
+     "45 min", "kit", "", ["Follow the water", "Test the safety stops", "Follow a Build Deck reading", "Ask from the student Arduino"]),
     ("1.1", "Meet the soil bench", "activity", "Tour the five trays, name each soil and predict which one holds the most water.",
      "30 min", "bench", "HS-LS2-1,SEP-1", ["Predict", "Observe the trays", "Record first readings"]),
     ("1.2", "Reading the probe", "activity", "What moisture, temperature, EC and pH mean; move the Trainer's probe from tray to tray and record every reading.",
@@ -75,14 +88,14 @@ KIT_NOTE = {  # what the optional Field add-on changes; every lesson runs on the
     "4.3": "Field add-on: map your own field nodes outdoors",
     "4.4": "Field add-on: zones from a real field",
 }
-EQUIPMENT = {"bench": "Soil bench", "trainer": "Trainer board", "deck": "Build deck", "r4": "Student Arduino", "data": "Data", "ai": "AI Lab",
+EQUIPMENT = {"kit": "Whole kit", "bench": "Soil bench", "trainer": "Trainer board", "deck": "Build deck", "r4": "Student Arduino", "data": "Data", "ai": "AI Lab",
              "climate": "Trainer + pods", "sim": "Simulation", "map": "Map"}
 
 RENUMBER_2026 = {"1.3": "1.7", "1.6": "1.3", "1.7": "1.8", "1.8": "1.9", "1.9": "1.11"}
 
 
 PLANS = [   # website licences (Nov 2026). Hardware kits are on /kits (services/kits.py).
-    ("pilot", "Pilot", 0, "Free website licence for one school for one semester: all 26 lessons, the AI Lab and the Field Studio. "
+    ("pilot", "Pilot", 0, "Free website licence for one school for one semester: every lesson, the AI Lab and the Field Studio. "
                           "The kit is bought separately at pilot pricing (see Kits and pricing)."),
     ("virtual", "Virtual", 30000, "No hardware: every lesson in simulation mode, the AI Lab and the Field Studio, for one school."),
     ("school", "School", 30000, "Per kit per year, with a Starter kit: all lessons on real hardware, unlimited classes, data exports, support."),

@@ -10,7 +10,7 @@
   <p><b>Goal:</b> {{ c.goal }} <span class="muted">({{ lesson.duration }})</span></p>
   {% if c.safety %}<p class="sheet-safety"><b>Safety:</b> {{ c.safety|join(' ') }}</p>{% endif %}
   <h2>Steps</h2>
-  {% for s in c.steps %}<div class="sheet-step"><span class="box"></span><div><b>{{ loop.index }}. {{ s.title }}.</b> {{ s.do|join(' ') }}<br><small class="muted">Done when: {{ s.check }}</small></div></div>{% endfor %}
+  {% for s in c.steps %}<div class="sheet-step"><span class="box"></span><div><b>{{ loop.index }}. {{ s.title }}.</b> {{ s.do|join(' ') }}<br>{% if s.see %}<small><b>You should see:</b> {{ s.see }}</small><br>{% endif %}<small class="muted">Done when: {{ s.check }}</small></div></div>{% endfor %}
   {% if lesson.code in ('1.1','1.7','2.1') %}<h2>My prediction (before you look)</h2><div class="lines"><div></div><div></div></div>{% endif %}
   <h2>Data</h2>
   <table class="sheet-table"><tr>{% for h in c.table %}<th>{{ h }}</th>{% endfor %}</tr>
@@ -22,6 +22,7 @@
   <p class="sheet-q"><b>Claim</b> (what did you find out?)</p><div class="lines"><div></div><div></div></div>
   <p class="sheet-q"><b>Evidence</b> (which numbers show it?)</p><div class="lines"><div></div><div></div></div>
   <p class="sheet-q"><b>Reasoning</b> (why do the numbers prove it?)</p><div class="lines"><div></div><div></div><div></div></div>
+  {% if c.exit %}<p class="sheet-q"><b>Exit ticket:</b> {{ c.exit }}</p><div class="lines"><div></div><div></div></div>{% endif %}
   <p class="sheet-challenge"><b>Finished early?</b> {{ c.challenge }}</p>
   <p class="sheet-words">{% for w, d in c.words.items() %}<b>{{ w }}</b>: {{ d }} {% endfor %}</p>
 </div>

@@ -74,7 +74,8 @@ def create_app(test_config=None):
         from .services import catalog
         mine = roles_of(getattr(g, "memberships", []) or [])
         return {"csrf_token": auth.csrf_token, "any_role": lambda *r: bool(mine & set(r)), "allowed": auth.allowed, "ROLES": ROLES,
-                "my_roles": mine, "site": app.config["SITE_NAME"], "EQUIPMENT": catalog.EQUIPMENT, "KIT_NOTE": catalog.KIT_NOTE}
+                "my_roles": mine, "site": app.config["SITE_NAME"], "EQUIPMENT": catalog.EQUIPMENT, "KIT_NOTE": catalog.KIT_NOTE,
+                "LESSON_COUNT": len(catalog.LESSONS)}
 
     @app.template_filter("ago")
     def _ago(ts):
