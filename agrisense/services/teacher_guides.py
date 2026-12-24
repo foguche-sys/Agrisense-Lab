@@ -136,7 +136,7 @@ GUIDES = {
         "assess": ["Three voltages measured and judged against the ranges.", "The comparison answer gives a method to decide which probe to trust."],
         "support": "Give a labelled photo of the deck; students match labels to parts.",
         "stretch": "Measure the 5 V jack with the pods connected and disconnected. Does the voltage drop under load?",
-        "backup": "If the deck is not ready, do the parts and meter steps on the Trainer's test jacks and use the Trainer probe for the go-live step.",
+        "backup": "If the deck is not ready, do the meter steps on the Trainer's front panel (posts 1 to 5 and the L2 fan jacks with the fan ON) and use the Trainer probe for the go-live step.",
     },
     "1.7": {
         "big_idea": "Sand dries fastest and clay slowest, so each soil needs its own watering schedule.",
