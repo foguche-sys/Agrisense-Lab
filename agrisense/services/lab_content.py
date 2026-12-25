@@ -648,8 +648,20 @@ from .catalog import LESSONS as _ORDER  # noqa: E402
 _ALL = {**_U0, **_deepen(LABS), **_U5, **_U6, **_U7}
 LABS = {c: _ALL[c] for c, *_ in _ORDER if c in _ALL}
 from .lesson_figures import figures as _figures  # noqa: E402  pictures and diagrams for every lesson
+from .lesson_figures import F as _F  # noqa: E402
+from .lesson_media import SCIENCE as _SCI, STEPS as _STEPFIGS  # noqa: E402  science section + a picture in each step
 for _c, _lab in LABS.items():
-    _lab["figures"] = _figures(_c)
+    _used = set()
+    _sci = _SCI.get(_c)
+    if _sci:
+        _lab["science"] = {**_sci, "figs": [_F[k] for k in _sci.get("figs", []) if k in _F]}
+        _used |= set(_sci.get("figs", []))
+    for _i, _s in enumerate(_lab["steps"], 1):
+        _keys = [k for k in _STEPFIGS.get(_c, {}).get(_i, []) if k in _F]
+        _s["figs"] = [_F[k] for k in _keys]
+        _used |= set(_keys)
+    _usedfiles = {_F[k][0] for k in _used if k in _F}
+    _lab["figures"] = [f for f in _figures(_c) if f[0] not in _usedfiles]
 
 
 def lab(code):

@@ -255,3 +255,17 @@ pre.code { background: #0f1b16; color: #e6f2ec; border-radius: 8px; padding: 12p
 .lab-fig { margin: 0; background: #fff; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; overflow: hidden; }
 .lab-fig img { width: 100%; height: 190px; object-fit: contain; background: #fafaf7; display: block; }
 .lab-fig figcaption { font-size: 13px; padding: 8px 10px; color: var(--muted, #555); }
+
+/* science section and step pictures */
+.science { border-left: 5px solid #2a6fdb; }
+.formula-list { display: grid; gap: 10px; margin: 12px 0; }
+.formula { background: #f3f7ff; border: 1px solid #cfdcf7; border-radius: 10px; padding: 10px 14px; }
+.formula .f-name { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #2a6fdb; font-weight: 700; }
+.formula .f-eq { font: 600 19px/1.4 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; margin: 4px 0; color: #0f2a5c; overflow-wrap: anywhere; }
+.formula .f-ex { font-size: 14px; color: #374151; }
+.fig-grid.big, .fig-grid.step-figs { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); margin: 10px 0; }
+.fig-grid.big .lab-fig img, .fig-grid.step-figs .lab-fig img { height: 300px; }
+.sheet-science { border: 1px solid #cfdcf7; background: #f3f7ff; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 13px; }
+.sheet-formula { margin-top: 4px; } .sheet-formula code { font-weight: 700; }
+.sheet-fig { float: right; max-height: 120px; max-width: 210px; margin: 0 0 6px 10px; border: 1px solid #e5e7eb; border-radius: 6px; }
+.sheet-step::after { content: ""; display: block; clear: both; }
