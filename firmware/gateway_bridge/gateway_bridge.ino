@@ -24,7 +24,7 @@
 #include "agrisense_radio.h"
 #include "secrets.h"
 
-#define FW_VERSION "gateway-1.1.0"
+#define FW_VERSION "gateway-1.1.1"
 #if defined(ARDUINO_XIAO_ESP32S3)
 Adafruit_SSD1306 screen(128, 64, &Wire, -1);
 #else
@@ -127,7 +127,9 @@ void loop() {
   }
   if (WiFi.status() != WL_CONNECTED) { delay(20); return; }
   uint32_t now = millis();
-  if (readings.size() && (now - lastSend > 10000 || readings.size() >= 10)) {
+  // Send readings every 10 s (or at 10), and an empty report at least once a minute so the website
+  // shows the gateway Online even before any field node is running.
+  if ((readings.size() && (now - lastSend > 10000 || readings.size() >= 10)) || now - lastSend > 60000 || lastSend == 0) {
     batch["firmware"] = FW_VERSION; batch["rssi"] = WiFi.RSSI();
     String body; serializeJson(batch, body);
     forwarded += readings.size();
