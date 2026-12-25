@@ -72,7 +72,7 @@ LESSONS = [
     ("3.4", "Alarms and displays", "activity", "Build an operator panel: knobs as set points, the LED bar as a gauge, and buzzer alarms that mean something.",
      "45 min", "climate", "ETS1-2,SEP-6", ["Read the knobs", "Make a gauge", "Set the alarms", "Design the panel"]),
     ("3.5", "Motors on the farm", "activity", "Drive the motor at different speeds and directions and use it to model a shade cloth that closes on bright days.",
-     "45 min", "climate", "ETS1-2,SEP-3", ["Speed and direction", "Time a shade cloth", "Plan the shade", "Link it to light"]),
+     "45 min", "climate", "ETS1-2,SEP-3", ["Speed and direction", "Time a shade cloth", "Plan the shade", "Link it to light", "Graph it and find the stall"]),
     ("3.6", "Is the irrigation healthy?", "lab", "Use pump pressure to tell a healthy line from a blocked or leaking one, and make a troubleshooting chart.",
      "45 min", "trainer", "ETS1-3,SEP-3,SEP-4", ["Normal pressure", "Blocked line", "Leak", "Troubleshooting chart"]),
     ("3.7", "Automate the greenhouse", "lab", "Build a closed-loop automation (water, cool, light and two alarms), test every rule by changing its sensor, and compare it with a timer.",
@@ -120,6 +120,8 @@ LESSONS = [
      "2 × 45 min", "r4", "", ["Set your numbers", "Upload the code", "Locked, then unlocked", "Check the result"]),
     ("6.8", "Capstone: Farm Monitor", "lab", "Start from the Farm Monitor code, add two features for a real user, test them and present your design.",
      "2 × 45 min", "r4", "", ["Upload the code", "Choose your features", "Build and test", "Present"]),
+    ("6.9", "Measure the tank with sound", "lab", "Wire an ultrasonic sensor to the UNO, measure distance by echo, correct it for air temperature and turn it into a tank water level.",
+     "45 min", "r4", "", ["Wire the sensor", "Upload the code", "Check against a ruler", "Measure the tank", "Test the temperature effect"]),
     # Unit 7: the Internet of Things on the farm (devices, networks, cloud API, apps, security)
     ("7.1", "What is IoT? Your kit in four layers", "activity", "Find every device, network, cloud service and app in the kit and trace how one reading becomes one action.",
      "45 min", "kit", "", ["Find the things", "Name the networks", "Explore the cloud", "Draw the four layers"]),
@@ -134,6 +136,10 @@ LESSONS = [
     ("7.6", "Keep the connected farm safe", "activity", "List IoT risks, revoke and replace a key, match risks to protections and write a farm security checklist.",
      "45 min", "data", "", ["Spot the risks", "Revoke and replace a key", "Match risks to protections", "Write the farm checklist"]),
 ]
+
+from .lesson_extras import EXTRA_STEPS as _XS  # noqa: E402  extra hands-on steps (measure and compare, graphs, speed tests)
+LESSONS = [(c, t, k, sm, d, e, st, list(p) + [x["title"] for x in _XS.get(c, []) if x["title"] not in p])
+           for c, t, k, sm, d, e, st, p in LESSONS]
 
 KIT_NOTE = {  # what the optional Field add-on changes; every lesson runs on the Starter kit (or the Virtual plan, in simulation)
     "1.7": "Field add-on: logs every tray, so loam joins the comparison",

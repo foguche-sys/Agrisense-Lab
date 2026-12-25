@@ -90,6 +90,8 @@ F = {
     "part_motor": (L + "part_motor.png", "DC motor, labelled"),
     "part_knob": (L + "part_knob.png", "Knob (potentiometer): how a set point becomes a voltage"),
     "part_buzzer": (L + "part_buzzer.png", "Buzzer (alarm), labelled"),
+    "part_hcsr04": (L + "part_hcsr04.png", "HC-SR04 ultrasonic sensor (add-on), labelled"),
+    "how_ultrasonic": (L + "how_ultrasonic.png", "How an echo measures tank level: d = time × speed ÷ 2, level = D − d"),
     # more science diagrams
     "how_ohm": (L + "how_ohm.png", "Ohm's law triangle: V = I × R, with kit examples"),
     "how_linefit": (L + "how_linefit.png", "Linear regression: fit a line and solve for the refill point"),
@@ -146,7 +148,7 @@ BY_LESSON = {
     "5.1": ["careers", "field_kit"], "5.2": ["zones", "roi"], "5.3": ["ec", "bands"], "5.4": ["calibration", "plug_probe"], "5.5": ["roi"],
     "5.6": ["ec"], "5.7": ["zones"], "5.8": ["zones", "field_kit"],
     "6.1": ["setup_loop", "student_port"], "6.2": ["student_port", "data_path"], "6.3": ["bands", "outputs_a"], "6.4": ["drying"], "6.5": ["vpd"],
-    "6.6": ["web_data"], "6.7": ["states", "waterstation"], "6.8": ["student_port", "outputs_a"],
+    "6.6": ["web_data"], "6.7": ["states", "waterstation"], "6.8": ["student_port", "outputs_a"], "6.9": ["student_port", "waterstation"],
     "7.1": ["iot_layers", "field_kit", "render_outdoor", "antenna_boxes"], "7.2": ["api", "web_feeds"], "7.3": ["api", "vpd", "web_dashboard"],
     "7.4": ["api", "loop"], "7.5": ["rssi", "antennas", "field_kit"], "7.6": ["iot_layers", "api"],
 }

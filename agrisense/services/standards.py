@@ -10,6 +10,7 @@ NGSS = {
     "HS-ESS2-5": "Plan and conduct an investigation of the properties of water and its effects on Earth materials and surface processes.",
     "HS-ESS3-4": "Evaluate or refine a technological solution that reduces impacts of human activities on natural systems.",
     "HS-ETS1-2": "Design a solution to a complex real-world problem by breaking it down into smaller, more manageable problems that can be solved through engineering.",
+    "HS-PS4-1": "Use mathematical representations to support a claim regarding relationships among the frequency, wavelength, and speed of waves traveling in various media.",
     "HS-ETS1-3": "Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs.",
     "MS-ESS3-3": "Apply scientific principles to design a method for monitoring and minimizing a human impact on the environment.",
     "MS-LS1-5": "Construct a scientific explanation based on evidence for how environmental and genetic factors influence the growth of organisms.",
@@ -145,6 +146,7 @@ MAP.update({
     "7.5": dict(ngss=[("HS-ETS1-3", "supports")], sep=[3, 4], ccc=[3], csta=["2-DA-08", "3B-DA-06"], afnr=["PST.05.01", "PST.05.03"]),
     "7.6": dict(ngss=[("HS-ETS1-3", "supports")], sep=[7], ccc=[2], csta=["3A-IC-24", "3B-IC-25"], afnr=["PST.05.02"]),
     "6.8": dict(ngss=[("HS-ETS1-2", "primary"), ("HS-ETS1-3", "primary")], sep=[1, 6, 8], ccc=[4], csta=["3A-AP-16", "3A-AP-13", "2-AP-17"], afnr=["PST.05.02"]),
+    "6.9": dict(ngss=[("HS-PS4-1", "primary"), ("HS-ETS1-2", "supports")], sep=[3, 4, 5], ccc=[2, 3], csta=["3A-AP-16", "3A-AP-13"], afnr=["PST.05.02"]),
 })
 
 from .catalog import LESSONS as _LESSONS  # noqa: E402  keep MAP in lesson order

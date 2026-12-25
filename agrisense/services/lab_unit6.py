@@ -324,6 +324,75 @@ def _upload_step(code_key, extra_see):
             "check": "The code uploaded and the Serial Monitor shows its first lines."}
 
 
+CODE["6.9"] = r'''// Lesson 6.9 Measure the tank with sound: an HC-SR04 ultrasonic sensor on the UNO R4 reads the water level
+// without touching the water. The speed of sound is corrected with the air temperature from the Trainer's AIR pod.
+// Wiring (UNO headers): HC-SR04 Vcc -> 5V, Gnd -> GND, Trig -> D7, Echo -> D8. Keep the Qwiic cable in STUDENT QWIIC.
+#include <AgriSenseStudent.h>
+
+const int TRIG_PIN = 7;
+const int ECHO_PIN = 8;
+const float TANK_DEPTH_CM = 30.0;   // measure it: from the sensor's face down to the tank floor
+const float LOW_LEVEL_CM = 5.0;     // below this the LED on the UNO lights: time to refill
+const int SAMPLES = 5;              // average 5 echoes to smooth the noise
+AgriSenseStudent trainer;
+
+// Speed of sound in air rises with temperature (m/s).
+float soundSpeed(float airC) {
+  return 331.3 + 0.606 * airC;
+}
+
+// One echo: returns the distance in cm, or -1 if no echo came back.
+float readDistanceCm(float airC) {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);          // a 10 microsecond pulse starts one measurement
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  unsigned long us = pulseIn(ECHO_PIN, HIGH, 30000UL);   // wait at most 30 ms (about 5 m), never freeze
+  if (us == 0) return -1;
+  return (us / 1000000.0) * soundSpeed(airC) * 100.0 / 2.0;   // down and back, so divide by 2
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1500);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(LED_BUILTIN, OUTPUT);
+  trainer.begin();
+  Serial.println("air_C,speed_m_s,distance_cm,level_cm");
+}
+
+void loop() {
+  float airC = 20.0;                                  // used if the AIR pod is missing
+  if (trainer.update() && trainer.hasAir()) airC = trainer.airTemp();
+
+  float total = 0;
+  int good = 0;
+  for (int i = 0; i < SAMPLES; i++) {
+    float d = readDistanceCm(airC);
+    if (d > 2 && d < 400) { total += d; good++; }     // the HC-SR04 works from 2 to 400 cm
+    delay(60);                                        // let old echoes die away before the next ping
+  }
+  if (good == 0) {
+    Serial.println("No echo: is the sensor face down, level and at least 2 cm above the water?");
+    delay(1000);
+    return;
+  }
+
+  float distance = total / good;
+  float level = TANK_DEPTH_CM - distance;
+  digitalWrite(LED_BUILTIN, level < LOW_LEVEL_CM ? HIGH : LOW);
+
+  Serial.print(airC, 1);            Serial.print(",");
+  Serial.print(soundSpeed(airC), 1); Serial.print(",");
+  Serial.print(distance, 1);        Serial.print(",");
+  Serial.println(level, 1);
+  delay(1000);
+}
+'''
+
+
 LABS = {
     "6.1": {
         "hook": "Every smart farm machine runs a program someone wrote. Today you write and upload your first one: a light that blinks and a message to your computer.",
@@ -544,6 +613,65 @@ LABS = {
         "words": {"Feature": "Something the program does for the user.", "Test case": "A check of what should happen for a given input.", "Iteration": "Improving a design step by step."},
         "ffa": ["Research SAE (invention): your Farm Monitor; record hours in AET.", "CDE practice: ATMS emerging technology.", "Career Ready Practices: CRP.06, CRP.04, CRP.12."],
     },
+    "6.9": {
+        "hook": "Farmers lose crops when a water tank runs dry overnight. Can you measure how much water is left without putting anything in the water?",
+        "goal": "Wire an ultrasonic sensor to the UNO, measure distance by echo, correct for air temperature, and turn it into a tank water level.",
+        "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC (for the air temperature)", "HC-SR04 ultrasonic sensor (add-on part) and 4 female-to-male jumper wires",
+                 "A ruler or tape measure", "The water station tank, or a bucket or tall container with water", "Tape or a strip of card to hold the sensor face down"],
+        "safety": ["Wire the sensor with the UNO unplugged from USB.", "Keep the sensor and the UNO dry: mount the sensor above the water and wipe up spills straight away.",
+                   "Plug the jumper wires into the UNO's own header sockets only, not into the Trainer."],
+        "intro": ["The HC-SR04 is a speaker and a microphone. The UNO asks it to send a short burst of 40 kHz sound. The sound bounces off the water surface, and the sensor holds its Echo pin HIGH until the echo returns.",
+                  "The UNO times that pulse in microseconds. Sound goes down AND back, so the distance is half of time × speed. Sound travels faster in warm air, so the code uses the AIR pod's temperature."],
+        "parts": [("HC-SR04", "On the tank, face down", "Sends sound and hears the echo", "4 jumper wires to the UNO"),
+                  ("Vcc and Gnd pins", "Sensor", "5 V power for the sensor", "UNO 5V and GND"),
+                  ("Trig pin", "Sensor", "A 10 µs pulse starts one measurement", "UNO D7"),
+                  ("Echo pin", "Sensor", "HIGH for as long as the sound is travelling", "UNO D8"),
+                  ("Qwiic cable", "UNO to STUDENT QWIIC", "Brings the air temperature from the Trainer", "Controller panel")],
+        "steps": [
+            {"title": "Wire the sensor", "why": "Four wires: power, ground, start and answer.",
+             "do": ["UNO unplugged. Connect HC-SR04 Vcc to UNO 5V, Gnd to UNO GND, Trig to D7 and Echo to D8.",
+                    "Plug the Qwiic cable from the UNO into STUDENT QWIIC on the Trainer's Controller panel."],
+             "see": "Four wires from the sensor to the UNO's header sockets, each in the right socket.",
+             "fix": ["Not sure which is which: the pin names are printed on the sensor's front, under the two round cans."],
+             "check": "Your partner checks all four wires against the list."},
+            {"title": "Upload the code", "why": "Every program goes through the same five steps: connect, choose the board, paste, upload, watch.",
+             "do": UPLOAD + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson6_9."],
+             "code": CODE["6.9"], "see": "A header line, then a line every second such as 21.4,344.3,19.8,10.2.",
+             "fix": ["'No echo': point the sensor straight down at a flat surface at least 2 cm away.",
+                     "Distance stuck at 0 or jumping wildly: Trig and Echo are swapped, or a jumper is loose.",
+                     "air_C stays 20.0: the AIR pod or the Qwiic cable is not connected; the code then assumes 20 °C."],
+             "check": "Distance lines appear in the Serial Monitor."},
+            {"title": "Check against a ruler", "why": "Never trust a sensor you have not checked.",
+             "do": ["Hold the sensor face down over a table. Measure the real distance with a ruler at 10, 20 and 30 cm and write the sensor's distance each time.",
+                    "Work out the error: sensor − ruler."],
+             "see": "The sensor is within about 1 cm of the ruler at each height.",
+             "fix": ["Always about 1 cm out: measure from the front of the round cans, not the back of the board."],
+             "check": "Three ruler and sensor pairs in the table."},
+            {"title": "Measure the tank", "why": "Distance becomes level once you know the tank depth.",
+             "do": ["Measure D: from the sensor's face to the tank floor. Put it in TANK_DEPTH_CM and upload again.",
+                    "Mount the sensor face down over the water. Write the level, then take out 1 litre (or a cup) of water and read again.",
+                    "Pour it back and watch the level rise."],
+             "see": "The level drops when you remove water and returns when you pour it back. The UNO's small LED lights below 5 cm.",
+             "fix": ["Level jumps around: the tank opening is narrow and the sound bounces off the walls; use a wider container or raise the sensor."],
+             "check": "Level before, after removing water, and after refilling."},
+            {"title": "Test the temperature effect", "why": "Good engineers know what changes their readings.",
+             "do": ["Use the formula to work out the distance for the same echo time at 5 °C and at 35 °C (a cold morning and a hot afternoon).",
+                    "Breathe on or cup the AIR pod to warm it, and watch air_C and the speed change."],
+             "see": "At 30 cm, the 30-degree swing changes the distance by about 1.6 cm without correction.",
+             "fix": [], "check": "Two distances worked out and the difference explained."},
+        ],
+        "table": ["Test", "Ruler or expected", "Sensor reading", "Difference"],
+        "rows": ["Ruler 10 cm", "Ruler 20 cm", "Ruler 30 cm", "Tank level (start)", "After removing water", "After refilling"],
+        "questions": ["Why does the code divide by 2?", "Why is it better to measure a tank level without touching the water?",
+                      "How would a farmer use this sensor with a rule or an alert on the website?"],
+        "challenge": "Turn the level into litres: measure the tank's inside length and width, and print litres = length × width × level ÷ 1000 (all in cm).",
+        "exit": "Write the two formulas that turn an echo time into a water level.",
+        "words": {"Ultrasonic": "Sound above 20 kHz, too high for people to hear.", "Echo": "Sound that bounces back from a surface.",
+                  "pulseIn()": "An Arduino command that times how long a pin stays HIGH, in microseconds.",
+                  "Resolution": "The smallest change a sensor can show."},
+        "ffa": ["CDE practice: ATMS (electrical and electronic systems, water management).", "Research SAE idea: log tank use over a week and predict refill days.",
+                "Career Ready Practices: CRP.04, CRP.08."],
+    },
 }
 
 GUIDES = {
@@ -620,4 +748,18 @@ GUIDES = {
             "trouble": [("Code stops compiling after many changes", "Go back to the last version that worked and add one change at a time.")],
             "assess": ["Two working, tested features.", "Clear presentation with a test result."], "support": "Offer a menu of features with hints.", "stretch": "A full-day log and chart.",
             "backup": "If hardware fails, present the design and code walkthrough."},
+    "6.9": {"big_idea": "Distance by echo is time × speed ÷ 2; sound speed changes with temperature, and a level is the tank depth minus that distance.",
+            "before": ["One HC-SR04 and 4 female-to-male jumper wires per team (about $3 to $4 each; add-on, not in the base kit).",
+                       "Fill the tank or a bucket. Wide containers work best: the sound spreads out about 15°.", "Have rulers ready."],
+            "plan": [(5, "Hook: a tank that runs dry at night."), (10, "Wire the sensor."), (10, "Upload."), (10, "Ruler check."), (10, "Tank and temperature.")],
+            "expect": ["Distances within about 1 cm of the ruler from 5 to 50 cm.", "A 30 °C change shifts a 30 cm reading by about 1.6 cm (about 0.18 % per °C)."],
+            "answers": ["The sound travels to the water and back, so time × speed is twice the distance.",
+                        "Nothing to rust, foul or leak, and the sensor never touches the water a crop or animal will drink.",
+                        "Send the level to a custom feed (7.3) and add a rule or alert when it drops below a refill level."],
+            "trouble": [("No echo", "Sensor not facing straight down, closer than 2 cm, or Echo and Trig swapped."),
+                        ("Readings jump", "Narrow container: echoes off the walls. Use a bucket or raise the sensor."),
+                        ("Upload works but nothing prints", "Serial Monitor at 115200 baud; press reset.")],
+            "assess": ["Ruler check within 1 cm.", "Level falls and rises with the water.", "Explains the ÷ 2."],
+            "support": "Give a printed wiring card with the four wires coloured.", "stretch": "Litres challenge, then post the level to the cloud with 7.3's code.",
+            "backup": "No sensors yet: run the formulas on the example echo times and measure a hallway with a phone's measure app for comparison."},
 }

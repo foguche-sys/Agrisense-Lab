@@ -495,9 +495,10 @@ LABS = {
         "steps": [
             {"title": "Speed and direction", "do": ["Set the motor to 30, 60 and 100, then −30 and −100. Describe what changes."],
              "check": "A description for each setting."},
-            {"title": "Time a shade cloth", "do": ["Tape a paper flag to the shaft. Time 10 turns at 30, 60 and 100.",
+            {"title": "Time a shade cloth", "do": ["Tape a paper flag to the shaft. Time 10 turns at 10, 20, 30, 60 and 100.",
+                                                   "Measure the voltage at each setting too: black probe on MOTOR −, red on MOTOR + (load jacks L3).",
                                                    "Work out turns per second at each setting."],
-             "check": "Three speeds in turns per second."},
+             "check": "Five speeds in turns per second, each with its voltage."},
             {"title": "Plan the shade", "do": ["A shade-cloth roller needs 25 turns to close. How long does it take at each speed?",
                                                "Choose a speed and explain the trade-off (fast versus gentle)."],
              "check": "A chosen speed with a reason."},
@@ -505,8 +506,8 @@ LABS = {
                                                  "Test by hand with the slider while covering and uncovering the LIGHT pod."],
              "check": "A rule written in words and tested by hand."},
         ],
-        "table": ["Setting", "Direction", "Time for 10 turns (s)", "Turns per second"],
-        "rows": ["30", "60", "100", "−30", "−100"],
+        "table": ["Setting", "Direction", "L3 volts (meter)", "Time for 10 turns (s)", "Turns per second"],
+        "rows": ["10", "20", "30", "60", "100", "−30", "−100"],
         "questions": ["Why does the motor not turn at very low settings?",
                       "Why should a shade cloth slow down before it reaches the end?",
                       "Name two farm machines where reversing a motor matters."],
@@ -648,6 +649,16 @@ from .catalog import LESSONS as _ORDER  # noqa: E402
 _ALL = {**_U0, **_deepen(LABS), **_U5, **_U6, **_U7}
 LABS = {c: _ALL[c] for c, *_ in _ORDER if c in _ALL}
 from .lesson_figures import figures as _figures  # noqa: E402  pictures and diagrams for every lesson
+from .lesson_extras import COMPONENTS as _COMP, EXTRA_STEPS as _XSTEPS, NOTES as _NOTES  # noqa: E402
+for _c, _lab in LABS.items():
+    if not _lab.get("parts") and _c in _COMP:
+        _lab["parts"] = _COMP[_c]
+    _have = {st["title"] for st in _lab["steps"]}
+    _lab["steps"] = list(_lab["steps"]) + [dict(x) for x in _XSTEPS.get(_c, []) if x["title"] not in _have]
+    if _c in _NOTES:
+        _lab["steps"][-1] = {**_lab["steps"][-1], "tip": _NOTES[_c]} if _c != "7.3" else _lab["steps"][-1]
+        if _c == "7.3":
+            _lab["challenge"] = (_lab.get("challenge", "") + " " + _NOTES[_c]).strip()
 from .lesson_figures import F as _F  # noqa: E402
 from .lesson_media import SCIENCE as _SCI, STEPS as _STEPFIGS  # noqa: E402  science section + a picture in each step
 for _c, _lab in LABS.items():

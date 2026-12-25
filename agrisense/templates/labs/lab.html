@@ -11,13 +11,13 @@
 <div class="grid side">
   <div class="stack">
     <div class="card"><div class="eyebrow">Your goal</div><h2 style="margin-top:4px">{{ c.goal }}</h2></div>
+    {% if c.parts %}<div class="card"><h2>Function of each component</h2><p class="muted" style="margin-top:-4px">Know what every part does before you start.</p><div class="table-wrap"><table class="t"><tr><th>Component</th><th>Where</th><th>Function</th><th>How it connects</th></tr>
+      {% for p in c.parts %}<tr><td><b>{{ p[0] }}</b></td><td>{{ p[1] }}</td><td>{{ p[2] }}</td><td>{{ p[3] }}</td></tr>{% endfor %}</table></div></div>{% endif %}
     {% if c.science %}<div class="card science"><div class="eyebrow">The science behind it</div><h2 style="margin-top:4px">{{ c.science.title }}</h2>
       {% for p in c.science.text %}<p>{{ p }}</p>{% endfor %}
       {% if c.science.formulas %}<div class="formula-list">{% for fm in c.science.formulas %}<div class="formula"><div class="f-name">{{ fm[0] }}</div><div class="f-eq">{{ fm[1] }}</div>{% if fm[2] %}<div class="f-ex"><b>Example:</b> {{ fm[2] }}</div>{% endif %}</div>{% endfor %}</div>{% endif %}
       {% if c.science.figs %}<div class="fig-grid big">{% for f in c.science.figs %}<figure class="lab-fig"><a href="{{ url_for('static', filename='img/' ~ f[0]) }}" target="_blank" rel="noopener"><img src="{{ url_for('static', filename='img/' ~ f[0]) }}" alt="{{ f[1] }}" loading="lazy"></a><figcaption>{{ f[1] }}</figcaption></figure>{% endfor %}</div>{% endif %}</div>{% endif %}
     {% if c.intro %}<div class="card"><h2>How it works on your kit</h2>{% for p in c.intro %}<p>{{ p }}</p>{% endfor %}</div>{% endif %}
-    {% if c.parts %}<div class="card"><h2>Parts and connections</h2><div class="table-wrap"><table class="t"><tr><th>Part</th><th>Where</th><th>What it does</th><th>How it connects</th></tr>
-      {% for p in c.parts %}<tr><td><b>{{ p[0] }}</b></td><td>{{ p[1] }}</td><td>{{ p[2] }}</td><td>{{ p[3] }}</td></tr>{% endfor %}</table></div></div>{% endif %}
     {% for s in c.steps %}
     <div class="card lab-step"><div class="row between"><h3 style="margin:0"><span class="step-no">{{ loop.index }}</span>{{ s.title }}</h3></div>
       {% if s.why %}<p class="muted" style="margin:8px 0 0"><b>Why:</b> {{ s.why }}</p>{% endif %}
