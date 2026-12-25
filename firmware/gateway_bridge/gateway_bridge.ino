@@ -13,7 +13,7 @@
 
   Board (Tools > Board): "XIAO_ESP32S3" for 2026 kits (standard Radio Board: 0.96" OLED on D4/D5 = GPIO5/6) or
   "Heltec WiFi LoRa 32(V3)" for first kits (built-in OLED). Radio pins and settings: agrisense_radio.h.
-  Libraries: RadioLib, ArduinoJson 7, Adafruit SSD1306 + Adafruit GFX.
+  Libraries: RadioLib 7.x (not 8+), ArduinoJson 7, Adafruit SSD1306 + Adafruit GFX.
 */
 #include <WiFi.h>
 #include <HTTPClient.h>

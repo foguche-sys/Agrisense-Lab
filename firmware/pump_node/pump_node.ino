@@ -27,7 +27,7 @@
     TRIG to GND on the Pump Protection board (keeps them off while the board starts). PUMP- / VALVE- = module OUT-. Valve opens 0.3 s before the pump and closes 0.3 s after. Pressure through the 10k/20k
     divider (sensor 0.5-4.5 V). 12 V monitor through 47k/10k (optional; shows "12V --" if not fitted).
     XIAO: never use D6 (GPIO43) for a relay - it carries boot messages at power-up. D8-D10 belong to the radio.
-  Libraries (Arduino Library Manager): RadioLib, Adafruit SSD1306 + Adafruit GFX.
+  Libraries (Arduino Library Manager): RadioLib 7.x (not 8+), Adafruit SSD1306 + Adafruit GFX.
   No Wi-Fi and no keys: this node only talks LoRa, so there is no secrets.h.
 */
 #include <Wire.h>

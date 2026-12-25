@@ -12,7 +12,7 @@
 // 14 dBm (the report measured up to 19.6 dBm). Do not change these to "make range better": a different
 // channel width or frequency is outside what was certified. Every node and the gateway must match.
 #pragma once
-#include <RadioLib.h>
+#include <RadioLib.h>   // needs RadioLib 7.x: version 8 changed begin() and this file will not compile
 #include <SPI.h>
 
 const float LORA_MHZ = 909.4;

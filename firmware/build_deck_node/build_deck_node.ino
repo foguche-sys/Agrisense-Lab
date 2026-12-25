@@ -23,7 +23,7 @@
     "Heltec WiFi LoRa 32(V3)" / "ESP32S3 Dev Module" (first kits): wiring sheet W2
        RS485 TX GPIO4  RX GPIO40  DE/RE GPIO41 | pods SDA GPIO5 SCL GPIO6 | 12 V GPIO7 | button GPIO0 (PRG)
        built-in OLED SDA GPIO17, SCL GPIO18, RST GPIO21; Vext GPIO36 LOW = screen power on
-  Libraries: Adafruit AHTX0, Adafruit SSD1306 + GFX, ArduinoJson 7, RadioLib (LoRa mode only).
+  Libraries: Adafruit AHTX0, Adafruit SSD1306 + GFX, ArduinoJson 7, RadioLib 7.x (not 8+) (LoRa mode only).
 */
 #define SEND_WIFI 1
 #define SEND_LORA 2

@@ -25,7 +25,7 @@ Lid button: **press** = STOP. **Hold 3 s** while idle = a 5 s test run, to prime
 2. **File > Preferences > Additional boards manager URLs**: paste
    `https://espressif.github.io/arduino-esp32/package_esp32_index.json` and click **OK**.
 3. **Tools > Board > Boards Manager**: search **esp32**, install **esp32 by Espressif Systems** (3.0.x).
-4. **Tools > Manage Libraries**: install **RadioLib**, **Adafruit SSD1306** (click **Install all** so Adafruit GFX and BusIO come too).
+4. **Tools > Manage Libraries**: install **RadioLib version 7.x** (in the version dropdown pick the newest 7.x, NOT 8 or later: RadioLib 8 changed radio.begin and the sketch will not compile), **Adafruit SSD1306** (click **Install all** so Adafruit GFX and BusIO come too).
 5. Open `pump_node.ino`. `pump_logic.h` opens as a second tab; that is correct.
 6. Pick the board under **Tools > Board > esp32**:
    - **XIAO_ESP32S3** for 2026 kits (Seeed XIAO ESP32S3 + Wio-SX1262 on the standard Radio Board), or
