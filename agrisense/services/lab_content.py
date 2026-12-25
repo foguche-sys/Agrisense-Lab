@@ -650,6 +650,12 @@ _ALL = {**_U0, **_deepen(LABS), **_U5, **_U6, **_U7}
 LABS = {c: _ALL[c] for c, *_ in _ORDER if c in _ALL}
 from .lesson_figures import figures as _figures  # noqa: E402  pictures and diagrams for every lesson
 from .lesson_extras import COMPONENTS as _COMP, EXTRA_STEPS as _XSTEPS, NOTES as _NOTES  # noqa: E402
+from .lesson_extras import FFA_ADD as _FFA, SAFETY_ADD as _SAF, NEED_ADD as _NEED  # noqa: E402
+for _c, _lab in LABS.items():
+    for _key, _src in (("ffa", _FFA), ("safety", _SAF), ("need", _NEED)):
+        _add = [x for x in _src.get(_c, []) if x not in _lab.get(_key, [])]
+        if _add:
+            _lab[_key] = list(_lab.get(_key, [])) + _add
 for _c, _lab in LABS.items():
     if not _lab.get("parts") and _c in _COMP:
         _lab["parts"] = _COMP[_c]

@@ -150,3 +150,39 @@ NOTES = {
     "0.6": "The float switch only says OK or LOW. In lesson 6.9 you add an ultrasonic sensor to the UNO and measure the actual water level by echo.",
     "7.3": "Extension: post the tank level from lesson 6.9 to a custom feed instead of VPD, and add an alert when it drops below your refill level.",
 }
+
+# Audit (Dec 2026): every lesson gets an SAE link, every hands-on lesson a safety note, and "You need" lists
+# include the tools the extra steps use.
+FFA_ADD = {
+    "0.9": ["Foundational SAE: career exploration. Interview someone who programs farm equipment or sensors; record it in AET."],
+    "1.8": ["Placement SAE idea: build a monitoring dashboard for the school greenhouse or a local grower; log the hours in AET."],
+    "1.11": ["Research SAE: turn your field decision report into an experiment you repeat next season; record it in AET."],
+    "2.3": ["Research SAE idea: track how often a sensor gives bad data over a month, and why."],
+    "2.5": ["Foundational SAE: agricultural literacy. Explain AI in farming to a younger class or your chapter."],
+    "3.3": ["School-Based Enterprise SAE: run the school greenhouse's climate control and record it in AET."],
+    "3.4": ["Entrepreneurship SAE idea: design and sell an alarm panel for a local greenhouse or poultry house."],
+    "3.5": ["Research SAE idea: compare air temperature under shade cloth and in full sun."],
+    "5.7": ["Service Learning SAE idea: make clear, readable maps for a community garden or local farm."],
+    "6.1": ["Foundational SAE: career exploration. List three agriculture jobs that use programming; record it in AET."],
+    "6.2": ["Research SAE idea: compare your Trainer's readings with a commercial weather station or soil probe."],
+    "6.3": ["Entrepreneurship SAE idea: a dry-soil alarm for home gardeners."],
+    "6.4": ["Research SAE idea: test how averaging changes the number of false alarms."],
+    "6.5": ["School-Based Enterprise SAE: log VPD in the school greenhouse and advise the growers."],
+    "7.1": ["Foundational SAE: career exploration. Find two IoT or precision ag technician jobs and their training."],
+    "7.2": ["Placement SAE idea: help a local farm or the school connect a sensor to the cloud."],
+    "7.4": ["Research SAE idea: log how often the network drops in a week and whether your fail-safe worked."],
+    "7.6": ["Foundational SAE: workplace safety. Write a cybersecurity checklist for your chapter's greenhouse or farm."],
+}
+_UNO_SAFETY = ["Hold the UNO by its edges; plug or unplug the Qwiic cable only while the USB cable is out.",
+               "Keep drinks away from the computer, the UNO and the Trainer."]
+SAFETY_ADD = {
+    "5.3": ["Wash your hands after handling soil and fertilizer.", "Never taste fertilizer; keep it in a labelled container."],
+    "6.3": _UNO_SAFETY, "6.4": _UNO_SAFETY, "6.5": _UNO_SAFETY, "6.6": _UNO_SAFETY,
+    "7.1": ["Look, don't unplug: leave every cable in place while the kit is powered.", "Keep water away from the Trainer and the computer."],
+}
+NEED_ADD = {
+    "1.4": ["A measuring cup marked in mL and a stopwatch (a phone is fine)"],
+    "3.1": ["A room thermometer (and a hygrometer if you have one), or a weather app"],
+    "3.2": ["A multimeter (for the volts step)", "Optional: a phone light-meter app"],
+    "3.5": ["A multimeter (for the volts step)"],
+}
