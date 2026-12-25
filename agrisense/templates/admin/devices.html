@@ -21,6 +21,8 @@
 
 {% for k in kits %}
 <div class="card" style="margin-top:20px"><h2>{{ k.name }} · trays</h2>
+  {% if manage %}<form method="post" action="{{ url_for('admin.update_kit', kit_id=k.id, school=school.id) }}" class="row" style="margin-bottom:10px">{{ csrf() }}
+    <label for="kn-{{ k.id }}" class="muted" style="margin:0">Kit name</label><input id="kn-{{ k.id }}" name="name" value="{{ k.name }}" maxlength="80" style="max-width:260px"><button class="btn small">Rename kit</button></form>{% endif %}
   <div class="table-wrap"><table class="t"><tr><th>Tray</th><th>Soil</th><th>Label</th><th>Crop</th></tr>
   {% for t in k.trays %}<tr><td><b>{{ t.letter }}</b></td>
     {% if manage %}<td colspan="3"><form method="post" action="{{ url_for('admin.update_tray', tray_id=t.id, school=school.id) }}" class="row">{{ csrf() }}
@@ -31,15 +33,16 @@
 {% endfor %}
 
 <div class="card" style="margin-top:20px"><h2>Devices</h2>
-  <div class="table-wrap"><table class="t"><tr><th>Serial</th><th>Type</th><th>Status</th><th>Kit / tray / team</th><th>Signal · supply</th><th>Firmware</th><th>Assign</th><th></th></tr>
+  <div class="table-wrap"><table class="t"><tr><th>Serial</th><th>Type</th><th>Status</th><th>Kit / tray / team</th><th title="Filled in automatically each time the device reports">Signal · supply</th><th>Firmware</th><th>Edit name and kit / tray / team</th><th></th></tr>
   {% for d in devices %}<tr>
     <td><b class="mono">{{ d.serial }}</b>{% if d.name and d.name != d.serial %}<br><small>{{ d.name }}</small>{% endif %}</td>
     <td>{{ {'gateway':'Gateway','node':'Probe node','deck':'Build deck (node E)','pump':'Pump node','trainer':'Trainer Board'}[d.kind] }}</td>
     <td>{% if d.status == 'online' %}<span class="pill ok"><span class="dot"></span>Online</span>{% elif d.status == 'retired' %}<span class="pill">Retired</span>{% else %}<span class="pill bad">Offline</span>{% endif %}<br><small class="faint">{{ d.last_seen|ago }}</small></td>
     <td>{{ d.kit_name or '—' }}{% if d.tray_letter %} · tray {{ d.tray_letter }}{% endif %}{% if d.team_name %} · {{ d.class_name }} {{ d.team_name }}{% endif %}</td>
-    <td><small>{{ (d.rssi ~ ' dBm') if d.rssi is not none else '—' }} · {{ ('%.1f V'|format(d.supply_v)) if d.supply_v is not none else '—' }}</small></td>
+    <td title="Filled in automatically each time the device reports"><small>{{ (d.rssi ~ ' dBm') if d.rssi is not none else '—' }} · {{ ('%.1f V'|format(d.supply_v)) if d.supply_v is not none else '—' }}</small></td>
     <td><small class="mono">{{ d.firmware or '—' }}</small></td>
     <td>{% if d.status != 'retired' %}<form method="post" action="{{ url_for('admin.update_device', dev_id=d.id, school=school.id) }}" class="row">{{ csrf() }}<input type="hidden" name="do" value="assign">
+      {% if manage %}<input name="name" value="{{ d.name or d.serial }}" maxlength="60" style="max-width:150px" aria-label="Nickname for {{ d.serial }}" title="Nickname">{% endif %}
       {% if d.kind in ('node','deck') %}<select name="tray_id" style="width:auto"><option value="">No tray</option>{% for k in kits %}{% for t in k.trays %}<option value="{{ t.id }}" {{ 'selected' if d.tray_id == t.id }}>{{ k.name }} · {{ t.letter }}</option>{% endfor %}{% endfor %}</select>
       {% elif d.kind == 'trainer' %}<select name="team_id" style="width:auto"><option value="">No team</option>{% for t in teams %}<option value="{{ t.id }}" {{ 'selected' if d.team_id == t.id }}>{{ t.class_name }} · {{ t.name }}</option>{% endfor %}</select>
       {% else %}<select name="kit_id" style="width:auto"><option value="">No kit</option>{% for k in kits %}<option value="{{ k.id }}" {{ 'selected' if d.kit_id == k.id }}>{{ k.name }}</option>{% endfor %}</select>{% endif %}

@@ -556,3 +556,20 @@ def test_class_team_count_dropdown(client, db):
     # the three new empty teams go; the seeded teams have students so they stay
     assert n() == start
     assert 'name="teams"' in client.get(f"/admin/people?school={i['school']}").get_data(as_text=True)
+
+
+def test_admin_renames_kit_and_device_nickname(client, db):
+    i = ids(db)
+    tok = login(client, "admin")
+    kit = db.one("SELECT * FROM kits WHERE school_id = ? LIMIT 1", i["school"])
+    client.post(f"/admin/kits/{kit['id']}?school={i['school']}", data={"_csrf": tok, "name": "Bench 1, Room 104"})
+    assert db.val("SELECT name FROM kits WHERE id = ?", kit["id"]) == "Bench 1, Room 104"
+    dev = db.one("SELECT * FROM devices WHERE school_id = ? AND kind = 'gateway' LIMIT 1", i["school"]) or \
+        db.one("SELECT * FROM devices WHERE school_id = ? AND kind NOT IN ('node','deck','trainer') LIMIT 1", i["school"])
+    if dev:
+        client.post(f"/admin/devices/{dev['id']}?school={i['school']}",
+                    data={"_csrf": tok, "do": "assign", "name": "Greenhouse gateway", "kit_id": kit["id"]})
+        row = db.one("SELECT name, kit_id FROM devices WHERE id = ?", dev["id"])
+        assert row["name"] == "Greenhouse gateway" and row["kit_id"] == kit["id"]
+    html = client.get(f"/admin/devices?school={i['school']}").get_data(as_text=True)
+    assert "Rename kit" in html and "Bench 1, Room 104" in html

@@ -336,6 +336,22 @@ def add_kit():
     return redirect(url_for("admin.devices", school=school["id"]))
 
 
+@bp.route("/kits/<kit_id>", methods=["POST"])
+def update_kit(kit_id):
+    school, _ = pick_school()
+    need("devices.manage", school_id=school["id"])
+    d = db()
+    kit = d.one("SELECT * FROM kits WHERE id = ? AND school_id = ?", kit_id, school["id"])
+    if not kit:
+        abort(404)
+    name = (request.form.get("name") or "").strip()[:80]
+    if name:
+        d.update("kits", kit_id, name=name)
+        log(d, "kit.rename", f"{kit['name']} -> {name}", school_id=school["id"])
+        ok(f"Kit renamed to {name}.")
+    return redirect(url_for("admin.devices", school=school["id"]))
+
+
 @bp.route("/devices/claim", methods=["POST"])
 def claim():
     """Register hardware: serial + claim code from the QR label moves the device from AgriSense inventory to this school."""
@@ -376,7 +392,9 @@ def update_device(dev_id):
             return redirect(url_for("admin.devices", school=school["id"]))
         kit = d.val("SELECT kit_id FROM trays WHERE id = ?", tray) if tray else (f.get("kit_id") or dev["kit_id"])
         d.update("devices", dev_id, tray_id=tray, kit_id=kit, team_id=f.get("team_id") or None)
-        ok("Assignment saved.")
+        if "name" in f and auth.allowed("devices.manage", school_id=school["id"]):
+            d.update("devices", dev_id, name=(f.get("name") or "").strip()[:60] or dev["serial"])
+        ok("Saved.")
     elif act == "components":
         need("devices.manage", school_id=school["id"])
         comps = [c for c in f.getlist("components") if c in F.TRAINER_COMPONENTS]
