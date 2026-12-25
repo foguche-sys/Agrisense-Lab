@@ -23,8 +23,8 @@
     12 V monitor   D1 / GPIO2                                 GPIO7
     Lid button     D7 / GPIO44 to GND                         GPIO0 (PRG) to GND
     Screen         0.96" OLED on D4/D5 (GPIO5/6)              built-in OLED (GPIO17/18, RST 21, Vext 36)
-    Relays: 1-channel 5 V, high-level trigger (HIGH = on), 10k pull-down IN to GND (keeps them off while the
-    board starts). Valve opens 0.3 s before the pump and closes 0.3 s after. Pressure through the 10k/20k
+    Switches: 2 x D4184 MOSFET modules (since 7 Dec; older kits used 5 V relays), TRIG HIGH = on, 10k pull-down
+    TRIG to GND on the Pump Protection board (keeps them off while the board starts). PUMP- / VALVE- = module OUT-. Valve opens 0.3 s before the pump and closes 0.3 s after. Pressure through the 10k/20k
     divider (sensor 0.5-4.5 V). 12 V monitor through 47k/10k (optional; shows "12V --" if not fitted).
     XIAO: never use D6 (GPIO43) for a relay - it carries boot messages at power-up. D8-D10 belong to the radio.
   Libraries (Arduino Library Manager): RadioLib, Adafruit SSD1306 + Adafruit GFX.

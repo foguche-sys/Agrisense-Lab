@@ -17,7 +17,7 @@ It has no Wi-Fi and no keys, so there is no `secrets.h` to fill in.
 | Program hangs | watchdog restarts the board within 5 s; relays are off at start-up |
 | Valve | opens 0.3 s before the pump, closes 0.3 s after |
 
-Lid button: **press** = STOP. **Hold 3 s** while idle = a 5 s test run, to prime the line. A test run is not reported to the website.
+Lid button: **press** = STOP. **Hold 3 s** while idle = a 5 s test run, to prime the line. A test run is not reported to the website, and neither is a lid-button STOP (the website keeps that request as approved).
 
 ## Upload it (first time)
 
@@ -41,8 +41,8 @@ If the screen says **SENSOR?**, the pressure sensor is not plugged into the 2 mm
 ## Check it on the bench (before connecting the pump)
 
 1. Leave the PUMP and VALVE jacks empty and plug the pressure sensor in. The screen shows **READY** and about **0 kPa**.
-2. Hold the lid button 3 s. You hear both relays click (valve first, then pump). The screen shows **TEST 5s** counting down.
-3. With no water, the pressure stays near 0, so after about 4 s it stops on its own and shows **NO FLOW**. **This is the safety stop working.**
+2. Put the meter on PUMP+ and PUMP- (DC volts). Hold the lid button 3 s. The LED on D4184 module 2 (valve) lights, then module 1 (pump); the meter jumps to about 12 V. The screen shows **TEST 5s** counting down. (The kit uses D4184 MOSFET modules, not relays, so nothing clicks.)
+3. With no water, the pressure stays near 0, so after about 4 s it stops on its own, the meter drops to 0 V and the screen shows **NO FLOW**. **This is the safety stop working.**
 4. Approve a short run (5 s) on the website. Within a few seconds the screen shows **TRAY A 5s** (or your tray letter) and the gateway's serial monitor prints `-> pump RUN,5,A`.
 
 ## Settings you might change (top of `pump_node.ino`)
