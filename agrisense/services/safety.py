@@ -26,7 +26,7 @@ class SafetyError(Exception):
 def school_settings(db, school_id):
     s = jload(db.val("SELECT settings FROM schools WHERE id = ?", school_id), {}) or {}
     s.setdefault("pump_max_seconds", KIT_MAX_SECONDS)
-    s.setdefault("class_hours_only", True)
+    s.setdefault("class_hours_only", False)   # off unless a school turns it on in School > Settings
     s.setdefault("class_hours", ["07:00", "16:30"])
     s.setdefault("pump_needs_approval", True)
     return s
