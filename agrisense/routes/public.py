@@ -1,5 +1,6 @@
 """Public site and sign-in: landing, plans, quote request, pilot sign-up, staff sign-in, student picture sign-in, school sign-up."""
 import os
+import time
 
 from flask import Blueprint, abort, g, redirect, render_template, request, send_from_directory, session, url_for
 
@@ -101,15 +102,106 @@ def login():
         u, why = auth.check_staff_login(request.form.get("email"), request.form.get("password"))
         if not u:
             auth.failed_attempt(request.remote_addr or "?")
+            known = db().one("SELECT id FROM users WHERE email = ?", (request.form.get("email") or "").lower().strip())
+            if known and auth.is_platform_staff(db(), known["id"]):
+                _staff_log("signin.failed", "locked" if why == "locked" else "wrong password", known["id"])
             err("Too many wrong tries for this account. Wait 15 minutes, or ask your school admin." if why == "locked"
                 else "That email and password don't match.")
             return render_template("public/login.html", email=request.form.get("email", "")), 401
-        auth.login_user(u)
         nxt = request.args.get("next")
-        if nxt and nxt.startswith("/") and not nxt.startswith("//"):
-            return redirect(nxt)
-        return redirect(url_for("public.home"))
+        nxt = nxt if (nxt and nxt.startswith("/") and not nxt.startswith("//")) else None
+        if auth.is_platform_staff(db(), u["id"]):
+            # AgriSense staff: password is step one; the authenticator-app code is step two.
+            session.clear()
+            session["mfa_uid"] = u["id"]
+            session["mfa_until"] = time.time() + auth.PENDING_MINUTES * 60
+            session["mfa_next"] = nxt
+            return redirect(url_for("public.two_step_setup" if not u.get("totp_secret") else "public.two_step"))
+        auth.login_user(u)
+        return redirect(nxt or url_for("public.home"))
     return render_template("public/login.html")
+
+
+def _staff_log(action, detail, user_id):
+    from ..rbac import platform_org_id
+    from ..services.audit import log
+    ua = (request.headers.get("User-Agent") or "")[:80]
+    log(db(), action, f"{detail} · {request.remote_addr or '?'} · {ua}", org_id=platform_org_id(db()), user_id=user_id)
+    db().commit()
+
+
+def _pending_staff():
+    """The staff member who passed step one in the last few minutes, or None."""
+    uid, until = session.get("mfa_uid"), session.get("mfa_until") or 0
+    if not uid or time.time() > until:
+        return None
+    return db().one("SELECT * FROM users WHERE id = ? AND is_active = 1", uid)
+
+
+def _finish_staff_login(u, how):
+    nxt = session.get("mfa_next")
+    auth.login_user(u)
+    session["mfa"] = True
+    _staff_log("signin.ok", f"two-step ({how})", u["id"])
+    return redirect(nxt or url_for("staff.console"))
+
+
+@bp.route("/login/two-step", methods=["GET", "POST"])
+def two_step():
+    """Step two for AgriSense staff: the 6-digit code from the authenticator app, or a one-time recovery code."""
+    u = _pending_staff()
+    if not u:
+        err("Sign in again: the two-step window has closed.")
+        return redirect(url_for("public.login"))
+    if not u.get("totp_secret"):
+        return redirect(url_for("public.two_step_setup"))
+    if request.method == "POST":
+        if auth.is_locked(u):
+            err("Too many wrong tries for this account. Wait 15 minutes.")
+            return render_template("public/two_step.html"), 423
+        code = request.form.get("code", "")
+        step = auth.totp_check(u["totp_secret"], code, u.get("totp_last_step"))
+        if step is not None:
+            db().update("users", u["id"], totp_last_step=step)
+            return _finish_staff_login(u, "app")
+        left = auth.use_recovery_code(db(), u, code) if "-" in code else None
+        if left is not None:
+            _staff_log("signin.recovery_code", f"{left} recovery codes left", u["id"])
+            if left <= 2:
+                err(f"You have {left} recovery codes left. Make new ones on the Two-step sign-in page.")
+            return _finish_staff_login(u, "recovery code")
+        auth._failed(db(), u, "staff")
+        _staff_log("signin.failed", "wrong two-step code", u["id"])
+        err("That code didn't work. Check the time on your phone, then try the newest code.")
+        return render_template("public/two_step.html"), 401
+    return render_template("public/two_step.html")
+
+
+@bp.route("/login/two-step/setup", methods=["GET", "POST"])
+def two_step_setup():
+    """First sign-in for a staff member without an authenticator app yet: scan the QR, type a code, save recovery codes."""
+    u = _pending_staff()
+    if not u:
+        err("Sign in again: the two-step window has closed.")
+        return redirect(url_for("public.login"))
+    if u.get("totp_secret"):
+        return redirect(url_for("public.two_step"))
+    secret = session.get("mfa_secret") or auth.new_totp_secret()
+    session["mfa_secret"] = secret
+    if request.method == "POST":
+        step = auth.totp_check(secret, request.form.get("code", ""))
+        if step is None:
+            err("That code didn't match. Make sure you scanned this page's QR code, then type the newest 6 digits.")
+        else:
+            codes, hashes = auth.new_recovery_codes()
+            db().update("users", u["id"], totp_secret=secret, totp_recovery=hashes, totp_last_step=step)
+            session.pop("mfa_secret", None)
+            _staff_log("security.two_step_on", "authenticator app added", u["id"])
+            resp = _finish_staff_login(u, "first setup")
+            return render_template("public/two_step_codes.html", codes=codes, next=resp.location)
+    uri = auth.totp_uri(secret, u["email"])
+    spaced = " ".join(secret[i:i + 4] for i in range(0, len(secret), 4))
+    return render_template("public/two_step_setup.html", qr=auth.qr_svg(uri), secret=spaced)
 
 
 @bp.route("/login/class", methods=["GET", "POST"])
@@ -145,6 +237,8 @@ def student_code():
 
 @bp.route("/logout", methods=["POST"])
 def logout():
+    if g.user and session.get("mfa"):
+        _staff_log("signout", "signed out", g.user["id"])
     session.clear()
     return redirect(url_for("public.landing"))
 

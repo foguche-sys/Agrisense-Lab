@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}{{ o.name }}{% endblock %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">Client · {{ o.client_type or 'client' }} · {{ o.state or '' }}</div><h1>{{ o.name }}</h1>
+  <p class="muted">Signed up {{ o.created_at[:10] }} · {{ 'approved' if o.approved else 'waiting for approval' }}. This view is logged.</p></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.schools') }}">All schools</a><a class="btn" href="{{ url_for('staff.console') }}">Console</a></div></div>
+<div class="card table-wrap"><h2>Schools ({{ rows|length }})</h2><table class="t">
+  <tr><th>Health</th><th>School</th><th class="num">Teachers</th><th class="num">Students</th><th class="num">Classes</th><th class="num">Kits</th><th class="num">Devices</th><th>Last sign-in</th><th></th></tr>
+  {% for r in rows %}<tr><td><span class="pill {{ {'red':'bad','yellow':'warn','green':'ok'}[r.health] }}">{{ r.health }}</span>{% if r.reasons %}<br><small class="muted">{{ r.reasons|join('; ') }}</small>{% endif %}</td>
+    <td><b>{{ r.name }}</b><br><small>{{ r.city or '' }}{{ ', ' if r.city and r.state }}{{ r.state or '' }}</small></td>
+    <td class="num">{{ r.teachers }}</td><td class="num">{{ r.students }}</td><td class="num">{{ r.classes }}</td><td class="num">{{ r.kits }}</td>
+    <td class="num">{{ r.devices }}{% if r.devices_offline %} <small class="muted">({{ r.devices_offline }} off)</small>{% endif %}</td>
+    <td><small>{{ r.last_active|ago if r.last_active else 'never' }}</small></td>
+    <td><a class="btn small" href="{{ url_for('staff.school', sid=r.id) }}">Devices and alerts</a></td></tr>
+  {% else %}<tr><td colspan="9" class="empty">No schools yet.</td></tr>{% endfor %}</table></div>
+<div class="grid g2" style="margin-top:20px">
+  <div class="card"><h2>Contacts</h2><table class="t">{% for c in contacts %}<tr><td>{{ c.name }}<br><small><a href="mailto:{{ c.email }}">{{ c.email }}</a></small></td><td><span class="pill">{{ c.role.replace('_',' ') }}</span></td><td><small>{{ c.last_login|ago if c.last_login else 'never signed in' }}</small></td></tr>{% else %}<tr><td class="muted">No admin contacts.</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>Plan and privacy</h2><table class="t"><tr><th>Plan</th><th>Status</th><th class="num">Licences</th><th>Renews / ends</th></tr>
+    {% for s in subs %}<tr><td>{{ s.plan }}</td><td><span class="pill">{{ s.status }}</span></td><td class="num">{{ s.licences }}</td><td>{{ (s.renews_on or '—')[:10] }}</td></tr>{% else %}<tr><td colspan="4" class="muted">No plan yet.</td></tr>{% endfor %}</table>
+    <p style="margin-top:10px">Privacy agreement: <span class="pill {{ 'ok' if dpa and dpa.status in ('signed','countersigned') else 'warn' }}">{{ (dpa.status if dpa else 'none').replace('_',' ') }}</span>{% if dpa and dpa.signed_by %} <small>signed by {{ dpa.signed_by }} {{ (dpa.signed_at or '')[:10] }}</small>{% endif %}</p></div>
+  <div class="card"><h2>Devices</h2><table class="t">{% for dv in devices %}<tr><td>{{ dv.kind }}</td><td><span class="pill {{ 'ok' if dv.status == 'online' else 'warn' if dv.status == 'offline' else '' }}">{{ dv.status }}</span></td><td class="num">{{ dv.n }}</td></tr>{% else %}<tr><td class="muted">No devices claimed.</td></tr>{% endfor %}</table></div>
+  {% if invoices is not none and (allowed('platform.billing') or allowed('platform.quotes')) %}<div class="card"><h2>Quotes and invoices</h2><table class="t">{% for i in invoices %}<tr><td><a class="mono" href="{{ url_for('staff.invoice', iid=i.id) }}">{{ i.number }}</a></td><td class="num">{{ i.amount_cents|money }}</td><td><span class="pill">{{ i.status }}</span></td><td><small>{{ ('due ' ~ i.due_on[:10]) if i.due_on else '' }}</small></td></tr>{% else %}<tr><td class="muted">None.</td></tr>{% endfor %}</table></div>{% endif %}
+  <div class="card span2"><h2>What AgriSense staff did for this client</h2><table class="t">{% for h in history %}<tr><td><small>{{ h.created_at|ago }}</small></td><td>{{ h.who or '—' }}</td><td class="mono"><small>{{ h.action }}</small></td><td><small>{{ h.detail }}</small></td></tr>{% else %}<tr><td class="muted">Nothing yet.</td></tr>{% endfor %}</table></div>
+</div>
+{% endblock %}

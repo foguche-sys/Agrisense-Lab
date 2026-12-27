@@ -2,7 +2,7 @@
 quotes and invoices, leads, staff roles. Support only sees a school while the school has granted access."""
 import secrets
 
-from flask import Blueprint, Response, abort, g, redirect, render_template, request, url_for
+from flask import Blueprint, Response, abort, g, redirect, render_template, request, session, url_for
 
 from .. import auth
 from ..db import ago, jdump, jload, new_id, now
@@ -20,6 +20,11 @@ def _staff_only():
         return redirect(url_for("public.login", next=request.path))
     if not any(m["role"] in PLATFORM_ROLES and m["org_id"] == platform_org_id(db()) for m in g.memberships):
         abort(403)
+    if not session.get("mfa"):
+        # Signed in before two-step sign-in existed, or by another route: sign in again with the code.
+        session.clear()
+        err("Staff pages need two-step sign-in. Sign in again.")
+        return redirect(url_for("public.login", next=request.path))
 
 
 def sp(perm):
@@ -46,11 +51,16 @@ def console():
         if (sp("platform.billing") or sp("platform.quotes")) else []
     grants = d.q("SELECT sa.*, s.name AS school FROM support_access sa JOIN schools s ON s.id = sa.school_id WHERE sa.expires_at > ? ORDER BY sa.expires_at", now()) \
         if sp("platform.support") else []
-    staff = d.q("SELECT u.name, u.email, m.role, m.id AS mid FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.org_id = ? ORDER BY u.name",
+    staff = d.q("SELECT u.name, u.email, u.last_login, u.totp_secret IS NOT NULL AS two_step, m.role, m.id AS mid, m.user_id "
+                "FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.org_id = ? ORDER BY u.name",
                 platform_org_id(d)) if sp("platform.staff") else []
     alive = d.q("SELECT dv.status, COUNT(*) AS n FROM devices dv GROUP BY dv.status")
+    health = None
+    if sp("platform.clients") or sp("platform.clients.view"):
+        from ..services.accounts import school_rows, summary
+        health = summary(school_rows(d))
     return render_template("staff/console.html", clients=clients, fleet=fleet, stale=stale, leads=leads, pilots=pilots, invoices=invoices,
-                           grants=grants, staff=staff, alive=alive, roles=PLATFORM_ROLES, waiting=waiting)
+                           grants=grants, staff=staff, alive=alive, roles=PLATFORM_ROLES, waiting=waiting, health=health)
 
 
 @bp.route("/approve", methods=["POST"])
@@ -167,7 +177,17 @@ def staff_roles():
         m = d.one("SELECT * FROM memberships WHERE id = ? AND org_id = ?", f.get("mid"), platform_org_id(d))
         if m and m["user_id"] != g.user["id"]:
             d.run("DELETE FROM memberships WHERE id = ?", m["id"])
+            who = d.one("SELECT email FROM users WHERE id = ?", m["user_id"])
+            log(d, "staff.remove", f"{who['email'] if who else m['user_id']} -> {m['role']}", org_id=platform_org_id(d))
             ok("Staff role removed.")
+        return redirect(url_for("staff.console"))
+    if f.get("do") == "reset_two_step":
+        m = d.one("SELECT * FROM memberships WHERE id = ? AND org_id = ?", f.get("mid"), platform_org_id(d))
+        if m and m["user_id"] != g.user["id"]:
+            d.update("users", m["user_id"], totp_secret=None, totp_recovery=None, totp_last_step=None)
+            who = d.one("SELECT email FROM users WHERE id = ?", m["user_id"])
+            log(d, "security.two_step_reset", f"reset for {who['email']}", org_id=platform_org_id(d))
+            ok(f"Two-step sign-in reset for {who['email']}. They set it up again at their next sign-in.")
         return redirect(url_for("staff.console"))
     role = f.get("role")
     email = (f.get("email") or "").lower().strip()
@@ -201,6 +221,127 @@ def school(sid):
     alerts = d.q("SELECT * FROM alerts WHERE school_id = ? ORDER BY created_at DESC LIMIT 30", sid)
     log(d, "support.view", s["name"], school_id=sid)
     return render_template("staff/school.html", s=s, devices=devs, alerts=alerts, granted=granted)
+
+
+def _clients_ok():
+    return sp("platform.clients") or sp("platform.clients.view")
+
+
+def _csv(name, header, rows):
+    import csv, io
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(header)
+    w.writerows(rows)
+    return Response(buf.getvalue(), mimetype="text/csv", headers={"Content-Disposition": f"attachment; filename={name}"})
+
+
+@bp.route("/schools")
+def schools():
+    """Every school account: plan, dates, counts, devices, invoices and a health flag. No student names."""
+    if not _clients_ok():
+        abort(403)
+    from ..services.accounts import school_rows, summary
+    q = (request.args.get("q") or "").strip()
+    rows = school_rows(db(), q=q or None)
+    tot = summary(rows)
+    want = request.args.get("health")
+    if want in ("green", "yellow", "red"):
+        rows = [r for r in rows if r["health"] == want]
+    if request.args.get("fmt") == "csv":
+        log(db(), "staff.export", f"schools.csv ({len(rows)} rows)", org_id=platform_org_id(db()))
+        return _csv("agrisense_schools.csv",
+                    ["School", "Client", "Type", "City", "State", "Plan", "Plan status", "Renews/ends", "Teachers", "Students",
+                     "Classes", "Kits", "Devices", "Devices offline", "Last sign-in", "Unpaid invoices", "Past due", "Privacy agreement",
+                     "Health", "Why"],
+                    [[r["name"], r["org"], r["client_type"] or "", r["city"] or "", r["state"] or "", r["plan"] or "", r["status"] or "",
+                      r["renews_on"] or "", r["teachers"], r["students"], r["classes"], r["kits"], r["devices"], r["devices_offline"],
+                      (r["last_active"] or "")[:16], r["unpaid"], r["overdue"], r["dpa"] or "", r["health"], "; ".join(r["reasons"])]
+                     for r in rows])
+    return render_template("staff/schools.html", rows=rows, tot=tot, q=q, want=want)
+
+
+@bp.route("/client/<oid>")
+def client(oid):
+    """One client (district or school): its schools, contacts, plan history, invoices, devices and staff actions."""
+    if not _clients_ok():
+        abort(403)
+    d = db()
+    o = d.one("SELECT * FROM orgs WHERE id = ? AND kind = 'client'", oid)
+    if not o:
+        abort(404)
+    from ..services.accounts import school_rows
+    rows = school_rows(d, org_id=oid)
+    contacts = d.q("""SELECT u.name, u.email, u.last_login, m.role FROM memberships m JOIN users u ON u.id = m.user_id
+                      LEFT JOIN schools s ON s.id = m.school_id
+                      WHERE (m.org_id = ? OR s.org_id = ?) AND m.role IN ('client_admin','billing','privacy','school_admin','it')
+                      ORDER BY m.role, u.name""", oid, oid)
+    subs = d.q("SELECT su.*, p.name AS plan FROM subscriptions su JOIN plans p ON p.id = su.plan_id WHERE su.org_id = ? ORDER BY su.created_at DESC", oid)
+    invoices = d.q("SELECT * FROM invoices WHERE org_id = ? ORDER BY created_at DESC", oid) if (sp("platform.billing") or sp("platform.quotes")) else []
+    dpa = d.one("SELECT * FROM privacy_agreements WHERE org_id = ?", oid)
+    devices = d.q("""SELECT dv.kind, dv.status, COUNT(*) AS n FROM devices dv JOIN schools s ON s.id = dv.school_id
+                     WHERE s.org_id = ? GROUP BY dv.kind, dv.status ORDER BY dv.kind, dv.status""", oid)
+    history = d.q("""SELECT a.*, u.name AS who FROM audit_log a LEFT JOIN users u ON u.id = a.user_id
+                     WHERE a.org_id = ? AND a.user_id IN (SELECT user_id FROM memberships WHERE org_id = ?)
+                     ORDER BY a.created_at DESC LIMIT 30""", oid, platform_org_id(d))
+    log(d, "staff.view_client", o["name"], org_id=oid)
+    return render_template("staff/client.html", o=o, rows=rows, contacts=contacts, subs=subs, invoices=invoices, dpa=dpa,
+                           devices=devices, history=history)
+
+
+@bp.route("/audit")
+def audit():
+    """Everything AgriSense staff did: sign-ins (good and failed), approvals, invoices, inventory, role changes,
+    client views, support views and exports. Owner only."""
+    if not sp("platform.staff"):
+        abort(403)
+    d = db()
+    pid = platform_org_id(d)
+    staff_ids = [r["user_id"] for r in d.q("SELECT DISTINCT user_id FROM memberships WHERE org_id = ?", pid)]
+    who = request.args.get("who") or ""
+    kind = request.args.get("kind") or ""
+    days = max(1, min(365, request.args.get("days", 30, type=int) or 30))
+    from ..db import ago
+    sql = """SELECT a.*, u.name AS who, u.email, o.name AS client, s.name AS school FROM audit_log a
+             LEFT JOIN users u ON u.id = a.user_id LEFT JOIN orgs o ON o.id = a.org_id LEFT JOIN schools s ON s.id = a.school_id
+             WHERE a.created_at >= ?"""
+    args = [ago(hours=24 * days)]
+    if who and who in staff_ids:
+        sql += " AND a.user_id = ?"
+        args.append(who)
+    elif staff_ids:
+        sql += f" AND a.user_id IN ({','.join('?' * len(staff_ids))})"
+        args += staff_ids
+    if kind:
+        sql += " AND a.action LIKE ?"
+        args.append(f"{kind}%")
+    sql += " ORDER BY a.created_at DESC LIMIT 1000"
+    rows = d.q(sql, *args)
+    if request.args.get("fmt") == "csv":
+        log(d, "staff.export", f"audit.csv ({len(rows)} rows)", org_id=pid)
+        return _csv("agrisense_staff_audit.csv", ["Time (UTC)", "Who", "Email", "Action", "Detail", "Client", "School"],
+                    [[r["created_at"], r["who"] or "", r["email"] or "", r["action"], r["detail"] or "", r["client"] or "", r["school"] or ""]
+                     for r in rows])
+    people = d.q("SELECT DISTINCT u.id, u.name FROM users u JOIN memberships m ON m.user_id = u.id WHERE m.org_id = ? ORDER BY u.name", pid)
+    kinds = [("", "Everything"), ("signin", "Sign-ins"), ("security", "Two-step changes"), ("staff", "Staff, views and exports"),
+             ("org", "Approvals"), ("billing", "Quotes and invoices"), ("inventory", "Inventory"), ("support", "Support views")]
+    return render_template("staff/audit.html", rows=rows, people=people, kinds=kinds, who=who, kind=kind, days=days)
+
+
+@bp.route("/security", methods=["GET", "POST"])
+def security():
+    """Your own two-step sign-in: status, new recovery codes, recent sign-ins."""
+    d = db()
+    codes = None
+    if request.method == "POST" and request.form.get("do") == "new_codes":
+        codes, hashes = auth.new_recovery_codes()
+        d.update("users", g.user["id"], totp_recovery=hashes)
+        log(d, "security.recovery_codes", "new recovery codes made (old ones stop working)", org_id=platform_org_id(d))
+    u = d.one("SELECT * FROM users WHERE id = ?", g.user["id"])
+    import json
+    left = len(json.loads(u.get("totp_recovery") or "[]"))
+    mine = d.q("SELECT * FROM audit_log WHERE user_id = ? AND action LIKE 'signin%' ORDER BY created_at DESC LIMIT 15", g.user["id"])
+    return render_template("staff/security.html", u=u, left=left, codes=codes, mine=mine)
 
 
 @bp.route("/buy-list")

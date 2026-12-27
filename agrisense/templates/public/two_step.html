@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Two-step sign-in{% endblock %}
+{% from "partials/macros.html" import csrf with context %}
+{% block body %}
+<div class="narrow"><div class="card">
+  <div class="eyebrow">AgriSense Hub staff · step 2 of 2</div>
+  <h1>Enter your code</h1>
+  <p class="muted">Open your authenticator app (Google Authenticator, Microsoft Authenticator or similar) and type the 6-digit code for <b>AgriSense Hub</b>.</p>
+  <form method="post">{{ csrf() }}
+    <div class="field"><label for="code">6-digit code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required autofocus style="font-size:1.4rem;letter-spacing:.3em"></div>
+    <button class="btn primary" style="width:100%">Sign in</button>
+  </form>
+  <hr><p class="muted" style="margin:0"><small>Lost your phone? Type one of your recovery codes (like <span class="mono">a1b2-c3d4</span>) in the same box. No codes left? Ask the owner to reset your two-step sign-in.</small></p>
+</div></div>
+{% endblock %}

@@ -42,7 +42,39 @@ def login(client, who):
     tok = csrf(client)
     r = client.post("/login", data={"_csrf": tok, "email": f"{who}@demo.agrisensehub.com", "password": "agrisense-demo-2026"})
     assert r.status_code == 302, r.get_data(as_text=True)[:400]
+    if "/login/two-step" in r.headers["Location"]:
+        two_step(client, who)
     return csrf(client, "/home") if False else csrf(client, "/")
+
+
+def staff_code(client, who):
+    """The authenticator-app code a staff member's phone would show right now (respecting no-reuse)."""
+    import time
+    from agrisense.auth import totp_code
+    app = client.application
+    c = Conn(app.extensions["agrisense_db"])
+    u = c.one("SELECT totp_secret, totp_last_step FROM users WHERE email = ?", f"{who}@demo.agrisensehub.com")
+    c.close()
+    step = int(time.time() // 30) - 1
+    if u["totp_last_step"] is not None:
+        step = max(step, u["totp_last_step"] + 1)
+    return totp_code(u["totp_secret"], step)
+
+
+def two_step(client, who):
+    """Finish staff sign-in: first time, scan (read) the setup key and confirm; later, type the current code."""
+    import time
+    from agrisense.auth import totp_code
+    html = client.get("/login/two-step/setup", follow_redirects=True).get_data(as_text=True)
+    tok = re.search(r'name="csrf" content="([^"]+)"', html).group(1)
+    if "Set up two-step sign-in" in html:
+        with client.session_transaction() as s:
+            secret = s["mfa_secret"]
+        r = client.post("/login/two-step/setup", data={"_csrf": tok, "code": totp_code(secret, int(time.time() // 30))})
+        assert "Save your recovery codes" in r.get_data(as_text=True), r.get_data(as_text=True)[:400]
+    else:
+        r = client.post("/login/two-step", data={"_csrf": tok, "code": staff_code(client, who)})
+        assert r.status_code == 302, r.get_data(as_text=True)[:400]
 
 
 def login_student(client, db, name="Maya L.", code="AGRI03"):

@@ -17,7 +17,8 @@
       {% set ep = request.endpoint or '' %}
       {% if g.user %}
         {% if any_role('owner','ops','support','finance','content','sales') %}
-          <a href="{{ url_for('staff.console') }}" class="{{ 'on' if ep.startswith('staff.') }}">Console</a>
+          <a href="{{ url_for('staff.console') }}" class="{{ 'on' if ep.startswith('staff.') and ep not in ('staff.schools','staff.client','staff.inventory') }}">Console</a>
+          {% if allowed('platform.clients') or allowed('platform.clients.view') %}<a href="{{ url_for('staff.schools') }}" class="{{ 'on' if ep in ('staff.schools','staff.client') }}">Schools</a>{% endif %}
           {% if allowed('platform.fleet') %}<a href="{{ url_for('staff.inventory') }}" class="{{ 'on' if ep == 'staff.inventory' }}">Inventory</a>{% endif %}
         {% endif %}
         {% if any_role('client_admin','school_admin','it','billing','privacy') %}

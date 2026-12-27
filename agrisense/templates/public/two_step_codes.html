@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Your recovery codes{% endblock %}
+{% block body %}
+<div class="narrow"><div class="card">
+  <div class="eyebrow">Two-step sign-in is on</div>
+  <h1>Save your recovery codes</h1>
+  <p>If you lose your phone, each of these codes lets you sign in <b>once</b>. This is the only time they are shown. Print them or keep them in a password manager, not on the same phone.</p>
+  <div class="grid g2 mono" style="font-size:1.15rem;margin:12px 0">{% for c in codes %}<div>{{ c }}</div>{% endfor %}</div>
+  <p class="muted"><small>To print, press Ctrl+P (Cmd+P on a Mac).</small></p><div class="row"><a class="btn primary" href="{{ next }}">I've saved them, continue</a></div>
+</div></div>
+{% endblock %}

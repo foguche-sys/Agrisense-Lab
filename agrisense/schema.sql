@@ -35,7 +35,10 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TEXT NOT NULL,
   last_login TEXT,
   failed_logins INTEGER NOT NULL DEFAULT 0,   -- wrong sign-in tries in a row
-  locked_until TEXT                       -- set after too many wrong tries (auth.LOCKOUT)
+  locked_until TEXT,                      -- set after too many wrong tries (auth.LOCKOUT)
+  totp_secret TEXT,                       -- AgriSense staff: authenticator-app key (two-step sign-in)
+  totp_recovery TEXT,                     -- JSON list of hashed one-time recovery codes
+  totp_last_step INTEGER                  -- last code time step used (blocks reusing a code)
 );
 
 CREATE TABLE IF NOT EXISTS memberships (
@@ -336,6 +339,7 @@ CREATE TABLE IF NOT EXISTS audit_log (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS ix_audit_school ON audit_log(school_id, created_at);
+CREATE INDEX IF NOT EXISTS ix_audit_org ON audit_log(org_id, created_at);
 
 -- AI Lab: predictions checked against what really happened, and saved model results
 CREATE TABLE IF NOT EXISTS ai_predictions (

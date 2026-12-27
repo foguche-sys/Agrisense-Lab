@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}My two-step sign-in{% endblock %}
+{% from "partials/macros.html" import csrf with context %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>My two-step sign-in</h1></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.console') }}">Back to console</a></div></div>
+<div class="grid g2">
+  <div class="card"><h2>Status</h2>
+    <p>Authenticator app: <span class="pill {{ 'ok' if u.totp_secret else 'warn' }}">{{ 'on' if u.totp_secret else 'not set up' }}</span></p>
+    <p>Recovery codes left: <b>{{ left }}</b> of 8</p>
+    {% if codes %}<div class="card" style="background:var(--warn-soft)"><b>New recovery codes, shown once.</b> Your old codes no longer work.
+      <div class="grid g2 mono" style="font-size:1.1rem;margin-top:8px">{% for c in codes %}<div>{{ c }}</div>{% endfor %}</div></div>
+    {% else %}<form method="post">{{ csrf() }}<input type="hidden" name="do" value="new_codes"><button class="btn">Make new recovery codes</button></form>
+      <p class="muted"><small>New phone? Ask the owner to reset your two-step sign-in, then sign in again and scan the new QR code.</small></p>{% endif %}</div>
+  <div class="card"><h2>My recent sign-ins</h2><table class="t">{% for m in mine %}<tr><td><small>{{ m.created_at|ago }}</small></td><td><span class="pill {{ 'bad' if m.action == 'signin.failed' else '' }}">{{ m.action }}</span></td><td><small>{{ m.detail }}</small></td></tr>{% else %}<tr><td class="muted">None yet.</td></tr>{% endfor %}</table>
+    <p class="muted"><small>See a sign-in you don't recognise? Change your password on Account and tell the owner.</small></p></div>
+</div>
+{% endblock %}

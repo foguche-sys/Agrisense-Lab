@@ -207,3 +207,69 @@ def check_student_login(class_code, user_id, pics):
     if u:
         _failed(db, u, "student")
     return None, "wrong"
+
+
+# ---- Two-step sign-in for AgriSense staff (authenticator app, RFC 6238 TOTP) ----
+import base64
+import json
+import struct
+
+TOTP_STEP = 30
+TOTP_ISSUER = "AgriSense Hub"
+PENDING_MINUTES = 10
+
+
+def is_platform_staff(db, user_id):
+    from .rbac import PLATFORM_ROLES, platform_org_id
+    roles = [m["role"] for m in db.q("SELECT role FROM memberships WHERE user_id = ? AND org_id = ?", user_id, platform_org_id(db))]
+    return any(r in PLATFORM_ROLES for r in roles)
+
+
+def new_totp_secret():
+    return base64.b32encode(secrets.token_bytes(20)).decode().rstrip("=")
+
+
+def totp_code(secret, step):
+    key = base64.b32decode(secret + "=" * (-len(secret) % 8))
+    h = hmac.new(key, struct.pack(">Q", step), hashlib.sha1).digest()
+    o = h[-1] & 0x0F
+    return "%06d" % ((struct.unpack(">I", h[o:o + 4])[0] & 0x7FFFFFFF) % 1000000)
+
+
+def totp_check(secret, code, last_step=None, t=None):
+    """Returns the matched time step (to block reuse) or None. Allows one step of clock drift either way."""
+    code = "".join(ch for ch in (code or "") if ch.isdigit())
+    if not secret or len(code) != 6:
+        return None
+    now_step = int((t or time.time()) // TOTP_STEP)
+    for step in (now_step - 1, now_step, now_step + 1):
+        if (last_step is None or step > last_step) and hmac.compare_digest(totp_code(secret, step), code):
+            return step
+    return None
+
+
+def totp_uri(secret, email):
+    from urllib.parse import quote
+    return f"otpauth://totp/{quote(TOTP_ISSUER)}:{quote(email)}?secret={secret}&issuer={quote(TOTP_ISSUER)}&digits=6&period={TOTP_STEP}"
+
+
+def qr_svg(text):
+    import segno
+    return segno.make(text, error="m").svg_inline(scale=5, dark="#14301f")
+
+
+def new_recovery_codes(n=8):
+    """(plain codes to show once, JSON of their hashes to store)."""
+    codes = [f"{secrets.token_hex(2)}-{secrets.token_hex(2)}" for _ in range(n)]
+    return codes, json.dumps([hash_key(c) for c in codes])
+
+
+def use_recovery_code(db, user, code):
+    code = (code or "").strip().lower()
+    hashes = json.loads(user.get("totp_recovery") or "[]")
+    h = hash_key(code)
+    if h in hashes:
+        hashes.remove(h)
+        db.run("UPDATE users SET totp_recovery = ? WHERE id = ?", json.dumps(hashes), user["id"])
+        return len(hashes)
+    return None

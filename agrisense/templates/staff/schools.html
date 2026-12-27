@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}All schools{% endblock %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>All schools</h1>
+  <p class="muted">Account facts only: counts, dates, devices and invoices. Student names and work stay inside each school; a support view needs the school's grant.</p></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.console') }}">Back to console</a></div></div>
+<div class="card"><form method="get" class="row" style="flex-wrap:wrap">
+  <input name="q" value="{{ q }}" placeholder="Search school, district, city or state" style="max-width:320px">
+  <select name="health" style="width:auto"><option value="">All health</option>{% for k, l in [('red','Needs action'),('yellow','Watch'),('green','Healthy')] %}<option value="{{ k }}" {{ 'selected' if want == k }}>{{ l }} ({{ tot[k] }})</option>{% endfor %}</select>
+  <button class="btn primary">Show</button>
+  <a class="btn" href="{{ url_for('staff.schools', q=q, health=want, fmt='csv') }}">Download CSV</a></form></div>
+<div class="card table-wrap"><table class="t">
+  <tr><th>Health</th><th>School</th><th>Plan</th><th class="num">Teachers</th><th class="num">Students</th><th class="num">Kits</th><th class="num">Devices</th><th>Last sign-in</th><th>Invoices</th><th>Privacy</th></tr>
+  {% for r in rows %}<tr>
+    <td><span class="pill {{ {'red':'bad','yellow':'warn','green':'ok'}[r.health] }}">{{ r.health }}</span>{% if r.reasons %}<br><small class="muted">{{ r.reasons|join('; ') }}</small>{% endif %}</td>
+    <td><b>{{ r.name }}</b><br><small><a href="{{ url_for('staff.client', oid=r.org_id) }}">{{ r.org }}</a> · {{ r.city or '' }}{{ ', ' if r.city and r.state }}{{ r.state or '' }}</small></td>
+    <td>{{ r.plan or '—' }}<br><small class="muted">{{ r.status or '' }}{% if r.renews_on %} · to {{ r.renews_on[:10] }}{% endif %}</small></td>
+    <td class="num">{{ r.teachers }}</td><td class="num">{{ r.students }}</td><td class="num">{{ r.kits }}</td>
+    <td class="num">{{ r.devices }}{% if r.devices_offline %} <small class="muted">({{ r.devices_offline }} off)</small>{% endif %}</td>
+    <td><small>{{ r.last_active|ago if r.last_active else 'never' }}</small></td>
+    <td><small>{% if r.overdue %}<span class="pill bad">{{ r.overdue }} past due</span>{% elif r.unpaid %}<span class="pill warn">{{ r.unpaid }} unpaid</span>{% else %}—{% endif %}</small></td>
+    <td><span class="pill {{ 'ok' if r.dpa in ('signed','countersigned') else 'warn' }}">{{ (r.dpa or 'none').replace('_',' ') }}</span></td></tr>
+  {% else %}<tr><td colspan="10" class="empty">No schools match.</td></tr>{% endfor %}</table></div>
+<p class="muted"><small>Red: no sign-ins for 14+ days, an invoice past due, or the plan ended. Yellow: quiet for 7–13 days, devices offline, unpaid invoice, trial ending within 14 days or plan within 60, waiting for approval, or no signed privacy agreement.</small></p>
+{% endblock %}

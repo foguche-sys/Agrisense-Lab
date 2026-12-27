@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Staff audit log{% endblock %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff · owner only</div><h1>Staff audit log</h1>
+  <p class="muted">Every sign-in (and failed try), two-step change, approval, invoice, inventory batch, role change, client view, support view and export by AgriSense staff. Entries can't be edited or deleted from the website.</p></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.console') }}">Back to console</a></div></div>
+<div class="card"><form method="get" class="row" style="flex-wrap:wrap">
+  <select name="who" style="width:auto"><option value="">All staff</option>{% for p in people %}<option value="{{ p.id }}" {{ 'selected' if who == p.id }}>{{ p.name }}</option>{% endfor %}</select>
+  <select name="kind" style="width:auto">{% for k, l in kinds %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ l }}</option>{% endfor %}</select>
+  <select name="days" style="width:auto">{% for n in [1, 7, 30, 90, 365] %}<option value="{{ n }}" {{ 'selected' if days == n }}>Last {{ n }} day{{ 's' if n > 1 }}</option>{% endfor %}</select>
+  <button class="btn primary">Show</button><a class="btn" href="{{ url_for('staff.audit', who=who, kind=kind, days=days, fmt='csv') }}">Download CSV</a></form></div>
+<div class="card table-wrap"><table class="t"><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th><th>Client / school</th></tr>
+  {% for r in rows %}<tr><td><small title="{{ r.created_at }}">{{ r.created_at|ago }}</small></td><td>{{ r.who or '—' }}</td>
+    <td><span class="pill {{ 'bad' if r.action in ('signin.failed','signin.locked') else 'warn' if r.action.startswith('security') or r.action == 'signin.recovery_code' else '' }}">{{ r.action }}</span></td>
+    <td><small>{{ r.detail }}</small></td><td><small>{{ r.school or (r.client if r.client and r.client != 'AgriSense Hub' else '') or '' }}</small></td></tr>
+  {% else %}<tr><td colspan="5" class="empty">Nothing in this period.</td></tr>{% endfor %}</table>
+  {% if rows|length == 1000 %}<p class="muted"><small>Showing the newest 1,000. Narrow the filter or download the CSV.</small></p>{% endif %}</div>
+{% endblock %}

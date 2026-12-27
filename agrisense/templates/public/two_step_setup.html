@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Set up two-step sign-in{% endblock %}
+{% from "partials/macros.html" import csrf with context %}
+{% block body %}
+<div class="narrow"><div class="card">
+  <div class="eyebrow">AgriSense Hub staff · one-time setup</div>
+  <h1>Set up two-step sign-in</h1>
+  <p class="muted">Staff accounts can see every school account, so they need a code from your phone as well as your password.</p>
+  <ol>
+    <li>Install an authenticator app on your phone, such as <b>Google Authenticator</b> or <b>Microsoft Authenticator</b> (free).</li>
+    <li>In the app, tap <b>+</b> then <b>Scan a QR code</b>, and scan this:</li>
+  </ol>
+  <div style="text-align:center;margin:10px 0">{{ qr|safe }}</div>
+  <p class="muted"><small>Can't scan? Choose “Enter a setup key” in the app and type: <span class="mono"><b>{{ secret }}</b></span></small></p>
+  <ol start="3"><li>The app now shows <b>AgriSense Hub</b> with a 6-digit code that changes every 30 seconds. Type the code here:</li></ol>
+  <form method="post">{{ csrf() }}
+    <div class="field"><label for="code">6-digit code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required style="font-size:1.4rem;letter-spacing:.3em"></div>
+    <button class="btn primary" style="width:100%">Turn on two-step sign-in</button>
+  </form>
+</div></div>
+{% endblock %}

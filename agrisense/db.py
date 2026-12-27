@@ -76,6 +76,9 @@ class Database:
         ("orgs", "approved_at", "TEXT"),
         ("classes", "sim_auto_approve", "INTEGER NOT NULL DEFAULT 0"),
         ("classes", "archived_at", "TEXT"),
+        ("users", "totp_secret", "TEXT"),
+        ("users", "totp_recovery", "TEXT"),
+        ("users", "totp_last_step", "INTEGER"),
     ]
 
     def init_schema(self):
