@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Support tickets{% endblock %}
+{% from "partials/macros.html" import csrf with context %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>Support tickets</h1>
+  <p class="muted">Schools quote the ticket number (T-1001) when they grant support access on School → Privacy, so you can see their devices for that ticket only.</p></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.console') }}">Back to console</a></div></div>
+<div class="grid side">
+  <div class="card table-wrap"><div class="row" style="margin-bottom:8px">{% for k in ['open','waiting','closed','all'] %}<a class="btn small {{ 'primary' if want == k }}" href="{{ url_for('staff.tickets', status=k) }}">{{ k }}</a>{% endfor %}</div>
+    <table class="t"><tr><th>Ticket</th><th>Subject</th><th>School</th><th>Status</th><th>Updated</th></tr>
+    {% for t in rows %}<tr><td><a class="mono" href="{{ url_for('staff.ticket', tid=t.id) }}"><b>{{ t.number }}</b></a>{% if t.priority == 'urgent' %} <span class="pill bad">urgent</span>{% endif %}</td><td>{{ t.subject }}</td>
+      <td><small>{{ t.school or '' }}<br>{{ t.client or '' }}</small></td><td><span class="pill {{ 'ok' if t.status == 'closed' else 'warn' if t.status == 'waiting' else '' }}">{{ t.status }}</span></td><td><small>{{ t.updated_at|ago }}<br>{{ t.owner or '' }}</small></td></tr>
+    {% else %}<tr><td colspan="5" class="empty">No tickets here.</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>New ticket</h2><form method="post">{{ csrf() }}
+    <div class="field"><label>Subject</label><input name="subject" required placeholder="Pump node shows PRESSURE FAULT"></div>
+    <div class="field"><label>School</label><select name="school_id"><option value="">Not linked to a school</option>{% for s in schools %}<option value="{{ s.id }}">{{ s.name }} ({{ s.client }})</option>{% endfor %}</select></div>
+    <div class="fields"><div><label>Contact email</label><input type="email" name="contact_email"></div><div><label>Priority</label><select name="priority"><option value="normal">Normal</option><option value="urgent">Urgent</option><option value="low">Low</option></select></div></div>
+    <div class="field"><label>What they reported</label><textarea name="body" rows="3"></textarea></div>
+    <button class="btn primary">Open ticket</button></form></div>
+</div>
+{% endblock %}

@@ -29,6 +29,9 @@ def run(db):
             pruned += db.val("SELECT COUNT(*) AS n FROM datapoints WHERE feed_id = ? AND created_at < ?", fid, cutoff) or 0
             db.run("DELETE FROM datapoints WHERE feed_id = ? AND created_at < ?", fid, cutoff)
     db.run("DELETE FROM commands WHERE expires_at < ?", ago(days=2))
+    db.run("DELETE FROM password_resets WHERE expires_at < ?", ago(days=7))
+    from .renewals import send_due
+    send_due(db)
     return len(stale), pruned
 
 

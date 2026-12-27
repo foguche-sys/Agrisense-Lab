@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Emails{% endblock %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff · owner only</div><h1>Emails sent by the website</h1>
+  <p class="muted">Password links, renewal reminders, security alerts, ticket replies and account notices. Reset links are removed before saving.</p></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.console') }}">Back to console</a></div></div>
+<div class="card">{% if provider %}<p><span class="pill ok">connected</span> Sending with <b>{{ provider }}</b> from <span class="mono">{{ sender }}</span>.</p>
+  {% else %}<p><span class="pill warn">not connected</span> No email service is set up yet, so emails are saved here but <b>not delivered</b>. Add a Postmark or SendGrid key in Render's Environment settings (see the setup steps), then redeploy.</p>{% endif %}</div>
+<div class="card table-wrap"><table class="t"><tr><th>When</th><th>To</th><th>Subject</th><th>Type</th><th>Status</th></tr>
+  {% for r in rows %}<tr><td><small>{{ r.created_at|ago }}</small></td><td><small>{{ r.to_addr }}</small></td>
+    <td><details><summary>{{ r.subject }}</summary><pre style="white-space:pre-wrap;font-size:12px">{{ r.body }}</pre></details></td>
+    <td><small>{{ r.kind }}</small></td><td><span class="pill {{ 'ok' if r.status == 'sent' else 'bad' if r.status == 'failed' else 'warn' }}">{{ r.status.replace('_',' ') }}</span>{% if r.error %}<br><small class="muted">{{ r.error }}</small>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="5" class="empty">No emails yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

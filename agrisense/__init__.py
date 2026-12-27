@@ -3,7 +3,7 @@ import os
 from datetime import timedelta
 
 import click
-from flask import Flask, g, render_template, request
+from flask import Flask, g, render_template, request, session
 
 from . import auth
 from .db import Database, close_db, get_db, jload, parse_ts
@@ -40,7 +40,8 @@ def create_app(test_config=None):
     # Pages a person may open while their school waits for AgriSense staff to approve it
     OPEN_WHILE_PENDING = {"static", "public.landing", "public.kits", "public.pilot", "public.quote", "public.privacy",
                           "public.standards", "public.agreement", "public.login", "public.logout", "public.account",
-                          "public.pending", "public.signup", "public.student_code"}
+                          "public.pending", "public.signup", "public.student_code", "public.forgot", "public.reset",
+                          "public.two_step", "public.two_step_setup", "public.suspended"}
 
     @app.before_request
     def _before():
@@ -56,6 +57,24 @@ def create_app(test_config=None):
         if u and g.pending and request.endpoint not in OPEN_WHILE_PENDING:
             from flask import redirect, url_for
             return redirect(url_for("public.pending"))
+        if u and g.suspended and request.endpoint not in OPEN_WHILE_PENDING:
+            from flask import redirect, url_for
+            return redirect(url_for("public.suspended"))
+        if u and session.get("mfa") and request.endpoint != "static":
+            # AgriSense staff: signed out after an hour with no activity
+            import time as _t
+            seen = session.get("seen") or _t.time()
+            if _t.time() - seen > auth.STAFF_IDLE_MINUTES * 60:
+                from flask import flash, redirect, url_for
+                from .rbac import platform_org_id
+                from .services.audit import log
+                from .db import get_db
+                log(get_db(), "signout", "signed out after 1 hour with no activity", org_id=platform_org_id(get_db()), user_id=u["id"])
+                get_db().commit()
+                session.clear()
+                flash("You were signed out after 1 hour with no activity. Sign in again.", "err")
+                return redirect(url_for("public.login", next=request.path))
+            session["seen"] = _t.time()
 
     app.teardown_appcontext(close_db)
 

@@ -167,6 +167,10 @@ def two_step():
         left = auth.use_recovery_code(db(), u, code) if "-" in code else None
         if left is not None:
             _staff_log("signin.recovery_code", f"{left} recovery codes left", u["id"])
+            from ..services import mailer
+            mailer.alert_owners(db(), f"Recovery code used: {u['email']}",
+                                f"{u['name']} ({u['email']}) signed in with a recovery code instead of the authenticator app. "
+                                f"{left} codes left. If they didn't lose their phone, check the staff audit log.")
             if left <= 2:
                 err(f"You have {left} recovery codes left. Make new ones on the Two-step sign-in page.")
             return _finish_staff_login(u, "recovery code")
@@ -202,6 +206,66 @@ def two_step_setup():
     uri = auth.totp_uri(secret, u["email"])
     spaced = " ".join(secret[i:i + 4] for i in range(0, len(secret), 4))
     return render_template("public/two_step_setup.html", qr=auth.qr_svg(uri), secret=spaced)
+
+
+@bp.route("/suspended")
+def suspended():
+    o = g.suspended if g.user else None
+    return render_template("public/suspended.html", o=o)
+
+
+@bp.route("/forgot", methods=["GET", "POST"])
+def forgot():
+    """Adults: email a one-use link (valid 1 hour) to choose a new password. Same answer whether or not the email exists."""
+    if request.method == "POST":
+        if auth.throttle(request.remote_addr or "?", limit=10):
+            err("Too many tries. Wait 5 minutes and try again.")
+            return render_template("public/forgot.html"), 429
+        auth.failed_attempt(request.remote_addr or "?")          # counts toward the same per-address limit
+        email = (request.form.get("email") or "").lower().strip()
+        u = db().one("SELECT * FROM users WHERE email = ? AND is_active = 1", email) if "@" in email else None
+        if u and u["password_hash"]:
+            from ..services import mailer
+            from ..services.audit import log
+            token = auth.start_reset(db(), u)
+            link = f"{mailer.SITE_URL}{url_for('public.reset', token=token)}"
+            mailer.send(db(), u["email"], "Reset your AgriSense Lab password",
+                        f"Hi {u['name']},\n\nSomeone (hopefully you) asked to reset the password for {u['email']}.\n\n"
+                        f"Choose a new password here (the link works once, for {auth.RESET_MINUTES} minutes):\n{link}\n\n"
+                        "If you didn't ask, ignore this email: your password stays the same.", kind="reset")
+            log(db(), "signin.reset_requested", u["email"], user_id=u["id"])
+            if auth.is_platform_staff(db(), u["id"]):
+                _staff_log("signin.reset_requested", "forgot-password email sent", u["id"])
+        return render_template("public/forgot.html", sent=True)
+    return render_template("public/forgot.html")
+
+
+@bp.route("/reset/<token>", methods=["GET", "POST"])
+def reset(token):
+    u = auth.reset_from_token(db(), token)
+    if not u:
+        err("That reset link has expired or was already used. Ask for a new one.")
+        return redirect(url_for("public.forgot"))
+    if request.method == "POST":
+        new, again = request.form.get("new", ""), request.form.get("again", "")
+        if len(new) < 10:
+            err("Use at least 10 characters.")
+        elif new != again:
+            err("The two passwords don't match.")
+        else:
+            from ..services.audit import log
+            db().update("users", u["id"], password_hash=auth.hash_password(new), must_change_password=0, failed_logins=0, locked_until=None)
+            db().run("UPDATE password_resets SET used_at = ? WHERE id = ?", now(), u["reset_id"])
+            log(db(), "signin.reset_done", u["email"], user_id=u["id"])
+            if auth.is_platform_staff(db(), u["id"]):
+                _staff_log("signin.reset_done", "password changed by email link (two-step still needed)", u["id"])
+                from ..services import mailer
+                mailer.alert_owners(db(), f"Staff password reset: {u['email']}",
+                                    f"{u['name']} ({u['email']}) reset their password with the forgot-password link. "
+                                    "Two-step sign-in is still required. If this wasn't expected, check the staff audit log.")
+            ok("Password changed. Sign in with your new password.")
+            return redirect(url_for("public.login"))
+    return render_template("public/reset.html", who=u)
 
 
 @bp.route("/login/class", methods=["GET", "POST"])

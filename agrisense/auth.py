@@ -62,12 +62,15 @@ def login_user(user):
     session["csrf"] = secrets.token_urlsafe(24)
     session.permanent = True
     db.run("UPDATE users SET last_login = ? WHERE id = ?", now(), user["id"])
+    from .services.accounts import bump
+    bump(db, user["id"], "signins")
 
 
 def load_user():
     g.user = None
     g.memberships = []
     g.pending = False
+    g.suspended = None
     uid = session.get("uid")
     if not uid:
         return
@@ -79,6 +82,7 @@ def load_user():
     g.user = u
     g.memberships = load_memberships(db, uid)
     g.pending = waiting_for_approval(db, g.memberships)
+    g.suspended = suspended_org(db, g.memberships)
 
 
 def waiting_for_approval(db, memberships):
@@ -91,6 +95,22 @@ def waiting_for_approval(db, memberships):
                                school_id=m.get("school_id"), org_id=m.get("org_id"))[3])
     orgs.discard(None)
     return any(db.val("SELECT approved FROM orgs WHERE id = ?", o) == 0 for o in orgs)
+
+
+def suspended_org(db, memberships):
+    """The suspended client (row) this person belongs to, if any. AgriSense staff are never blocked."""
+    from .rbac import resolve_scope
+    for m in memberships:
+        oid = resolve_scope(db, team_id=m.get("team_id"), class_id=m.get("class_id"),
+                            school_id=m.get("school_id"), org_id=m.get("org_id"))[3]
+        if oid:
+            o = db.one("SELECT id, name, suspended_at, suspended_reason FROM orgs WHERE id = ? AND kind = 'client'", oid)
+            if o and o["suspended_at"]:
+                return o
+    return None
+
+
+STAFF_IDLE_MINUTES = 60
 
 
 def csrf_token():
@@ -162,6 +182,12 @@ def _failed(db, u, kind):
         db.update("users", u["id"], failed_logins=0, locked_until=ahead(minutes=minutes))
         from .services.audit import log
         log(db, "signin.locked", f"{kind} account locked for {minutes} min after {n} wrong tries", user_id=u["id"])
+        if kind == "staff" and is_platform_staff(db, u["id"]):
+            from .services import mailer
+            mailer.alert_owners(db, f"Staff account locked: {u.get('email')}",
+                                f"{u.get('name')} ({u.get('email')}) had {n} wrong sign-in tries in a row, so the account is locked "
+                                f"for {minutes} minutes.\n\nIf this wasn't them, someone may be guessing the password: check the "
+                                f"staff audit log and ask them to change it.")
     else:
         db.update("users", u["id"], failed_logins=n)
     db.commit()
@@ -273,3 +299,33 @@ def use_recovery_code(db, user, code):
         db.run("UPDATE users SET totp_recovery = ? WHERE id = ?", json.dumps(hashes), user["id"])
         return len(hashes)
     return None
+
+
+# ---- Password resets (adults). Nobody can see a password; they can only be replaced. ----
+RESET_MINUTES = 60
+
+
+def start_reset(db, user):
+    """Make a one-use reset link token (only its hash is stored). Older unused links stop working."""
+    db.run("UPDATE password_resets SET used_at = ? WHERE user_id = ? AND used_at IS NULL", now(), user["id"])
+    token = secrets.token_urlsafe(32)
+    db.insert("password_resets", id=new_id("pr"), user_id=user["id"], token_hash=hash_key(token),
+              expires_at=ahead(minutes=RESET_MINUTES), created_at=now())
+    return token
+
+
+def reset_from_token(db, token):
+    """The reset row (with user) for a valid, unused, unexpired token, else None."""
+    if not token:
+        return None
+    return db.one("""SELECT pr.id AS reset_id, u.* FROM password_resets pr JOIN users u ON u.id = pr.user_id
+                     WHERE pr.token_hash = ? AND pr.used_at IS NULL AND pr.expires_at > ? AND u.is_active = 1""",
+                  hash_key(token), now())
+
+
+def temp_password(db, user_id):
+    """An admin reset: a temporary password shown once; the person must pick their own at next sign-in."""
+    temp = secrets.token_urlsafe(9)
+    db.update("users", user_id, password_hash=hash_password(temp), must_change_password=1, failed_logins=0, locked_until=None)
+    db.run("UPDATE password_resets SET used_at = ? WHERE user_id = ? AND used_at IS NULL", now(), user_id)
+    return temp

@@ -57,6 +57,9 @@ def lab(code):
     tool = TOOLS.get(code)
     if tool and tool[0].startswith("student.") and not team:
         tool = None
+    if g.user:
+        from ..services.accounts import bump
+        bump(db(), g.user["id"], "lesson_views")
     return render_template("labs/lab.html", lesson=lesson, c=c, team=team, assignment=assignment, tool=tool, teacher=is_teacher())
 
 

@@ -20,7 +20,7 @@
       <form method="post">{{ csrf() }}<input type="hidden" name="do" value="end_support"><button class="btn">End access now</button></form>
     {% else %}
     <form method="post" class="fields">{{ csrf() }}<input type="hidden" name="do" value="support">
-      <div><label for="tk">Ticket number</label><input id="tk" name="ticket" required></div>
+      <div><label for="tk">Ticket number (from AgriSense support, like T-1001)</label><input id="tk" name="ticket" required placeholder="T-1001"></div>
       <div><label for="hr">For</label><select id="hr" name="hours"><option value="4">4 hours</option><option value="24" selected>24 hours</option><option value="72">3 days</option></select></div>
       <div><button class="btn">Allow support</button></div></form>{% endif %}
   </div>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Forgot password{% endblock %}
+{% from "partials/macros.html" import csrf with context %}
+{% block body %}
+<div class="narrow"><div class="card">
+  <div class="eyebrow">Teachers, admins and staff</div><h1>Forgot your password?</h1>
+  {% if sent %}<p>If that email has an AgriSense Lab account, we've sent a link to choose a new password. It works once, for 1 hour.</p>
+    <p class="muted">No email after 10 minutes? Check spam, or ask your school admin to reset your password for you.</p>
+    <a class="btn" href="{{ url_for('public.login') }}">Back to sign in</a>
+  {% else %}<p class="muted">Type the email you sign in with. We'll email you a link to choose a new password.</p>
+    <form method="post">{{ csrf() }}
+      <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="username" required autofocus></div>
+      <button class="btn primary" style="width:100%">Email me a reset link</button></form>
+    <hr><p class="muted" style="margin:0"><small>Students: ask your teacher to reset your pictures.</small></p>{% endif %}
+</div></div>
+{% endblock %}

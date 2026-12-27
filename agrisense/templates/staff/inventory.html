@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% block title %}Inventory{% endblock %}
 {% from "partials/macros.html" import csrf with context %}
 {% block body %}
-<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>Device inventory</h1></div></div>
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>Device inventory</h1></div><div class="row"><a class="btn primary" href="{{ url_for('staff.shipments') }}">Ship kits</a></div></div>
 <div class="grid side">
   <div class="card table-wrap"><table class="t"><tr><th>Serial</th><th>Type</th><th>Status</th><th>School</th><th>Claim code</th><th>Made</th></tr>
-    {% for d in devices %}<tr><td class="mono"><b>{{ d.serial }}</b></td><td>{{ d.kind }}</td><td><span class="pill">{{ d.status }}</span></td><td>{{ d.school or '—' }}</td><td class="mono">{{ d.claim_code if not d.school else 'claimed' }}</td><td><small>{{ d.created_at[:10] }}</small></td></tr>
+    {% for d in devices %}<tr><td class="mono"><b>{{ d.serial }}</b></td><td>{{ d.kind }}</td><td><span class="pill">{{ d.status }}</span></td><td>{{ d.school or '—' }}{% if d.shipped and not d.school %}<br><small class="muted">shipped {{ d.shipped }}</small>{% endif %}</td><td class="mono">{{ d.claim_code if not d.school else 'claimed' }}</td><td><small>{{ d.created_at[:10] }}</small></td></tr>
     {% else %}<tr><td colspan="6" class="empty">No devices yet.</td></tr>{% endfor %}</table></div>
   <div class="stack">
     <div class="card"><h2>Make devices</h2><p class="muted">Creates serials, claim codes and device keys. Keys are shown once: flash each into that board's secrets.h and print the serial and claim code on its QR label.</p>

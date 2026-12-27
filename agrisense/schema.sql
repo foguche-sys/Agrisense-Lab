@@ -10,7 +10,9 @@ CREATE TABLE IF NOT EXISTS orgs (
   state TEXT,
   created_at TEXT NOT NULL,
   approved INTEGER NOT NULL DEFAULT 1,  -- 0 = signed up on the website, waiting for AgriSense staff to approve
-  approved_at TEXT
+  approved_at TEXT,
+  suspended_at TEXT,                   -- set when AgriSense suspends the account (data kept)
+  suspended_reason TEXT
 );
 
 CREATE TABLE IF NOT EXISTS schools (
@@ -398,4 +400,92 @@ CREATE TABLE IF NOT EXISTS pd_projects (
   status TEXT NOT NULL DEFAULT 'submitted',  -- submitted | approved | returned
   submitted_at TEXT NOT NULL,
   reviewed_by TEXT, reviewed_at TEXT, feedback TEXT
+);
+
+-- Owner portal (Dec 2026): email outbox, password resets, client notes, renewals, shipments, usage, tickets, deletions
+CREATE TABLE IF NOT EXISTS outbox (
+  id {AUTOID},
+  to_addr TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  body TEXT,                             -- links with secrets are removed before saving
+  kind TEXT,                             -- reset | renewal | alert | ticket | suspend | deletion
+  status TEXT NOT NULL,                  -- sent | failed | not_configured | test
+  provider TEXT,
+  error TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS password_resets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id),
+  token_hash TEXT NOT NULL UNIQUE,
+  expires_at TEXT NOT NULL,
+  used_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS client_notes (
+  id TEXT PRIMARY KEY,
+  org_id TEXT NOT NULL REFERENCES orgs(id),
+  user_id TEXT,
+  kind TEXT NOT NULL,                    -- call | email | meeting | note
+  body TEXT NOT NULL,
+  contact_on TEXT NOT NULL,              -- the day it happened
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS renewal_reminders (
+  id TEXT PRIMARY KEY,
+  subscription_id TEXT NOT NULL,
+  days INTEGER NOT NULL,                 -- 60 | 30 | 14 | 7 | 1 | 0 (manual)
+  sent_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS shipments (
+  id TEXT PRIMARY KEY,
+  number TEXT NOT NULL UNIQUE,           -- SH-1001
+  org_id TEXT NOT NULL REFERENCES orgs(id),
+  school_id TEXT REFERENCES schools(id),
+  carrier TEXT, tracking TEXT, shipped_on TEXT, note TEXT,
+  created_by TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS shipment_items (
+  id TEXT PRIMARY KEY,
+  shipment_id TEXT NOT NULL REFERENCES shipments(id),
+  device_id TEXT NOT NULL REFERENCES devices(id)
+);
+CREATE TABLE IF NOT EXISTS usage_daily (
+  school_id TEXT NOT NULL,
+  day TEXT NOT NULL,                     -- YYYY-MM-DD (UTC)
+  signins INTEGER NOT NULL DEFAULT 0,
+  lesson_views INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (school_id, day)
+);
+CREATE TABLE IF NOT EXISTS tickets (
+  id TEXT PRIMARY KEY,
+  number TEXT NOT NULL UNIQUE,           -- T-1001 (schools type this when they grant support access)
+  org_id TEXT REFERENCES orgs(id),
+  school_id TEXT REFERENCES schools(id),
+  subject TEXT NOT NULL,
+  contact_email TEXT,
+  priority TEXT NOT NULL DEFAULT 'normal', -- low | normal | urgent
+  status TEXT NOT NULL DEFAULT 'open',     -- open | waiting | closed
+  assigned_to TEXT,
+  created_by TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ticket_notes (
+  id TEXT PRIMARY KEY,
+  ticket_id TEXT NOT NULL REFERENCES tickets(id),
+  user_id TEXT,
+  body TEXT NOT NULL,
+  emailed INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS deletions (     -- proof of each school data deletion (kept after the data is gone)
+  id TEXT PRIMARY KEY,
+  org_id TEXT,
+  school_name TEXT NOT NULL,
+  counts TEXT NOT NULL,                  -- JSON: what was removed
+  requested_by TEXT,
+  done_by TEXT,
+  created_at TEXT NOT NULL
 );

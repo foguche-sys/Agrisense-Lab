@@ -79,6 +79,8 @@ class Database:
         ("users", "totp_secret", "TEXT"),
         ("users", "totp_recovery", "TEXT"),
         ("users", "totp_last_step", "INTEGER"),
+        ("orgs", "suspended_at", "TEXT"),
+        ("orgs", "suspended_reason", "TEXT"),
     ]
 
     def init_schema(self):

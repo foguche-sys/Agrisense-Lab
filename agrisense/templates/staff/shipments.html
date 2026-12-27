@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Shipments{% endblock %}
+{% from "partials/macros.html" import csrf with context %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>Ship kits</h1>
+  <p class="muted">Pick devices from inventory and record where they went. Each device keeps its claim code; the school claims it when it arrives.</p></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.inventory') }}">Device inventory</a><a class="btn" href="{{ url_for('staff.console') }}">Console</a></div></div>
+<div class="grid side">
+  <div class="card table-wrap"><h2>Shipments</h2><table class="t"><tr><th>Number</th><th>To</th><th>Shipped</th><th>Carrier / tracking</th><th>Devices</th></tr>
+    {% for r in rows %}<tr><td class="mono"><b>{{ r.number }}</b></td><td><a href="{{ url_for('staff.client', oid=r.org_id) }}">{{ r.client }}</a>{% if r.school %}<br><small>{{ r.school }}</small>{% endif %}</td>
+      <td><small>{{ r.shipped_on }}<br>by {{ r.who or '—' }}</small></td><td><small>{{ r.carrier or '' }}<br><span class="mono">{{ r.tracking or '' }}</span></small></td>
+      <td><small>{% for it in items.get(r.id, []) %}<span class="mono">{{ it.serial }}</span> <span class="pill {{ 'ok' if it.school_id else '' }}">{{ 'claimed' if it.school_id else 'in transit / unclaimed' }}</span><br>{% endfor %}</small>{% if r.note %}<small class="muted">{{ r.note }}</small>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="5" class="empty">No shipments yet.</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>New shipment</h2>
+    <form method="post">{{ csrf() }}
+      <div class="field"><label>Client</label><select name="org_id" required><option value="">Pick a client</option>{% for c in clients %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+      <div class="field"><label>School (optional)</label><select name="school_id"><option value="">Whole client / not sure yet</option>{% for s in schools %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div>
+      <div class="fields"><div><label>Carrier</label><input name="carrier" placeholder="UPS"></div><div><label>Shipped on</label><input type="date" name="shipped_on" value="{{ today }}"></div></div>
+      <div class="field"><label>Tracking number</label><input name="tracking"></div>
+      <div class="field"><label>Note</label><input name="note" placeholder="1 Starter kit + Field add-on"></div>
+      <label>Devices in stock ({{ stock|length }})</label>
+      <div style="max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px">{% for d in stock %}<label style="display:block;font-weight:400"><input type="checkbox" name="device" value="{{ d.id }}" style="width:auto"> <span class="mono">{{ d.serial }}</span> · {{ d.kind }}</label>{% else %}<p class="muted">No devices in stock. Make some on Device inventory.</p>{% endfor %}</div>
+      <button class="btn primary" style="margin-top:10px">Record shipment</button></form></div>
+</div>
+{% endblock %}

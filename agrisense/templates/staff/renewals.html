@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Renewals{% endblock %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>Renewals calendar</h1>
+  <p class="muted">Trials and plans ending in the next 60 days, and those that ended in the last 30. Reminder emails go to each client's admin and billing contacts automatically at {{ steps|join(', ') }} days before; you get a copy of each day's list.</p></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.console') }}">Back to console</a></div></div>
+<div class="card table-wrap"><table class="t"><tr><th>Ends</th><th>Client</th><th>Plan</th><th class="num">Licences</th><th>Reminders sent</th><th></th></tr>
+  {% for r in rows %}<tr><td><span class="pill {{ 'bad' if r.left < 0 else 'warn' if r.left <= 14 else '' }}">{{ r.renews_on[:10] }}</span><br><small class="muted">{% if r.left < 0 %}ended {{ -r.left }} days ago{% elif r.left == 0 %}today{% else %}in {{ r.left }} days{% endif %}</small></td>
+    <td><a href="{{ url_for('staff.client', oid=r.org_id) }}"><b>{{ r.client }}</b></a>{% if r.suspended_at %} <span class="pill bad">suspended</span>{% endif %}</td>
+    <td>{{ r.plan }} <small class="muted">{{ r.status }}</small></td><td class="num">{{ r.licences }}</td>
+    <td><small>{% for x in r.sent %}{{ 'manual' if x == 0 else x ~ ' d' }}{{ ', ' if not loop.last }}{% else %}none yet{% endfor %}</small></td>
+    <td><a class="btn small" href="{{ url_for('staff.client', oid=r.org_id) }}">Open client</a></td></tr>
+  {% else %}<tr><td colspan="6" class="empty">Nothing ends in the next 60 days.</td></tr>{% endfor %}</table></div>
+{% endblock %}

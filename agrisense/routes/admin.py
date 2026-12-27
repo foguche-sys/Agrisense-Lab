@@ -265,6 +265,26 @@ def remove_membership(mid):
     return redirect(url_for("admin.people", school=school["id"]))
 
 
+@bp.route("/user/<uid>/reset-password", methods=["POST"])
+def reset_password(uid):
+    """A school admin resets a teacher's or staff member's password: a temporary one, shown once, that they must change.
+    Only for adults who belong to this school and to no other school or to AgriSense staff."""
+    d = db()
+    school, _ = pick_school()
+    need("people.manage", school_id=school["id"])
+    u = d.one("SELECT * FROM users WHERE id = ? AND email IS NOT NULL AND is_active = 1", uid)
+    if not u or u["id"] == g.user["id"]:
+        abort(404)
+    schools = {r["sid"] for r in d.q("""SELECT COALESCE(m.school_id, c.school_id) AS sid FROM memberships m LEFT JOIN classes c ON c.id = m.class_id
+                                        WHERE m.user_id = ?""", uid)}
+    if schools != {school["id"]} or auth.is_platform_staff(d, uid):
+        abort(403)
+    temp = auth.temp_password(d, uid)
+    log(d, "password.reset_by_admin", u["email"], school_id=school["id"])
+    ok(f"Temporary password for {u['name']} (shown once, give it to them in person): {temp}  They must choose their own when they sign in.")
+    return redirect(url_for("admin.people", school=school["id"]))
+
+
 @bp.route("/user/<uid>/delete", methods=["POST"])
 def delete_user(uid):
     """Delete an adult's account: remove every role, sign-in and email (the email can be used again).

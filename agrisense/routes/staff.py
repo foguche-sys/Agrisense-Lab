@@ -114,7 +114,9 @@ def inventory():
             lines = ["serial,kind,claim_code,device_key"] + [f"{m['serial']},{m['kind']},{m['claim_code']},{m['key']}" for m in made]
             return Response("\n".join(lines) + "\n", mimetype="text/csv",
                             headers={"Content-Disposition": f'attachment; filename="agrisense-labels-{now()[:10]}.csv"'})
-    devs = d.q("SELECT dv.*, s.name AS school FROM devices dv LEFT JOIN schools s ON s.id = dv.school_id ORDER BY dv.created_at DESC LIMIT 300")
+    devs = d.q("""SELECT dv.*, s.name AS school, (SELECT sh.number || ' to ' || o.name FROM shipment_items si JOIN shipments sh ON sh.id = si.shipment_id
+                  JOIN orgs o ON o.id = sh.org_id WHERE si.device_id = dv.id LIMIT 1) AS shipped
+                  FROM devices dv LEFT JOIN schools s ON s.id = dv.school_id ORDER BY dv.created_at DESC LIMIT 300""")
     return render_template("staff/inventory.html", made=made, devices=devs, kinds=PREFIX)
 
 
@@ -181,12 +183,24 @@ def staff_roles():
             log(d, "staff.remove", f"{who['email'] if who else m['user_id']} -> {m['role']}", org_id=platform_org_id(d))
             ok("Staff role removed.")
         return redirect(url_for("staff.console"))
+    if f.get("do") == "reset_password":
+        m = d.one("SELECT * FROM memberships WHERE id = ? AND org_id = ?", f.get("mid"), platform_org_id(d))
+        if m and m["user_id"] != g.user["id"]:
+            who = d.one("SELECT email, name FROM users WHERE id = ?", m["user_id"])
+            temp = auth.temp_password(d, m["user_id"])
+            log(d, "security.password_reset", f"temporary password for {who['email']}", org_id=platform_org_id(d))
+            ok(f"Temporary password for {who['name']} (shown once, give it to them in person or by phone): {temp}  "
+               "They must choose their own at sign-in. Two-step sign-in is unchanged.")
+        return redirect(url_for("staff.console"))
     if f.get("do") == "reset_two_step":
         m = d.one("SELECT * FROM memberships WHERE id = ? AND org_id = ?", f.get("mid"), platform_org_id(d))
         if m and m["user_id"] != g.user["id"]:
             d.update("users", m["user_id"], totp_secret=None, totp_recovery=None, totp_last_step=None)
             who = d.one("SELECT email FROM users WHERE id = ?", m["user_id"])
             log(d, "security.two_step_reset", f"reset for {who['email']}", org_id=platform_org_id(d))
+            from ..services import mailer
+            mailer.alert_owners(d, f"Two-step sign-in reset for {who['email']}",
+                                f"{g.user['name']} reset two-step sign-in for {who['email']}. They will scan a new QR code at their next sign-in.")
             ok(f"Two-step sign-in reset for {who['email']}. They set it up again at their next sign-in.")
         return redirect(url_for("staff.console"))
     role = f.get("role")
@@ -203,6 +217,9 @@ def staff_roles():
         uid = u["id"]
     auth.add_membership(d, uid, role, org_id=platform_org_id(d))
     log(d, "staff.grant", f"{email} -> {role}", org_id=platform_org_id(d))
+    from ..services import mailer
+    mailer.alert_owners(d, f"New staff role: {email} is {PLATFORM_ROLES[role]}",
+                        f"{g.user['name']} gave {email} the role {PLATFORM_ROLES[role]} on AgriSense Hub. If this is unexpected, remove it on the console.")
     ok(f"{email} is now {PLATFORM_ROLES[role]}." + (f" Temporary password (shown once): {temp}" if temp else ""))
     return redirect(url_for("staff.console"))
 
@@ -272,7 +289,7 @@ def client(oid):
         abort(404)
     from ..services.accounts import school_rows
     rows = school_rows(d, org_id=oid)
-    contacts = d.q("""SELECT u.name, u.email, u.last_login, m.role FROM memberships m JOIN users u ON u.id = m.user_id
+    contacts = d.q("""SELECT u.id AS uid, u.name, u.email, u.last_login, m.role FROM memberships m JOIN users u ON u.id = m.user_id
                       LEFT JOIN schools s ON s.id = m.school_id
                       WHERE (m.org_id = ? OR s.org_id = ?) AND m.role IN ('client_admin','billing','privacy','school_admin','it')
                       ORDER BY m.role, u.name""", oid, oid)
@@ -284,9 +301,260 @@ def client(oid):
     history = d.q("""SELECT a.*, u.name AS who FROM audit_log a LEFT JOIN users u ON u.id = a.user_id
                      WHERE a.org_id = ? AND a.user_id IN (SELECT user_id FROM memberships WHERE org_id = ?)
                      ORDER BY a.created_at DESC LIMIT 30""", oid, platform_org_id(d))
+    from ..services.accounts import weekly_usage
+    usage = {r["id"]: weekly_usage(d, r["id"]) for r in rows}
+    notes = d.q("SELECT n.*, u.name AS who FROM client_notes n LEFT JOIN users u ON u.id = n.user_id WHERE n.org_id = ? "
+                "ORDER BY n.contact_on DESC, n.created_at DESC LIMIT 50", oid)
+    shipments = d.q("""SELECT sh.*, s.name AS school, (SELECT COUNT(*) FROM shipment_items si WHERE si.shipment_id = sh.id) AS n
+                       FROM shipments sh LEFT JOIN schools s ON s.id = sh.school_id WHERE sh.org_id = ? ORDER BY sh.created_at DESC""", oid)
+    tickets = d.q("SELECT * FROM tickets WHERE org_id = ? ORDER BY updated_at DESC LIMIT 20", oid)
+    deletions = d.q("SELECT del.*, u.name AS who FROM deletions del LEFT JOIN users u ON u.id = del.done_by WHERE del.org_id = ? "
+                    "ORDER BY del.created_at DESC", oid)
+    import json
+    for x in deletions:
+        x["items"] = json.loads(x["counts"] or "{}")
     log(d, "staff.view_client", o["name"], org_id=oid)
     return render_template("staff/client.html", o=o, rows=rows, contacts=contacts, subs=subs, invoices=invoices, dpa=dpa,
-                           devices=devices, history=history)
+                           devices=devices, history=history, usage=usage, notes=notes, shipments=shipments, tickets=tickets,
+                           deletions=deletions, today=now()[:10])
+
+
+@bp.route("/client/<oid>/do", methods=["POST"])
+def client_do(oid):
+    """Owner actions on one client: notes, suspend / reactivate, contact password reset, renewal reminder,
+    and deleting a school's data. Every one is logged."""
+    d = db()
+    o = d.one("SELECT * FROM orgs WHERE id = ? AND kind = 'client'", oid)
+    if not o:
+        abort(404)
+    f = request.form
+    act = f.get("do")
+    from ..services import mailer
+    back = redirect(url_for("staff.client", oid=oid))
+    if act == "note":
+        if not _clients_ok():
+            abort(403)
+        body = (f.get("body") or "").strip()
+        if not body:
+            err("Write what happened.")
+            return back
+        kind = f.get("kind") if f.get("kind") in ("call", "email", "meeting", "note") else "note"
+        day = (f.get("contact_on") or now()[:10])[:10]
+        d.insert("client_notes", id=new_id("cn"), org_id=oid, user_id=g.user["id"], kind=kind, body=body[:2000], contact_on=day, created_at=now())
+        log(d, "staff.note", f"{kind} on {day}", org_id=oid)
+        ok("Note saved.")
+        return back
+    if not sp("platform.clients"):
+        abort(403)
+    if act == "suspend":
+        reason = (f.get("reason") or "").strip()[:120] or "paused by AgriSense Hub"
+        d.run("UPDATE orgs SET suspended_at = ?, suspended_reason = ? WHERE id = ?", now(), reason, oid)
+        log(d, "staff.suspend", f"{o['name']}: {reason}", org_id=oid)
+        for e in mailer.client_contacts(d, oid, roles=("client_admin", "billing", "school_admin")):
+            mailer.send(d, e, "Your AgriSense Lab account is paused",
+                        f"Hello,\n\nAgriSense Hub has paused the AgriSense Lab account for {o['name']} ({reason}).\n\n"
+                        "Teachers and students can't open lessons until it is turned back on. Nothing has been deleted: classes, "
+                        "student work and sensor readings are kept.\n\nReply to this email to sort it out.", kind="suspend")
+        ok(f"{o['name']} is suspended. Its people see a 'paused' page; all data is kept.")
+    elif act == "reactivate":
+        d.run("UPDATE orgs SET suspended_at = NULL, suspended_reason = NULL WHERE id = ?", oid)
+        log(d, "staff.reactivate", o["name"], org_id=oid)
+        for e in mailer.client_contacts(d, oid, roles=("client_admin", "billing", "school_admin")):
+            mailer.send(d, e, "Your AgriSense Lab account is back on",
+                        f"Hello,\n\nThe AgriSense Lab account for {o['name']} is active again. Everything is where you left it.", kind="suspend")
+        ok(f"{o['name']} is active again.")
+    elif act == "reset_contact":
+        uid = f.get("uid")
+        ok_user = d.one("""SELECT u.* FROM users u JOIN memberships m ON m.user_id = u.id LEFT JOIN schools s ON s.id = m.school_id
+                           WHERE u.id = ? AND (m.org_id = ? OR s.org_id = ?) AND u.email IS NOT NULL AND u.is_active = 1""", uid, oid, oid)
+        if not ok_user or auth.is_platform_staff(d, uid):
+            abort(403)
+        how = f.get("how")
+        if how == "email":
+            token = auth.start_reset(d, ok_user)
+            mailer.send(d, ok_user["email"], "Reset your AgriSense Lab password",
+                        f"Hi {ok_user['name']},\n\nAgriSense Hub support sent you this link to choose a new password "
+                        f"(works once, for {auth.RESET_MINUTES} minutes):\n{mailer.SITE_URL}{url_for('public.reset', token=token)}", kind="reset")
+            log(d, "staff.password_link", ok_user["email"], org_id=oid)
+            ok(f"Reset link emailed to {ok_user['email']}.")
+        else:
+            temp = auth.temp_password(d, uid)
+            log(d, "staff.password_reset", ok_user["email"], org_id=oid)
+            ok(f"Temporary password for {ok_user['name']} (shown once; tell them by phone, never by email): {temp}")
+    elif act == "renewal":
+        from ..services.renewals import send_one, upcoming
+        r = next((x for x in upcoming(d, days=400, past=365) if x["org_id"] == oid), None)
+        if not r:
+            err("This client has no plan end date to remind them about.")
+        else:
+            n = send_one(d, r, 0)
+            log(d, "staff.renewal_reminder", f"{o['name']} ({n} emails)", org_id=oid)
+            ok(f"Renewal reminder sent to {n} contact(s).")
+    elif act == "delete_school":
+        sid = f.get("school_id")
+        sch = d.one("SELECT * FROM schools WHERE id = ? AND org_id = ?", sid, oid)
+        if not sch:
+            abort(404)
+        if (f.get("confirm") or "").strip().lower() != sch["name"].strip().lower():
+            err(f'Type the school name exactly ("{sch["name"]}") to confirm. Nothing was deleted.')
+            return back
+        from ..services.schooldata import delete_school
+        contacts = mailer.client_contacts(d, oid, roles=("client_admin", "privacy", "school_admin"))
+        school, counts = delete_school(d, sid, g.user["id"], requested_by=f.get("requested_by") or "")
+        summary = ", ".join(f"{v} {k.replace('_', ' ')}" for k, v in counts.items())
+        log(d, "staff.delete_school", f"{school['name']}: {summary}"[:500], org_id=oid)
+        for e in contacts:
+            mailer.send(d, e, f"Data deleted: {school['name']}",
+                        f"Hello,\n\nAs requested, AgriSense Hub deleted the AgriSense Lab data of {school['name']} on {now()[:10]}.\n\n"
+                        f"Removed: {summary}.\n\nKept, as our agreement allows: invoices and the signed privacy agreement. "
+                        "Devices were returned to unclaimed status.\n\nThis email is your confirmation of deletion.", kind="deletion")
+        ok(f"Deleted all data of {school['name']}. A deletion record is kept on this page and the client's admins were emailed.")
+    return back
+
+
+@bp.route("/client/<oid>/export/<sid>")
+def export_school(oid, sid):
+    if not sp("platform.clients"):
+        abort(403)
+    d = db()
+    sch = d.one("SELECT * FROM schools WHERE id = ? AND org_id = ?", sid, oid)
+    if not sch:
+        abort(404)
+    from ..services.schooldata import export_zip
+    data, counts = export_zip(d, sid)
+    log(d, "staff.export", f"full data export of {sch['name']} ({sum(counts.values())} rows)", org_id=oid)
+    safe = "".join(ch if ch.isalnum() else "_" for ch in sch["name"])[:40]
+    return Response(data, mimetype="application/zip",
+                    headers={"Content-Disposition": f"attachment; filename=agrisense_export_{safe}_{now()[:10]}.zip"})
+
+
+@bp.route("/renewals")
+def renewals():
+    if not (_clients_ok() or sp("platform.billing")):
+        abort(403)
+    from ..services.renewals import STEPS, upcoming
+    return render_template("staff/renewals.html", rows=upcoming(db(), days=60, past=30), steps=STEPS)
+
+
+@bp.route("/emails")
+def emails():
+    """Every email the website sent (or would send, before an email service is connected). Owner only."""
+    if not sp("platform.staff"):
+        abort(403)
+    from ..services import mailer
+    rows = db().q("SELECT * FROM outbox ORDER BY id DESC LIMIT 200")
+    return render_template("staff/emails.html", rows=rows, provider=mailer.provider(), sender=mailer.mail_from())
+
+
+@bp.route("/shipments", methods=["GET", "POST"])
+def shipments():
+    """Ship kits: pick devices from inventory, record who they went to, carrier and tracking."""
+    if not sp("platform.fleet"):
+        abort(403)
+    d = db()
+    if request.method == "POST":
+        f = request.form
+        org = d.one("SELECT * FROM orgs WHERE id = ? AND kind = 'client'", f.get("org_id"))
+        ids = request.form.getlist("device")
+        if not org or not ids:
+            err("Pick a client and at least one device.")
+            return redirect(url_for("staff.shipments"))
+        school = d.one("SELECT * FROM schools WHERE id = ? AND org_id = ?", f.get("school_id"), org["id"]) if f.get("school_id") else None
+        free = {r["id"] for r in d.q(f"""SELECT id FROM devices WHERE id IN ({','.join('?' * len(ids))}) AND status = 'inventory'
+                                         AND school_id IS NULL AND id NOT IN (SELECT device_id FROM shipment_items)""", *ids)}
+        if not free:
+            err("Those devices are already shipped or claimed.")
+            return redirect(url_for("staff.shipments"))
+        n = (d.val("SELECT COUNT(*) AS n FROM shipments") or 0) + 1001
+        sh_id = new_id("sh")
+        d.insert("shipments", id=sh_id, number=f"SH-{n}", org_id=org["id"], school_id=school["id"] if school else None,
+                 carrier=(f.get("carrier") or "")[:40], tracking=(f.get("tracking") or "")[:80],
+                 shipped_on=(f.get("shipped_on") or now()[:10])[:10], note=(f.get("note") or "")[:500], created_by=g.user["id"], created_at=now())
+        for did in free:
+            d.insert("shipment_items", id=new_id("si"), shipment_id=sh_id, device_id=did)
+        log(d, "inventory.ship", f"SH-{n}: {len(free)} devices to {org['name']}", org_id=org["id"])
+        ok(f"Shipment SH-{n} recorded: {len(free)} devices to {org['name']}.")
+        return redirect(url_for("staff.shipments"))
+    stock = d.q("""SELECT * FROM devices WHERE status = 'inventory' AND school_id IS NULL
+                   AND id NOT IN (SELECT device_id FROM shipment_items) ORDER BY kind, serial""")
+    clients = d.q("SELECT id, name FROM orgs WHERE kind = 'client' ORDER BY name")
+    schools = d.q("SELECT s.id, s.name, s.org_id FROM schools s ORDER BY s.name")
+    rows = d.q("""SELECT sh.*, o.name AS client, s.name AS school, u.name AS who FROM shipments sh JOIN orgs o ON o.id = sh.org_id
+                  LEFT JOIN schools s ON s.id = sh.school_id LEFT JOIN users u ON u.id = sh.created_by ORDER BY sh.created_at DESC LIMIT 100""")
+    items = {}
+    for r in d.q("""SELECT si.shipment_id, dv.serial, dv.kind, dv.school_id, dv.status FROM shipment_items si JOIN devices dv ON dv.id = si.device_id"""):
+        items.setdefault(r["shipment_id"], []).append(r)
+    return render_template("staff/shipments.html", stock=stock, clients=clients, schools=schools, rows=rows, items=items, today=now()[:10])
+
+
+def _ticket_ok():
+    return sp("platform.support") or sp("platform.clients")
+
+
+@bp.route("/tickets", methods=["GET", "POST"])
+def tickets():
+    if not _ticket_ok():
+        abort(403)
+    d = db()
+    if request.method == "POST":
+        f = request.form
+        subject = (f.get("subject") or "").strip()
+        if not subject:
+            err("Give the ticket a subject.")
+            return redirect(url_for("staff.tickets"))
+        school = d.one("SELECT * FROM schools WHERE id = ?", f.get("school_id")) if f.get("school_id") else None
+        org_id = school["org_id"] if school else (f.get("org_id") or None)
+        n = (d.val("SELECT COUNT(*) AS n FROM tickets") or 0) + 1001
+        tid = new_id("tk")
+        d.insert("tickets", id=tid, number=f"T-{n}", org_id=org_id, school_id=school["id"] if school else None, subject=subject[:200],
+                 contact_email=(f.get("contact_email") or "").strip()[:200] or None,
+                 priority=f.get("priority") if f.get("priority") in ("low", "normal", "urgent") else "normal",
+                 status="open", assigned_to=g.user["id"], created_by=g.user["id"], created_at=now(), updated_at=now())
+        if (f.get("body") or "").strip():
+            d.insert("ticket_notes", id=new_id("tn"), ticket_id=tid, user_id=g.user["id"], body=f["body"].strip()[:4000], created_at=now())
+        log(d, "staff.ticket_open", f"T-{n}: {subject}"[:200], org_id=org_id)
+        ok(f"Ticket T-{n} opened. If you need to see the school's devices, ask them to grant support access with ticket number T-{n}.")
+        return redirect(url_for("staff.ticket", tid=tid))
+    want = request.args.get("status") or "open"
+    sql = """SELECT t.*, o.name AS client, s.name AS school, u.name AS owner FROM tickets t LEFT JOIN orgs o ON o.id = t.org_id
+             LEFT JOIN schools s ON s.id = t.school_id LEFT JOIN users u ON u.id = t.assigned_to"""
+    rows = d.q(sql + (" WHERE t.status = ?" if want != "all" else "") + " ORDER BY CASE t.priority WHEN 'urgent' THEN 0 WHEN 'normal' THEN 1 ELSE 2 END, t.updated_at DESC LIMIT 200",
+               *([want] if want != "all" else []))
+    schools = d.q("SELECT s.id, s.name, o.name AS client FROM schools s JOIN orgs o ON o.id = s.org_id ORDER BY o.name, s.name")
+    return render_template("staff/tickets.html", rows=rows, schools=schools, want=want)
+
+
+@bp.route("/ticket/<tid>", methods=["GET", "POST"])
+def ticket(tid):
+    if not _ticket_ok():
+        abort(403)
+    d = db()
+    t = d.one("""SELECT t.*, o.name AS client, s.name AS school FROM tickets t LEFT JOIN orgs o ON o.id = t.org_id
+                 LEFT JOIN schools s ON s.id = t.school_id WHERE t.id = ?""", tid)
+    if not t:
+        abort(404)
+    if request.method == "POST":
+        f = request.form
+        body = (f.get("body") or "").strip()
+        status = f.get("status") if f.get("status") in ("open", "waiting", "closed") else t["status"]
+        emailed = 0
+        if body:
+            if f.get("email") and t["contact_email"]:
+                from ..services import mailer
+                mailer.send(d, t["contact_email"], f"[{t['number']}] {t['subject']}",
+                            f"{body}\n\n(Reply to this email, or quote {t['number']} when you contact AgriSense support.)", kind="ticket")
+                emailed = 1
+            d.insert("ticket_notes", id=new_id("tn"), ticket_id=tid, user_id=g.user["id"], body=body[:4000], emailed=emailed, created_at=now())
+        d.run("UPDATE tickets SET status = ?, updated_at = ? WHERE id = ?", status, now(), tid)
+        log(d, "staff.ticket_update", f"{t['number']}: {status}{' + email' if emailed else ''}", org_id=t["org_id"])
+        ok("Ticket updated." + (" The contact was emailed." if emailed else ""))
+        return redirect(url_for("staff.ticket", tid=tid))
+    notes = d.q("SELECT n.*, u.name AS who FROM ticket_notes n LEFT JOIN users u ON u.id = n.user_id WHERE n.ticket_id = ? ORDER BY n.created_at", tid)
+    grant = None
+    if t["school_id"]:
+        grant = d.one("SELECT * FROM support_access WHERE school_id = ? AND expires_at > ? AND UPPER(ticket) = ? ORDER BY expires_at DESC",
+                      t["school_id"], now(), t["number"].upper())
+    return render_template("staff/ticket.html", t=t, notes=notes, grant=grant)
 
 
 @bp.route("/audit")

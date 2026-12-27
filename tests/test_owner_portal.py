@@ -102,7 +102,10 @@ def test_health_rules():
                 renews_on=None, status="active", dpa="signed")
     assert health(base)[0] == "red"                               # never used after 40 days
     from agrisense.db import now
-    ok = dict(base, last_active=now())
+    ok = dict(base, last_active=now(), last_contact=now()[:10])
     assert health(ok) == ("green", [])
+    assert health(dict(ok, last_contact=None))[1] == ["No contact logged"]
+    assert health(dict(ok, usage_drop=60))[0] == "yellow"
+    assert health(dict(ok, suspended_at=now()))[0] == "red"
     assert health(dict(ok, devices_offline=2))[0] == "yellow"
     assert health(dict(ok, overdue=1))[0] == "red"

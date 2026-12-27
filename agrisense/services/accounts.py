@@ -28,6 +28,8 @@ def health(row):
     """(colour, [reasons]) from usage recency, devices, invoices, plan dates and paperwork.
     red: needs action now; yellow: watch; green: fine."""
     red, yellow = [], []
+    if row.get("suspended_at"):
+        return "red", [f"Suspended{': ' + row['suspended_reason'] if row.get('suspended_reason') else ''}"]
     idle = _days_since(row["last_active"])
     if not row["approved"]:
         yellow.append("Waiting for approval")
@@ -52,11 +54,20 @@ def health(row):
             yellow.append(f"{label} ends in {left} days")
     if row["dpa"] not in ("signed", "countersigned"):
         yellow.append("Privacy agreement not signed")
+    drop = row.get("usage_drop")
+    if drop is not None and drop >= 50:
+        yellow.append(f"Use down {drop}% in the last 2 weeks")
+    contact = _days_since(row.get("last_contact"))
+    if contact is None and (row["created_days"] or 0) >= 30:
+        yellow.append("No contact logged")
+    elif contact is not None and contact >= 90:
+        yellow.append(f"No contact for {contact} days")
     return ("red" if red else "yellow" if yellow else "green"), red + yellow
 
 
 def school_rows(d, org_id=None, q=None):
-    sql = """SELECT s.id, s.name, s.city, s.state, s.created_at, o.id AS org_id, o.name AS org, o.client_type, o.approved,
+    sql = """SELECT s.id, s.name, s.city, s.state, s.created_at, o.id AS org_id, o.name AS org, o.client_type, o.approved, o.suspended_at, o.suspended_reason,
+                (SELECT MAX(contact_on) FROM client_notes cn WHERE cn.org_id = o.id) AS last_contact,
                 (SELECT p.name FROM subscriptions su JOIN plans p ON p.id = su.plan_id WHERE su.org_id = o.id ORDER BY su.created_at DESC LIMIT 1) AS plan,
                 (SELECT su.status FROM subscriptions su WHERE su.org_id = o.id ORDER BY su.created_at DESC LIMIT 1) AS status,
                 (SELECT su.renews_on FROM subscriptions su WHERE su.org_id = o.id ORDER BY su.created_at DESC LIMIT 1) AS renews_on,
@@ -92,6 +103,7 @@ def school_rows(d, org_id=None, q=None):
         r["overdue"] = d.val("SELECT COUNT(*) AS n FROM invoices WHERE org_id = ? AND kind = 'invoice' AND status IN ('sent','due') "
                              "AND due_on IS NOT NULL AND due_on < ?", s["org_id"], now()[:10]) or 0
         r["created_days"] = _days_since(s["created_at"])
+        r["usage_drop"] = usage_drop(d, sid)
         r["health"], r["reasons"] = health(r)
         rows.append(r)
     return rows
@@ -102,3 +114,57 @@ def summary(rows):
     for r in rows:
         out[r["health"]] += 1
     return out
+
+
+# ---- usage per school per day (sign-ins and lesson pages opened); no names, just counts ----
+def schools_of_user(d, user_id):
+    rows = d.q("""SELECT DISTINCT COALESCE(m.school_id, c.school_id) AS sid FROM memberships m LEFT JOIN classes c ON c.id = m.class_id
+                  WHERE m.user_id = ?""", user_id)
+    return [r["sid"] for r in rows if r["sid"]]
+
+
+def bump(d, user_id, field):
+    """Add one sign-in or lesson view to today's count for each school this person belongs to. Never raises."""
+    if field not in ("signins", "lesson_views"):
+        return
+    try:
+        day = now()[:10]
+        for sid in schools_of_user(d, user_id):
+            d.run(f"INSERT INTO usage_daily (school_id, day, {field}) VALUES (?, ?, 1) "
+                  f"ON CONFLICT (school_id, day) DO UPDATE SET {field} = usage_daily.{field} + 1", sid, day)
+    except Exception:  # noqa: BLE001 - usage counts must never break sign-in or a lesson page
+        pass
+
+
+def weekly_usage(d, sid, weeks=8):
+    """[{week, signins, lesson_views, readings}] oldest first, for the last `weeks` weeks (7-day blocks ending today)."""
+    from datetime import date, timedelta
+    today = date.fromisoformat(now()[:10])
+    feeds = [r["id"] for r in d.q("""SELECT f.id FROM feeds f LEFT JOIN kits k ON k.id = f.kit_id LEFT JOIN teams t ON t.id = f.team_id
+                                     LEFT JOIN classes c ON c.id = t.class_id WHERE COALESCE(f.school_id, k.school_id, c.school_id) = ?""", sid)]
+    out = []
+    for i in range(weeks - 1, -1, -1):
+        end = today - timedelta(days=7 * i)
+        start = end - timedelta(days=6)
+        u = d.one("SELECT COALESCE(SUM(signins),0) AS s, COALESCE(SUM(lesson_views),0) AS l FROM usage_daily "
+                  "WHERE school_id = ? AND day >= ? AND day <= ?", sid, start.isoformat(), end.isoformat())
+        readings = 0
+        if feeds:
+            readings = d.val(f"SELECT COUNT(*) AS n FROM datapoints WHERE feed_id IN ({','.join('?' * len(feeds))}) "
+                             "AND created_at >= ? AND created_at < ?", *feeds, start.isoformat(), (end + timedelta(days=1)).isoformat()) or 0
+        out.append({"week": start.strftime("%b %d"), "signins": u["s"], "lesson_views": u["l"], "readings": readings})
+    return out
+
+
+def usage_drop(d, sid):
+    """Percent drop in sign-ins + lesson views, last 14 days vs the 14 before, or None if too little use to judge."""
+    from datetime import date, timedelta
+    today = date.fromisoformat(now()[:10])
+    def total(a, b):
+        r = d.one("SELECT COALESCE(SUM(signins + lesson_views),0) AS n FROM usage_daily WHERE school_id = ? AND day > ? AND day <= ?",
+                  sid, (today - timedelta(days=a)).isoformat(), (today - timedelta(days=b)).isoformat())
+        return r["n"]
+    recent, before = total(14, 0), total(28, 14)
+    if before < 10:
+        return None
+    return round(100 * (before - recent) / before)
