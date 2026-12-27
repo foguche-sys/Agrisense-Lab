@@ -51,6 +51,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 .nav { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
 .nav a { padding: 8px 12px; border-radius: 9px; color: var(--ink-2); font-weight: 500; white-space: nowrap; }
 .nav a:hover { background: var(--soft); text-decoration: none; }
+.hubline { display: none; }
+@media (max-width: 760px) { .hubline { display: block; padding: 11px 20px; font-size: 14px; background: var(--brand-soft); color: var(--brand-ink); } }
+@media print { .hubline { display: none; } }
 .nav a.on { background: var(--brand-soft); color: var(--brand-ink); }
 .who { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); white-space: nowrap; }
 .who form { margin: 0; }
