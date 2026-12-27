@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Buy list{% endblock %}
+{% block body %}
+<div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>Buy list: lesson add-on parts</h1>
+  <p class="muted">Quantities are per kit (one student group). Prices are single-unit list prices checked {{ checked }}; “est.” means confirm before ordering.</p></div>
+  <div class="row"><a class="btn" href="{{ url_for('staff.console') }}">Back to console</a></div></div>
+<div class="card"><form method="get" class="row"><label for="kits" style="margin:0">Number of kits</label>
+  <input id="kits" type="number" name="kits" value="{{ kits }}" min="1" max="500" style="width:100px"><button class="btn primary">Update</button>
+  <a class="btn" href="{{ url_for('staff.buy_list_csv', kits=kits) }}">Download CSV</a></form></div>
+{% for bl in lists %}
+<div class="card"><h2>{{ bl.title }}</h2><p class="muted">{{ bl.why }}</p>
+  <div class="table-wrap"><table class="t"><tr><th>Lesson</th><th>Part</th><th>SKU</th><th class="num">Per kit</th><th class="num">Qty ({{ kits }} kit{{ 's' if kits > 1 }})</th><th class="num">Unit</th><th class="num">Line</th><th>Note</th></tr>
+  {% for r in bl.rows %}<tr><td>{{ r.lesson }}</td><td>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.part }}</a>{% else %}{{ r.part }}{% endif %}</td>
+    <td class="mono"><small>{{ r.sku }}</small></td><td class="num">{{ r.per_kit }}</td><td class="num"><b>{{ r.qty }}</b></td>
+    <td class="num">{{ r.cents|money }}{% if r.est %} <small class="muted">est.</small>{% endif %}</td><td class="num">{{ r.line|money }}</td><td><small>{{ r.note }}</small></td></tr>{% endfor %}
+  <tr><td colspan="6"><b>Total</b> <small class="muted">({{ bl.per_kit|money }} per kit)</small></td><td class="num"><b>{{ bl.total|money }}</b></td><td></td></tr></table></div></div>
+{% endfor %}
+{% endblock %}

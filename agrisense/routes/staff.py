@@ -203,6 +203,31 @@ def school(sid):
     return render_template("staff/school.html", s=s, devices=devs, alerts=alerts, granted=granted)
 
 
+@bp.route("/buy-list")
+def buy_list():
+    """Buy lists for lesson add-on parts, scaled to a number of kits."""
+    from ..services.buylist import CHECKED, priced
+    kits = max(1, min(500, request.args.get("kits", 1, type=int) or 1))
+    return render_template("staff/buylist.html", lists=priced(kits), kits=kits, checked=CHECKED)
+
+
+@bp.route("/buy-list.csv")
+def buy_list_csv():
+    import csv, io
+    from ..services.buylist import CHECKED, priced
+    kits = max(1, min(500, request.args.get("kits", 1, type=int) or 1))
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["List", "Lesson", "Part", "SKU", "Per kit", f"Qty for {kits} kit(s)", "Unit price USD", "Line USD", "Estimate", "Link", "Note"])
+    for bl in priced(kits):
+        for r in bl["rows"]:
+            w.writerow([bl["title"], r["lesson"], r["part"], r["sku"], r["per_kit"], r["qty"], f"{r['cents'] / 100:.2f}",
+                        f"{r['line'] / 100:.2f}", "yes" if r["est"] else "", r["url"], r["note"]])
+        w.writerow([bl["title"], "", "TOTAL", "", "", "", "", f"{bl['total'] / 100:.2f}", "", "", f"Prices checked {CHECKED}"])
+    return Response(buf.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": f"attachment; filename=agrisense_buy_list_{kits}_kits.csv"})
+
+
 @bp.route("/pilots.csv")
 def pilots_csv():
     """All pilot sign-ups as a spreadsheet file."""

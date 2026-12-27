@@ -2,7 +2,7 @@
 {% from "partials/macros.html" import csrf with context %}
 {% block body %}
 <div class="page-head"><div><div class="eyebrow">AgriSense Hub staff</div><h1>Console</h1></div>
-  {% if allowed('platform.fleet') %}<a class="btn" href="{{ url_for('staff.inventory') }}">Device inventory</a>{% endif %}</div>
+  {% if allowed('platform.fleet') %}<a class="btn" href="{{ url_for('staff.inventory') }}">Device inventory</a>{% endif %}<a class="btn" href="{{ url_for('staff.buy_list') }}">Buy list</a></div>
 <div class="grid g4">{% for k, l in [('inventory','In inventory'),('online','Online'),('offline','Offline'),('retired','Retired')] %}<div class="card"><div class="stat">{{ fleet[k] }}</div><div class="stat-label">{{ l }}</div></div>{% endfor %}</div>
 <div class="grid g2" style="margin-top:20px">
   {% if clients %}<div class="card span2"><h2>Clients</h2><div class="table-wrap"><table class="t"><tr><th>Client</th><th>Type</th><th>State</th><th>Schools</th><th>Plan</th><th>Privacy agreement</th></tr>

@@ -573,3 +573,16 @@ def test_admin_renames_kit_and_device_nickname(client, db):
         assert row["name"] == "Greenhouse gateway" and row["kit_id"] == kit["id"]
     html = client.get(f"/admin/devices?school={i['school']}").get_data(as_text=True)
     assert "Rename kit" in html and "Bench 1, Room 104" in html
+
+
+def test_owner_buy_list(client, db):
+    assert client.get("/staff/buy-list").status_code == 302      # signed out -> login
+    login(client, "owner")
+    assert "Buy list" in client.get("/staff/").get_data(as_text=True)
+    page = client.get("/staff/buy-list?kits=10").get_data(as_text=True)
+    assert "Adafruit 4566" in page and "Adafruit 4681" in page and "SEN0193" in page
+    csv_text = client.get("/staff/buy-list.csv?kits=10").get_data(as_text=True)
+    assert "TOTAL" in csv_text and ",20," in csv_text            # 2 Qwiic cables x 10 kits
+    client.post("/logout", data={"_csrf": csrf(client, "/")})
+    login(client, "admin")
+    assert client.get("/staff/buy-list").status_code == 403      # school admins can't see it
