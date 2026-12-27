@@ -92,6 +92,9 @@ F = {
     "part_buzzer": (L + "part_buzzer.png", "Buzzer (alarm), labelled"),
     "part_hcsr04": (L + "part_hcsr04.png", "HC-SR04 ultrasonic sensor (add-on), labelled"),
     "how_ultrasonic": (L + "how_ultrasonic.png", "How an echo measures tank level: d = time × speed ÷ 2, level = D − d"),
+    "how_i2cscan": (L + "how_i2cscan.png", "An I2C scan: the UNO knocks on every address and lists who answers (0x23, 0x38, 0x42)"),
+    "part_capsoil": (L + "part_capsoil.png", "Capacitive soil moisture sensor v1.2 (add-on), labelled"),
+    "how_capsoil": (L + "how_capsoil.png", "Two-point calibration: raw reading to moisture % between dry air and water"),
     # more science diagrams
     "how_ohm": (L + "how_ohm.png", "Ohm's law triangle: V = I × R, with kit examples"),
     "how_linefit": (L + "how_linefit.png", "Linear regression: fit a line and solve for the refill point"),
@@ -148,7 +151,7 @@ BY_LESSON = {
     "5.1": ["careers", "field_kit"], "5.2": ["zones", "roi"], "5.3": ["ec", "bands"], "5.4": ["calibration", "plug_probe"], "5.5": ["roi"],
     "5.6": ["ec"], "5.7": ["zones"], "5.8": ["zones", "field_kit"],
     "6.1": ["setup_loop", "student_port"], "6.2": ["student_port", "data_path"], "6.3": ["bands", "outputs_a"], "6.4": ["drying"], "6.5": ["vpd"],
-    "6.6": ["web_data"], "6.7": ["states", "waterstation"], "6.8": ["student_port", "outputs_a"], "6.9": ["student_port", "waterstation"],
+    "6.6": ["web_data"], "6.7": ["states", "waterstation"], "6.8": ["student_port", "outputs_a"], "6.9": ["student_port", "waterstation"], "6.10": ["student_port", "how_i2c"], "6.11": ["student_port", "plug_probe"],
     "7.1": ["iot_layers", "field_kit", "render_outdoor", "antenna_boxes"], "7.2": ["api", "web_feeds"], "7.3": ["api", "vpd", "web_dashboard"],
     "7.4": ["api", "loop"], "7.5": ["rssi", "antennas", "field_kit"], "7.6": ["iot_layers", "api"],
 }

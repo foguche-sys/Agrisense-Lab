@@ -122,6 +122,10 @@ LESSONS = [
      "2 × 45 min", "r4", "", ["Upload the code", "Choose your features", "Build and test", "Present"]),
     ("6.9", "Measure the tank with sound", "lab", "Wire an ultrasonic sensor to the UNO, measure distance by echo, correct it for air temperature and turn it into a tank water level.",
      "45 min", "r4", "", ["Wire the sensor", "Upload the code", "Check against a ruler", "Measure the tank", "Test the temperature effect"]),
+    ("6.10", "Code a pod yourself", "lab", "Run an I2C scan to find every chip on the Qwiic bus, then read the AIR and LIGHT pods straight from your own code with their datasheet commands.",
+     "45 min", "r4", "", ["Chain the pods", "Scan the bus", "Read the pods yourself", "Measure it, then compare: your pod against the Trainer", "Unplug it, and handle it"]),
+    ("6.11", "Add a new sensor yourself", "lab", "Add a sensor that is not in the kit: read its pinout, wire it to the UNO, code it, calibrate it, check it against the 7-in-1 probe and catch a loose wire.",
+     "2 × 45 min", "r4", "", ["Read the pinout", "Wire it", "Upload the code", "Calibrate it", "Measure it, then compare: your sensor against the 7-in-1 probe", "Break it, then make it safe"]),
     # Unit 7: the Internet of Things on the farm (devices, networks, cloud API, apps, security)
     ("7.1", "What is IoT? Your kit in four layers", "activity", "Find every device, network, cloud service and app in the kit and trace how one reading becomes one action.",
      "45 min", "kit", "", ["Find the things", "Name the networks", "Explore the cloud", "Draw the four layers"]),

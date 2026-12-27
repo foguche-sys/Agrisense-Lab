@@ -149,6 +149,8 @@ MAP.update({
     "7.6": dict(ngss=[("HS-ETS1-3", "supports")], sep=[7], ccc=[2], csta=["3A-IC-24", "3B-IC-25"], afnr=["CS.01.02", "PST.05.02"]),
     "6.8": dict(ngss=[("HS-ETS1-2", "primary"), ("HS-ETS1-3", "primary")], sep=[1, 6, 8], ccc=[4], csta=["3A-AP-16", "3A-AP-13", "2-AP-17"], afnr=["PST.05.02"]),
     "6.9": dict(ngss=[("HS-PS4-1", "primary"), ("HS-ETS1-2", "supports")], sep=[3, 4, 5], ccc=[2, 3], csta=["3A-AP-16", "3A-AP-13"], afnr=["PST.05.02"]),
+    "6.10": dict(ngss=[("HS-ETS1-2", "supports")], sep=[3, 5, 8], ccc=[4], csta=["3B-CS-02", "2-CS-02", "3A-AP-16"], afnr=["PST.05.01", "PST.05.02"]),
+    "6.11": dict(ngss=[("HS-ETS1-2", "primary"), ("HS-ETS1-3", "supports")], sep=[3, 4, 5, 6], ccc=[2, 4], csta=["3B-CS-02", "2-CS-02", "3A-AP-16", "3A-CS-03"], afnr=["PST.05.01", "PST.05.02", "PS.02.02"]),
 })
 
 from .catalog import LESSONS as _LESSONS  # noqa: E402  keep MAP in lesson order

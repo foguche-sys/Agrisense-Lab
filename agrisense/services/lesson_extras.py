@@ -148,6 +148,8 @@ EXTRA_STEPS = {
 # A little extra for lessons where ultrasonic sensing fits.
 NOTES = {
     "0.6": "The float switch only says OK or LOW. In lesson 6.9 you add an ultrasonic sensor to the UNO and measure the actual water level by echo.",
+    "0.7": "Next steps in code: in lesson 6.10 your own UNO code scans the I2C bus and reads the AIR and LIGHT pods directly, and in lesson 6.11 you add a new sensor to the UNO and code it yourself, from its pinout to calibrated numbers.",
+    "0.4": "Later, in lesson 6.10, your own code finds these pods on the I2C bus (0x38 and 0x23) and reads them directly with their datasheet commands.",
     "7.3": "Extension: post the tank level from lesson 6.9 to a custom feed instead of VPD, and add an alert when it drops below your refill level.",
 }
 

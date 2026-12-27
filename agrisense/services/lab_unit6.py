@@ -393,6 +393,168 @@ void loop() {
 '''
 
 
+CODE["6.10"] = r'''// Lesson 6.10 Code a pod yourself: find every chip on the Qwiic (I2C) bus, then read the AIR pod (AHT20)
+// and the LIGHT pod (BH1750) straight from your own code, using the commands in their datasheets.
+// Chain (UNO unplugged): UNO Qwiic -> spare AIR pod -> spare LIGHT pod -> STUDENT QWIIC on the Trainer.
+#include <Wire.h>
+#include <AgriSenseStudent.h>
+
+const uint8_t AIR_ADDR = 0x38;     // AHT20, from its datasheet
+const uint8_t LIGHT_ADDR = 0x23;   // BH1750, from its datasheet
+const uint8_t TRAINER_ADDR = 0x42; // the Trainer's STUDENT QWIIC socket
+AgriSenseStudent trainer;
+
+// Knock on one address: true if a chip answers.
+bool present(uint8_t address) {
+  Wire1.beginTransmission(address);
+  return Wire1.endTransmission() == 0;
+}
+
+// Knock on every address from 1 to 126 and print who answers.
+void scanBus() {
+  Serial.println("Scanning the Qwiic bus...");
+  int found = 0;
+  for (uint8_t a = 1; a < 127; a++) {
+    if (!present(a)) continue;
+    Serial.print("  found 0x");
+    if (a < 16) Serial.print("0");
+    Serial.print(a, HEX);
+    if (a == AIR_ADDR) Serial.print("  AIR pod (AHT20)");
+    else if (a == LIGHT_ADDR) Serial.print("  LIGHT pod (BH1750)");
+    else if (a == TRAINER_ADDR) Serial.print("  the Trainer");
+    Serial.println();
+    found++;
+  }
+  Serial.print(found);
+  Serial.println(" devices found");
+}
+
+// AHT20: send "measure" (0xAC 0x33 0x00), wait 80 ms, read 6 bytes, turn them into degrees and %RH.
+bool readAir(float &airC, float &rh) {
+  Wire1.beginTransmission(AIR_ADDR);
+  Wire1.write(0xAC); Wire1.write(0x33); Wire1.write(0x00);
+  if (Wire1.endTransmission() != 0) return false;
+  delay(80);
+  if (Wire1.requestFrom(AIR_ADDR, (uint8_t)6) != 6) return false;
+  uint8_t b[6];
+  for (int i = 0; i < 6; i++) b[i] = Wire1.read();
+  if (b[0] & 0x80) return false;                     // bit 7 set: still busy
+  uint32_t rawRh = ((uint32_t)b[1] << 12) | ((uint32_t)b[2] << 4) | (b[3] >> 4);
+  uint32_t rawT = (((uint32_t)b[3] & 0x0F) << 16) | ((uint32_t)b[4] << 8) | b[5];
+  rh = rawRh * 100.0 / 1048576.0;                    // 1048576 = 2 to the power 20
+  airC = rawT * 200.0 / 1048576.0 - 50.0;
+  return true;
+}
+
+// BH1750: power on (0x01), then measure continuously at high resolution (0x10).
+bool startLight() {
+  Wire1.beginTransmission(LIGHT_ADDR);
+  Wire1.write(0x01);
+  if (Wire1.endTransmission() != 0) return false;
+  Wire1.beginTransmission(LIGHT_ADDR);
+  Wire1.write(0x10);
+  return Wire1.endTransmission() == 0;
+}
+
+// BH1750: read 2 bytes; lux = raw / 1.2 (from the datasheet).
+bool readLight(float &lux) {
+  if (Wire1.requestFrom(LIGHT_ADDR, (uint8_t)2) != 2) return false;
+  uint16_t raw = ((uint16_t)Wire1.read() << 8) | Wire1.read();
+  lux = raw / 1.2;
+  return true;
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1500);
+  Wire1.begin();
+  trainer.begin(Wire1);
+  scanBus();
+  if (present(AIR_ADDR)) {                           // AHT20: one-time setup command from its datasheet
+    Wire1.beginTransmission(AIR_ADDR);
+    Wire1.write(0xBE); Wire1.write(0x08); Wire1.write(0x00);
+    Wire1.endTransmission();
+    delay(10);
+  }
+  if (present(LIGHT_ADDR)) startLight();
+  delay(200);
+  Serial.println("my_air_C,my_RH,my_lux,trainer_air_C");
+}
+
+void loop() {
+  float airC, rh, lux;
+  if (readAir(airC, rh)) { Serial.print(airC, 1); Serial.print(","); Serial.print(rh, 1); }
+  else Serial.print("no AIR pod,-");
+  Serial.print(",");
+  if (readLight(lux)) Serial.print(lux, 0); else Serial.print("no LIGHT pod");
+  Serial.print(",");
+  if (trainer.update() && trainer.hasAir()) Serial.println(trainer.airTemp(), 1);
+  else Serial.println("-");
+  delay(2000);
+}
+'''
+
+CODE["6.11"] = r'''// Lesson 6.11 Add a new sensor yourself: a capacitive soil moisture sensor (v1.2) on the UNO's A0 pin.
+// You wire it, read it, calibrate it in air and water, and check it against the Trainer's 7-in-1 probe.
+// Wiring (UNO headers): sensor GND -> GND, VCC -> 5V, AOUT -> A0. Keep the Qwiic cable in STUDENT QWIIC.
+#include <AgriSenseStudent.h>
+
+const int SENSOR_PIN = A0;
+int DRY_RAW = 520;            // step 4: your reading with the sensor in dry air
+int WET_RAW = 260;            // step 4: your reading with the sensor in water up to the max line
+const int SAMPLES = 10;       // average 10 readings
+const int MAX_SPREAD = 60;    // a steady sensor varies less than this; a loose wire varies far more
+AgriSenseStudent trainer;
+
+// Read 10 times. raw = the average. Returns false if the readings jump about (loose or missing wire).
+bool readSensor(int &raw) {
+  long sum = 0;
+  int low = 1023, high = 0;
+  for (int i = 0; i < SAMPLES; i++) {
+    int r = analogRead(SENSOR_PIN);     // 0 to 1023 for 0 to 5 V
+    sum += r;
+    if (r < low) low = r;
+    if (r > high) high = r;
+    delay(10);
+  }
+  raw = sum / SAMPLES;
+  return (high - low) <= MAX_SPREAD;
+}
+
+// Two-point calibration: dry air is 0 %, water is 100 %. Wetter soil gives a LOWER raw number.
+float toPercent(int raw) {
+  float pct = (float)(DRY_RAW - raw) * 100.0 / (DRY_RAW - WET_RAW);
+  if (pct < 0) pct = 0;
+  if (pct > 100) pct = 100;
+  return pct;
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1500);
+  trainer.begin();
+  Serial.println("raw,my_moisture_pct,probe_moisture_pct");
+}
+
+void loop() {
+  int raw;
+  bool steady = readSensor(raw);
+  Serial.print(raw);
+  Serial.print(",");
+  if (!steady) {
+    Serial.println("unsteady: check the AOUT wire");
+    delay(2000);
+    return;
+  }
+  Serial.print(toPercent(raw), 1);
+  Serial.print(",");
+  if (trainer.update() && trainer.probeOk()) Serial.println(trainer.moisture(), 1);
+  else Serial.println("no probe");
+  delay(2000);
+}
+'''
+
+
 LABS = {
     "6.1": {
         "hook": "Every smart farm machine runs a program someone wrote. Today you write and upload your first one: a light that blinks and a message to your computer.",
@@ -762,4 +924,165 @@ GUIDES = {
             "assess": ["Ruler check within 1 cm.", "Level falls and rises with the water.", "Explains the ÷ 2."],
             "support": "Give a printed wiring card with the four wires coloured.", "stretch": "Litres challenge, then post the level to the cloud with 7.3's code.",
             "backup": "No sensors yet: run the formulas on the example echo times and measure a hallway with a phone's measure app for comparison."},
+}
+
+
+LABS["6.10"] = {
+    "hook": "Every sensor you have used so far, the Trainer read for you. A real engineer can talk to a sensor chip directly. Today your own code finds the chips on the wire and reads them.",
+    "goal": "Run an I2C scan to find every chip on the Qwiic bus (0x23, 0x38, 0x42), then read the AIR and LIGHT pods directly with their datasheet commands and check them against the Trainer.",
+    "need": ["UNO R4 WiFi and its USB-C cable", "A spare AIR pod (AHT20, Qwiic) and a spare LIGHT pod (BH1750, Qwiic): add-on parts, so the Trainer's own pods stay where they are",
+             "2 extra Qwiic cables", "Trainer Board running trainer_studio, with its own AIR pod plugged in", "A phone torch"],
+    "safety": ["Plug and unplug Qwiic cables only with the UNO unplugged from USB.", "Do not move the Trainer's own pods on the Coding panel.",
+               "Qwiic plugs go only into the UNO, the spare pods and STUDENT QWIIC on the Controller panel."],
+    "intro": ["I2C is two shared wires: SDA carries the data and SCL the clock. Every chip on the wire has its own address, like a house number. Qwiic cables chain chips together, so one plug reaches them all.",
+              "An I2C scan knocks on every address from 1 to 126 and lists who answers. Then your code sends each chip the commands from its datasheet: the AHT20 measures when it gets 0xAC 0x33 0x00, and the BH1750 starts measuring light after 0x01 then 0x10.",
+              "Addresses are written in hexadecimal (base 16): 0x38 is 56 and 0x23 is 35."],
+    "parts": [("UNO Qwiic socket", "UNO R4 WiFi, next to the USB-C", "Starts the chain; your code talks on it as Wire1", "Qwiic cable to the spare AIR pod"),
+              ("Spare AIR pod (AHT20)", "In the chain", "Air temperature and humidity", "Address 0x38"),
+              ("Spare LIGHT pod (BH1750)", "In the chain", "Light level in lux", "Address 0x23"),
+              ("STUDENT QWIIC", "Trainer, Controller panel", "The Trainer answers here", "Address 0x42"),
+              ("Qwiic cables", "Between each pair", "4 wires: 3.3 V, GND, SDA, SCL", "Each pod has two sockets, in and out")],
+    "steps": [
+        {"title": "Chain the pods", "why": "One cable path reaches every chip, because they all share SDA and SCL.",
+         "do": ["UNO unplugged. Qwiic cable from the UNO's Qwiic socket to the spare AIR pod.",
+                "Second cable from the AIR pod's other socket to the spare LIGHT pod.",
+                "Third cable from the LIGHT pod's other socket to STUDENT QWIIC on the Trainer's Controller panel."],
+         "see": "UNO, AIR pod, LIGHT pod and Trainer joined in a line by three Qwiic cables.",
+         "fix": ["A plug will not go in: turn it over; Qwiic plugs fit one way only and click."],
+         "check": "Your partner follows the chain from the UNO to the Trainer."},
+        {"title": "Scan the bus", "why": "Before you read a chip, prove it is there and learn its address.",
+         "do": ["Plug the UNO's USB-C cable into your computer. Leave the Qwiic chain as you built it."] + UPLOAD[1:] + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson6_10.", "Read the first lines in the Serial Monitor and write each address you see."],
+         "code": CODE["6.10"], "see": "Scanning the Qwiic bus... found 0x23 LIGHT pod, found 0x38 AIR pod, found 0x42 the Trainer, 3 devices found.",
+         "fix": ["0 devices found: the first cable is not in the UNO's Qwiic socket, or a plug is not clicked in.",
+                 "Only 0x42: the pods are not in the chain; check both pod cables.",
+                 "'AgriSenseStudent.h: No such file': add the library once with Sketch > Include Library > Add .ZIP Library > AgriSenseStudent.zip."],
+         "check": "Three addresses written in the table, each with its chip."},
+        {"title": "Read the pods yourself", "why": "Now your code, not the Trainer, turns the chips' bytes into degrees, % and lux.",
+         "do": ["Watch the lines after the scan: my_air_C, my_RH, my_lux, trainer_air_C.", "Breathe gently on the spare AIR pod 3 times, then wait 20 s.",
+                "Cover the spare LIGHT pod with your hand, then shine a phone torch on it."],
+         "see": "Humidity jumps when you breathe and falls back; lux drops near 0 under your hand and rises to hundreds or thousands with the torch.",
+         "fix": ["'no AIR pod' or 'no LIGHT pod': unplug the UNO, re-seat that pod's cables, plug in and press reset."],
+         "check": "Before and after numbers for both pods in the table."},
+        {"title": "Measure it, then compare: your pod against the Trainer", "why": "Two sensors in the same room should agree; if they do not, find out why.",
+         "do": ["Put the spare AIR pod beside the Trainer's AIR pod and wait 2 minutes.", "Write my_air_C and trainer_air_C from five lines and work out the difference each time."],
+         "see": "The two temperatures agree within about 1 °C (the AHT20 is accurate to about ±0.3 °C, but a pod near a warm board reads higher).",
+         "fix": ["A big difference: one pod is in sun, on top of the warm Trainer or in your hand. Move them side by side and wait."],
+         "check": "Five pairs and their differences in the table."},
+        {"title": "Unplug it, and handle it", "why": "Good code notices a missing sensor instead of printing a wrong number.",
+         "do": ["UNO unplugged. Take the LIGHT pod out of the chain and plug the AIR pod straight into STUDENT QWIIC.", "Plug the UNO in and watch the scan and the lines."],
+         "see": "The scan shows only 0x38 and 0x42, and each line says 'no LIGHT pod' instead of a number.",
+         "fix": [], "check": "The two scans (before and after) compared in one sentence."},
+    ],
+    "table": ["Test", "Expected", "What my code printed"],
+    "rows": ["Address of the AIR pod", "Address of the LIGHT pod", "Address of the Trainer", "Humidity before and after breathing", "Lux covered and with the torch", "My air °C − Trainer air °C (average of 5)", "Scan with the LIGHT pod removed"],
+    "questions": ["What would happen if two chips on the same bus had the same address?", "Why does the code check bit 7 of the AHT20's first byte?",
+                  "Why is it better for the code to print 'no LIGHT pod' than to print 0?"],
+    "challenge": "Show the lux on the UNO's LED grid as a bar, or add a second AHT20 with a different address (some boards have an address jumper) and read both.",
+    "exit": "Write the three addresses your scan found and the chip at each one.",
+    "words": {"I2C address": "The number a chip answers to on the shared I2C wires.", "Qwiic": "A plug-and-play cable for I2C: 3.3 V, GND, SDA and SCL in one small plug.",
+              "Hexadecimal": "Base-16 numbers written with 0x in front: 0x38 is 56.", "Datasheet": "The maker's document that lists a chip's pins, address and commands."},
+    "ffa": ["CDE practice: ATMS (electrical and electronic systems).", "Research SAE idea: add a third sensor pod to a greenhouse logger and compare readings across the bench.",
+            "Career Ready Practices: CRP.04, CRP.08."],
+}
+
+LABS["6.11"] = {
+    "hook": "Lesson 0.7 said 'this is how you add a new sensor to a controller'. Today you do the whole job yourself: a sensor that is not in the kit, from its pin labels to calibrated numbers.",
+    "goal": "Add a capacitive soil moisture sensor to the UNO: read its pinout, wire it, write and upload the code, calibrate it in air and water, check it against the 7-in-1 probe, and make the code catch a loose wire.",
+    "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC (to compare with the 7-in-1 probe)", "Capacitive soil moisture sensor v1.2 with its 3-wire cable, or 3 female-to-male jumper wires (add-on part)",
+             "A cup of water and a paper towel", "Your tray with the 7-in-1 probe in the soil", "A small cup of water for light watering (with your teacher)"],
+    "safety": ["Wire the sensor with the UNO unplugged from USB.", "Push the sensor into soil or water only up to its max line: the parts above it must stay dry.",
+               "Plug the wires into the UNO's own header sockets only, never into the Trainer's posts."],
+    "intro": ["Adding any sensor means answering five questions: What does it measure? What power does it need? What kind of signal does it give (a voltage, a pulse or I2C)? Which pin does each wire go to? How do I turn its signal into real units?",
+              "This sensor's pad and the soil make a capacitor. Wet soil stores more charge than dry soil, and the sensor turns that into a voltage on AOUT: wetter soil gives a LOWER voltage.",
+              "analogRead(A0) turns 0 to 5 V into a number from 0 to 1023. Two known points, dry air (0 %) and water (100 %), turn that number into a moisture index with a straight line."],
+    "parts": [("Capacitive soil moisture sensor v1.2", "In the soil, up to the max line", "Senses how wet the soil is, with no bare metal to corrode", "3 wires to the UNO"),
+              ("GND pin", "Sensor", "Ground", "UNO GND"), ("VCC pin", "Sensor", "Power, 3.3 to 5 V", "UNO 5V"),
+              ("AOUT pin", "Sensor", "Analog voltage: lower when wetter", "UNO A0"),
+              ("Qwiic cable", "UNO to STUDENT QWIIC", "Brings the 7-in-1 probe's reading to compare", "Controller panel")],
+    "steps": [
+        {"title": "Read the pinout", "why": "Every new sensor starts with its label and datasheet, not with guessing.",
+         "do": ["Find the three pin names printed on the sensor.", "Fill in a sensor card: measures ___, power ___ V, signal ___ (analog or digital), pins ___, range ___.",
+                "Check your card against the part card on this page."],
+         "see": "A filled sensor card: soil moisture, 3.3 to 5 V, analog voltage, GND/VCC/AOUT, about 1.2 to 2.5 V out.",
+         "fix": ["Pin names worn off: the seller's page or the part card shows the order (GND, VCC, AOUT from the edge)."],
+         "check": "Your teacher or partner checks the card."},
+        {"title": "Wire it", "why": "Three wires: ground, power and signal.",
+         "do": ["UNO unplugged. Sensor GND to UNO GND, VCC to UNO 5V, AOUT to UNO A0.", "Plug the Qwiic cable from the UNO into STUDENT QWIIC on the Trainer."],
+         "see": "Three wires from the sensor to the UNO's header sockets, each in the right socket.",
+         "fix": ["The cable's colours are not standard: follow the pin names on the board, not the colours."],
+         "check": "Your partner checks all three wires against the card."},
+        {"title": "Upload the code", "why": "Read the code first: find where it reads A0, averages, and turns raw numbers into %.",
+         "do": UPLOAD + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson6_11.", "Hold the sensor in the air and write the raw number."],
+         "code": CODE["6.11"], "see": "A header line, then a line every 2 s such as 517,1.2,24.6.",
+         "fix": ["'unsteady: check the AOUT wire': the AOUT wire is loose or in the wrong socket.",
+                 "raw stays at 0 or 1023: AOUT is in GND or 5V by mistake; unplug and check.",
+                 "'no probe': the Qwiic cable is not in STUDENT QWIIC, or the 7-in-1 probe is not answering."],
+         "check": "Raw numbers appear in the Serial Monitor."},
+        {"title": "Calibrate it", "why": "Every sensor is a little different; two known points make yours honest.",
+         "do": ["Dry point: hold the sensor in the air for 20 s. Write the average raw number and put it in DRY_RAW.",
+                "Wet point: stand it in the cup of water up to the max line for 20 s. Write the raw number and put it in WET_RAW.",
+                "Dry it with the paper towel, upload again, and check: air should read about 0 % and water about 100 %."],
+         "see": "After uploading, air reads 0 to 3 % and water reads 97 to 100 %.",
+         "fix": ["Water reads more than DRY_RAW: the two numbers are swapped."],
+         "check": "DRY_RAW and WET_RAW written in the table."},
+        {"title": "Measure it, then compare: your sensor against the 7-in-1 probe", "why": "A new sensor earns trust only when it agrees with one you already trust.",
+         "do": ["Push your sensor into the tray up to the max line, about 5 cm from the 7-in-1 probe. Wait 1 minute and write five pairs of readings.",
+                "With your teacher, water the tray lightly between the two sensors. Watch both numbers for 3 minutes."],
+         "see": "Both readings rise after watering. They are not the same number: yours is an index from 0 to 100 between air and water, the probe's is the soil's water content.",
+         "fix": ["Yours does not change: the pad is not touching soil; firm the soil around it."],
+         "check": "Five pairs before watering and the readings after, in the table."},
+        {"title": "Break it, then make it safe", "why": "A loose wire in a field must give an alarm, not a fake moisture number.",
+         "do": ["UNO plugged in. Pull the AOUT wire out of A0 (power and ground stay in) and watch the lines.", "Plug it back in."],
+         "see": "With AOUT loose the readings jump about and the code prints 'unsteady: check the AOUT wire' instead of a %.",
+         "fix": ["It still prints a %: raise the spread test by lowering MAX_SPREAD to 40 and try again."],
+         "check": "What happened is written, with the rule your code used to catch it."},
+    ],
+    "table": ["Test", "Expected", "My reading"],
+    "rows": ["Raw in dry air (DRY_RAW)", "Raw in water (WET_RAW)", "My % in air after calibrating", "My % in water after calibrating", "My % and probe % before watering (average of 5)",
+             "My % and probe % 3 minutes after watering", "With the AOUT wire loose"],
+    "questions": ["Why does a wetter soil give a lower raw number with this sensor?", "Why can your % and the probe's % differ but still both be useful?",
+                  "Name the five questions you answer before adding any new sensor.", "Why does a capacitive sensor last longer in soil than one with two bare metal prongs?"],
+    "challenge": "Fit a line between your % and the probe's % (lesson 5.4) so your sensor reads like the probe, or send your reading to a custom feed with lesson 7.3's code.",
+    "exit": "List the five questions you answer to add any sensor, and your answers for this one.",
+    "words": {"Analog signal": "A voltage that can be any value in a range, like a dimmer.", "analogRead()": "An Arduino command that turns 0 to 5 V on a pin into a number from 0 to 1023.",
+              "Calibration": "Matching a sensor's raw numbers to known real values.", "Floating input": "A pin with nothing connected: it picks up noise and reads random numbers.",
+              "Capacitance": "How much electric charge two plates can hold; water raises it."},
+    "ffa": ["CDE practice: ATMS (electrical and electronic systems, water management).", "Research SAE idea: compare a low-cost sensor with the 7-in-1 probe over a month and report when it can be trusted.",
+            "Career Ready Practices: CRP.04, CRP.06, CRP.08."],
+}
+
+GUIDES["6.10"] = {
+    "big_idea": "Chips on an I2C bus are found by address and read with commands from their datasheets; libraries only hide those steps.",
+    "before": ["One spare AIR pod (Adafruit AHT20 4566, about $4.50), one spare LIGHT pod (Adafruit BH1750 4681, about $4.50) and 2 extra Qwiic cables per team (add-on parts).",
+               "Trainer running trainer_studio with its own pods plugged in. Upload Lesson6_10 once yourself and check the scan shows 0x23, 0x38 and 0x42."],
+    "plan": [(5, "Hook: who reads the sensor?"), (10, "Chain the pods."), (10, "Scan the bus."), (10, "Read the pods and compare."), (10, "Unplug it, exit ticket.")],
+    "expect": ["Scan: 0x23, 0x38, 0x42 (3 devices).", "My air °C within about 1 °C of the Trainer's AIR pod; humidity +10 to +30 %RH after breathing; lux under 10 covered, hundreds to thousands with a torch."],
+    "answers": ["They would both answer at once and garble the data; the master could not tell them apart.",
+                "Bit 7 is the busy flag: if it is set the measurement is not finished, so the bytes are not a real reading yet.",
+                "0 is a believable reading (a dark room), so a fake 0 could drive a wrong decision; 'no LIGHT pod' tells you to fix the sensor."],
+    "trouble": [("0 devices found", "First Qwiic cable not in the UNO's own Qwiic socket, or a plug not clicked in."),
+                ("Only 0x42", "Pods not in the chain."), ("Numbers freeze", "A pod was plugged in with the UNO powered: unplug, re-seat, plug in.")],
+    "assess": ["Scan shows all three addresses, labelled.", "Direct readings change as expected.", "Explains what an address is."],
+    "support": "Give a printed chain diagram and a hex-to-decimal card (0x23 = 35, 0x38 = 56, 0x42 = 66).",
+    "stretch": "LED-grid lux bar, or a second AHT20 on its alternate address.",
+    "backup": "No spare pods yet: run the scan with only the Trainer (0x42 found) and walk through the AHT20 byte maths on paper with example bytes.",
+}
+
+GUIDES["6.11"] = {
+    "big_idea": "Adding any sensor is five questions: what it measures, its power, its signal, its pins and its calibration; then trust it only after comparing and breaking it.",
+    "before": ["One capacitive soil moisture sensor v1.2 with its 3-wire cable per team (about $2 to $3 each; add-on part).", "Cups of water and paper towels; trays watered 1 to 2 days before so the soil is mid-moist.",
+               "Upload Lesson6_11 once yourself and note your sensor's dry and wet raw numbers."],
+    "plan": [(10, "Hook and the five questions."), (10, "Read the pinout."), (10, "Wire it."), (15, "Upload and read the code."), (15, "Calibrate."), (20, "Compare with the probe."), (10, "Break it, exit ticket.")],
+    "expect": ["Dry raw about 480 to 560; wet raw about 240 to 300 (varies by sensor).", "After calibrating: air 0 to 3 %, water 97 to 100 %.",
+               "Both sensors rise within a minute or two of watering; values differ because one is an index and one is water content."],
+    "answers": ["Water raises the capacitance around the pad, and this sensor's circuit outputs a lower voltage as capacitance rises.",
+                "They use different scales (an air-to-water index against volumetric water content) but both track the same wetting and drying; a calibration line links them.",
+                "What it measures, the power it needs, its signal type, which pin each wire goes to, and how to convert its signal to units.",
+                "It has no bare metal in the soil to corrode or to pass current through the soil, so it drifts much less over time."],
+    "trouble": [("'unsteady' all the time", "AOUT in the wrong pin, or a cheap sensor with a noisy output: raise MAX_SPREAD to 80."),
+                ("raw 0 or 1023", "AOUT wire in GND or 5V."), ("Reading drifts upward in a wet tray", "Water above the max line has wet the electronics: dry it and push in less deeply.")],
+    "assess": ["Sensor card correct.", "Calibrated readings near 0 % and 100 %.", "Both sensors respond to watering.", "Explains how the code catches a loose wire."],
+    "support": "Give a printed sensor card with the five questions and a wiring card with three coloured wires.",
+    "stretch": "Fit a line to the probe (5.4) or post to a feed (7.3); add a second sensor at another depth.",
+    "backup": "No sensors yet: run the steps with the knob on the Trainer as a stand-in 'sensor' on paper, and calibrate the example numbers from the part card.",
 }
