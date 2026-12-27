@@ -35,7 +35,7 @@
       {% for a in pending_actions %}<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line-2)"><div><b>{{ a.team }}</b>: {{ a.name }}<br><small class="muted">When {{ a.feed_key }} {{ a.op }} {{ a.threshold }} → pump ON {{ a.seconds }} s, rest {{ a.rest_seconds }} s, {{ a.start_hhmm }}–{{ a.end_hhmm }}</small></div>
         <form method="post" action="{{ url_for('teacher.class_settings', cid=cls.id) }}">{{ csrf() }}<input type="hidden" name="do" value="approve_action"><input type="hidden" name="action_id" value="{{ a.id }}"><button class="btn small primary">Approve rule</button></form></div>{% endfor %}</div>{% endif %}
     <div class="card"><h2>Teams</h2><div class="table-wrap"><table class="t"><tr><th>Team</th><th>Tray</th><th>Studio</th></tr>
-      {% for t in teams %}<tr><td>{{ t.name }}</td><td>{{ t.letter or '—' }}</td><td><a href="{{ url_for('studio.dashboards', team=t.id) }}">Open dashboards</a></td></tr>{% endfor %}</table></div></div>
+      {% for t in teams %}<tr><td>{{ t.name }}</td><td>{{ t.letter or '—' }}</td><td>{% if any_role('teacher','co_teacher','substitute') %}<a href="{{ url_for('studio.dashboards', team=t.id) }}">Open dashboards</a>{% else %}<span class="muted">Teachers and students</span>{% endif %}</td></tr>{% endfor %}</table></div></div>
   </div>
   <div class="stack">
     {% if allowed('studio.lock', class_id=cls.id) %}

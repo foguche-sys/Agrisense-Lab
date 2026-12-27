@@ -5,7 +5,7 @@
   {% if allowed('people.manage', class_id=cls.id) %}<div class="row">
     <form method="post" data-confirm="Give every student in {{ cls.name }} new pictures and print new cards? Their old pictures stop working right away.">{{ csrf() }}<input type="hidden" name="do" value="reset_all"><button class="btn">Print new cards for the class</button></form>
     <form method="post">{{ csrf() }}<input type="hidden" name="do" value="add_team"><button class="btn">Add a team</button></form>
-    <a class="btn" href="{{ url_for('admin.people', school=cls.school_id) }}">Add students</a></div>{% endif %}</div>
+    {% if allowed('people.manage', school_id=cls.school_id) %}<a class="btn" href="{{ url_for('admin.people', school=cls.school_id) }}">Add students</a>{% endif %}</div>{% endif %}</div>
 {{ teach_tabs(cls, 'teams') }}
 {% set manage = allowed('people.manage', class_id=cls.id) %}
 <div class="grid g3">

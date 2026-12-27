@@ -53,9 +53,10 @@
 
 {% macro admin_tabs(school, here) %}
 <nav class="tabs" aria-label="School admin">
-  {% for ep, label, perm in [('admin.overview','Overview',None), ('admin.people','People & classes','people.manage'), ('admin.devices','Kits & devices',None),
-       ('admin.settings','Settings','school.settings'), ('admin.privacy','Privacy',None), ('admin.billing','Billing','billing.view'), ('admin.audit','Activity log',None)] %}
-    {% if not perm or allowed(perm, school_id=school.id) %}<a href="{{ url_for(ep, school=school.id) }}" class="{{ 'on' if here == ep }}">{{ label }}</a>{% endif %}
+  {% for ep, label, perm in [('admin.overview','Overview',None), ('admin.people','People & classes','people.manage'), ('admin.devices','Kits & devices',['devices.manage','device.health']),
+       ('admin.settings','Settings','school.settings'), ('admin.privacy','Privacy',['privacy.manage','privacy.request']), ('admin.billing','Billing','billing.view'), ('admin.audit','Activity log',None)] %}
+    {% set two = perm is iterable and perm is not string %}
+    {% if not perm or (two and (allowed(perm[0], school_id=school.id) or allowed(perm[1], school_id=school.id))) or (not two and allowed(perm, school_id=school.id)) %}<a href="{{ url_for(ep, school=school.id) }}" class="{{ 'on' if here == ep }}">{{ label }}</a>{% endif %}
   {% endfor %}
 </nav>
 {% endmacro %}
@@ -64,9 +65,9 @@
 <nav class="tabs" aria-label="Class">
   <a href="{{ url_for('teacher.home', **{'class': cls.id}) }}" class="{{ 'on' if here == 'home' }}">Live bench</a>
   <a href="{{ url_for('teacher.lessons', cid=cls.id) }}" class="{{ 'on' if here == 'lessons' }}">Lessons</a>
-  <a href="{{ url_for('teacher.gradebook', cid=cls.id) }}" class="{{ 'on' if here == 'grades' }}">Gradebook</a>
+  {% if allowed('grade', class_id=cls.id) or allowed('grade.assist', class_id=cls.id) or allowed('journal.view', class_id=cls.id) %}<a href="{{ url_for('teacher.gradebook', cid=cls.id) }}" class="{{ 'on' if here == 'grades' }}">Gradebook</a>{% endif %}
   <a href="{{ url_for('teacher.teams', cid=cls.id) }}" class="{{ 'on' if here == 'teams' }}">Teams & students</a>
-  <a href="{{ url_for('studio.dashboards') }}">Field Studio</a>
+  {% if any_role('teacher','co_teacher','substitute','student') %}<a href="{{ url_for('studio.dashboards') }}">Field Studio</a>{% endif %}
   <a href="{{ url_for('ai.hub', **{'class': cls.id}) }}">AI Lab</a>
 </nav>
 {% endmacro %}

@@ -55,6 +55,9 @@ def overview():
              ("Create a class", stats["classes"] > 0, url_for("admin.people", school=sid)),
              ("Add students", stats["students"] > 0, url_for("admin.people", school=sid)),
              ("Sign the privacy agreement", bool(dpa and dpa["status"] in ("signed", "countersigned")), url_for("admin.privacy", school=sid))]
+    may = lambda *ps: any(auth.allowed(p, school_id=sid) for p in ps)
+    opens = [may("devices.manage", "device.health"), may("people.manage"), may("people.manage"), may("privacy.manage", "privacy.request")]
+    steps = [s for s, o in zip(steps, opens) if o]     # never show a step this person cannot open
     return render_template("admin/overview.html", school=school, schools=schools, stats=stats, alerts=alerts, kits=kits,
                            classes=classes, sub=sub, steps=steps)
 
