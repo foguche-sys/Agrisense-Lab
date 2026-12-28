@@ -2,7 +2,7 @@
 {% from "partials/macros.html" import csrf with context %}
 {% from "ai/_ai.html" import ai_head with context %}
 {% block body %}
-{{ ai_head(cls, team, trays, tray, is_student, 'predict', 'When will tray ' ~ tray.letter ~ ' need water?', '2.1', q) }}
+{{ ai_head(cls, team, trays, tray, is_student, 'predict', 'When will tray ' ~ tray.letter ~ ' need water?', '6.1', q) }}
 <div class="grid side">
   <div class="stack">
     <div class="card"><div class="card-head"><h2>Drying curve since the last watering</h2>

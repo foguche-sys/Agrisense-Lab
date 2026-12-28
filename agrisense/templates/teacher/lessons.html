@@ -7,10 +7,13 @@
   <a class="btn" href="{{ url_for('public.download', name='AgriSense_Teacher_Guides.pdf') }}" download>Download all {{ LESSON_COUNT }} teacher guides (PDF)</a>
   <a class="btn" href="{{ url_for('public.download', name='AgriSenseStudent.zip') }}">Student Arduino library (.zip)</a>
   <a class="btn" href="{{ url_for('public.standards') }}">Standards map</a>
-  <small class="muted">Ready to print on Letter paper, 2 pages per lab. Each lab also has its own sheet below.</small></div>
+  <small class="muted">Ready to print on Letter paper, about 3 pages per lab. Each lab also has its own sheet below.</small></div>
 {% set done = assigned|map(attribute='lesson_id')|list %}
+<nav class="row no-print" style="gap:6px;margin-bottom:16px" aria-label="Units">{% for n, t, d in UNITS %}<a class="btn small" href="#unit-{{ n }}">{{ n }} · {{ t }}</a>{% endfor %}</nav>
+{% for n, t, d in UNITS %}
+<h2 class="landsec" id="unit-{{ n }}" style="margin:28px 0 2px">Unit {{ n }}: {{ t }}</h2><p class="muted" style="margin:0 0 12px">{{ d }}</p>
 <div class="grid g3">
-{% for l in lessons %}
+{% for l in lessons if l.code.split('.')[0] == n %}
   <div class="card"><div class="row between"><span class="eyebrow">Lab {{ l.code }}</span><span class="pill">{{ EQUIPMENT.get(l.equipment, l.equipment) }}</span></div>
     <h3>{{ l.title }}</h3><p class="muted">{{ l.summary }}</p><small class="faint">{{ l.duration }} · {{ l.standards }}</small>
     <ol style="padding-left:18px;font-size:14px">{% for p in l.parts|jload %}<li>{{ p }}</li>{% endfor %}</ol>
@@ -27,4 +30,5 @@
   </div>
 {% endfor %}
 </div>
+{% endfor %}
 {% endblock %}

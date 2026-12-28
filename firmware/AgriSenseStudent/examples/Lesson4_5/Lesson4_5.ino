@@ -1,4 +1,4 @@
-// Lesson 6.4 Loops and arrays: smooth noisy readings with an average of the last 10.
+// Lesson 4.5 Loops and arrays: smooth noisy readings with an average of the last 10.
 #include <AgriSenseStudent.h>
 
 const int N = 10;                   // how many readings to average

@@ -13,7 +13,7 @@ from ..db import new_id, now
 
 LEVELS = {
     1: {"title": "Get started", "hours": 3, "format": "Self-paced on this website",
-        "outcome": "Unbox the kit, power the Trainer safely, set up your class and run lessons 1.1–1.3."},
+        "outcome": "Unbox the kit, power the Trainer safely, set up your class and teach your first lessons."},
     2: {"title": "Hands-on workshop", "hours": 6, "format": "One day, in person or live online",
         "outcome": "Wire sensors, set up field nodes and the gateway, run the irrigation and AI lessons."},
     3: {"title": "Certified AgriSense teacher", "hours": 12, "format": "Workshop + a classroom project + a short write-up",
@@ -37,8 +37,8 @@ MODULES = [
         ("cards", "Print the picture sign-in cards and sign in as a test student"),
         ("roles", "Add a co-teacher or substitute if you have one"),
     ]),
-    ("m4", "Teach lessons 1.1–1.3", 45, [
-        ("assign", "Assign lessons 1.1 to 1.3 from the Lessons tab"),
+    ("m4", "Teach your first lessons", 45, [
+        ("assign", "Assign lessons 2.1 and 2.2 from the Lessons tab"),
         ("sim", "Try simulation mode so you can rehearse without real soil"),
         ("journal", "Open a team journal and grade one claim–evidence–reasoning answer"),
     ]),

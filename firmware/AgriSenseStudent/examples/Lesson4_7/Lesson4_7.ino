@@ -1,4 +1,4 @@
-// Lesson 6.6 Data logger: print a CSV line every 10 seconds, ready to paste into a spreadsheet.
+// Lesson 4.7 Data logger: print a CSV line every 10 seconds, ready to paste into a spreadsheet.
 #include <AgriSenseStudent.h>
 
 const unsigned long EVERY_MS = 10000;   // log every 10 s

@@ -1,4 +1,4 @@
-"""Unit 0: Know Your Kit. Six hardware lessons students do before Lab 1, so they know every part of the
+"""Units 0 and 1, and the start of Unit 4: know your kit. Hardware lessons students do before the soil unit, so they know every part of the
 Starter kit, where it plugs in and what it does, and can check it with a multimeter.
 
 Same shape as lab_content.LABS (hook, goal, need, safety, steps, table, rows, questions, challenge, words) plus:
@@ -211,8 +211,8 @@ LABS = {
                   "Address": "A chip's number on the bus, written in hex like 0x20.", "RS485": "A wired link that works over long cables, used by farm sensors.",
                   "Latency": "The delay between an event and when you see it."},
     },
-    # ------------------------------------------------------------------ 0.4
-    "0.4": {
+    # ------------------------------------------------------------------ 1.1
+    "1.1": {
         "hook": "A combine has dozens of sensors and each one plugs in a different way. Today you connect every sensor on your kit, change what it measures with your own hands, "
                 "and watch the number move on the website.",
         "goal": "Connect each sensor to the right socket and prove it works by changing what it measures.",
@@ -275,8 +275,8 @@ LABS = {
                   "Qwiic": "A small 4-wire plug for I2C sensors; it only fits one way.",
                   "kPa": "Kilopascal, a unit of pressure.", "Lux": "A unit of light level. Bright sun is about 100,000 lux."},
     },
-    # ------------------------------------------------------------------ 0.5
-    "0.5": {
+    # ------------------------------------------------------------------ 1.2
+    "1.2": {
         "hook": "A controller's signal is too weak to spin a pump. Between the brain and the muscle there are relays and drivers, just like in a sprayer's control box. "
                 "Today you switch every output on your kit and measure the 12 V that reaches it.",
         "goal": "Explain how each output is driven, switch it from the dashboard and measure its voltage with a multimeter.",
@@ -336,8 +336,8 @@ LABS = {
         "words": {"Relay": "A switch worked by a small signal that turns a big load on or off.", "Motor driver": "A chip that sets a motor's speed and direction.",
                   "MOSFET": "An electronic switch that can turn on and off very fast, used for dimming.", "Load jack": "A socket where a 12 V device plugs in."},
     },
-    # ------------------------------------------------------------------ 0.6
-    "0.6": {
+    # ------------------------------------------------------------------ 0.4
+    "0.4": {
         "hook": "On a farm, water, sensors and controllers all have to work together, often miles apart. Today you follow a drop of water through the water station, "
                 "a soil reading from the Build Deck to the website, and a request from the student Arduino to the pump.",
         "goal": "Trace how the water station, the Build Deck and the student Arduino connect to the Trainer and the website, and test each safety stop.",
@@ -463,7 +463,7 @@ GUIDES = {
         "stretch": "Ask how a farm system with 100 sensors would keep addresses unique.",
         "backup": "Trainer offline: use simulation mode and time how long the class page takes to refresh; discuss the real chain from the intro.",
     },
-    "0.4": {
+    "1.1": {
         "big_idea": "Every sensor connects in its own way and must be proved by changing what it measures, not just by seeing a number.",
         "before": ["Fill the tank and have damp soil in a cup or tray.", "Check each probe plug and the float's orientation (lifted = OK).",
                    "Have phone torches available, or a desk lamp."],
@@ -483,7 +483,7 @@ GUIDES = {
         "stretch": "Plot humidity every 5 s for a minute after breathing on the AIR pod; describe the recovery curve.",
         "backup": "Probe faulty: use simulated data for the probe and do the float, pressure and pod tests for real.",
     },
-    "0.5": {
+    "1.2": {
         "big_idea": "Controllers switch big loads through relays and drivers; measuring the voltage at the load proves where a fault is.",
         "before": ["Connect the fan, motor and grow light leads to L2, L3 and L4 yourself, with power off.", "Check the GX12 5-pin cable is plugged in at both ends.",
                    "Add LED bar, buzzer, vent, fan, motor and grow light widgets to each team dashboard (see the Outputs A Parts Test)."],
@@ -502,7 +502,7 @@ GUIDES = {
         "stretch": "Find the lowest motor setting that still turns the shaft; explain why it does not start at 1 %.",
         "backup": "Fan or motor missing: measure the load jack voltages anyway; the meter proves the control works.",
     },
-    "0.6": {
+    "0.4": {
         "big_idea": "Water, sensing and control work as one system with safety interlocks; students can ask for water but the system decides.",
         "before": ["Fill the tank; check the float (lifted = OK) and that the pump is in water.", "Power the Build Deck and check it shows sent.",
                    "Load AskForWater on the UNO R4 with THRESHOLD above today's moisture; keep controls locked at the start."],
@@ -536,21 +536,21 @@ FFA = {
     "0.3": ["CDE practice: ATMS emerging technology: data flow from sensor to cloud.",
             "Research SAE idea: measure how network delay changes with the number of devices.",
             "Career Ready Practices: CRP.11 (use technology), CRP.08."],
-    "0.4": ["CDE practice: ATMS electrical and Agronomy CDE (soil properties from sensors).",
+    "1.1": ["CDE practice: ATMS electrical and Agronomy CDE (soil properties from sensors).",
             "Research SAE idea: compare sensor readings with hand-feel soil moisture.",
             "Career Ready Practices: CRP.02, CRP.07 (research strategies)."],
-    "0.5": ["CDE practice: ATMS electrical: relays, motor control and troubleshooting with a meter.",
+    "1.2": ["CDE practice: ATMS electrical: relays, motor control and troubleshooting with a meter.",
             "Placement SAE link: equipment dealership or ag service technician.",
             "Career Ready Practices: CRP.02, CRP.08."],
-    "0.6": ["CDE practice: ATMS (power and technical systems) and Environmental and Natural Resources CDE (water use).",
+    "0.4": ["CDE practice: ATMS (power and technical systems) and Environmental and Natural Resources CDE (water use).",
             "Foundational SAE: workplace safety (interlocks). Research SAE idea: irrigation pressure and flow.",
             "Career Ready Practices: CRP.01 (responsible use of water), CRP.08."],
 }
 for _c, _l in FFA.items():
     LABS[_c]["ffa"] = _l
 
-# ------------------------------------------------------------------ 0.7, 0.8 and 3.7 (added 24 Dec 2026)
-LABS["0.7"] = {
+# ------------------------------------------------------------------ 1.4, 1.3 and 3.6 (added 24 Dec 2026)
+LABS["1.4"] = {
     "hook": "Engineers try out a new sensor on a test bench before it goes on a machine. The Coding panel is your test bench: "
             "plug a sensor into a socket, link it with leads, and the Trainer finds it.",
     "goal": "Use the Coding panel's posts and sensor sockets to read a voltage, a switch and an I2C sensor, and prove each link with the website.",
@@ -607,7 +607,7 @@ LABS["0.7"] = {
     "words": {"Post": "A 4 mm socket for a banana lead.", "Analog input": "A pin that measures a voltage.", "Digital input": "A pin that reads only HIGH or LOW.",
               "Pull-down": "A resistor that holds a pin LOW when nothing is linked."},
 }
-LABS["0.8"] = {
+LABS["1.3"] = {
     "hook": "A dealership technician gets a call: 'The sprayer pump won't run.' In ten minutes, with a multimeter, they know if it is the power, the switch, the wire or the pump. "
             "Today you learn the three meter skills they use: volts, ohms and continuity.",
     "goal": "Measure DC voltage, resistance and continuity correctly, and use Ohm's law to estimate a current.",
@@ -659,7 +659,7 @@ LABS["0.8"] = {
     "words": {"Resistance (Ω)": "How much a part resists current.", "OL": "Over limit: no connection, or more resistance than the meter can show.",
               "Ohm's law": "I = V ÷ R.", "In parallel": "Across a part, the way you measure voltage."},
 }
-LABS["3.7"] = {
+LABS["3.6"] = {
     "hook": "A modern greenhouse runs itself: it waters when the soil is dry, cools when it is hot and lights up when it is dark, all day, without a person pressing a button. "
             "Today you build that automation on your Trainer and prove every rule works.",
     "goal": "Build a closed-loop automation with rules for water, cooling, light and alarms, test each one by changing its sensor, and explain open loop versus closed loop.",
@@ -707,7 +707,7 @@ LABS["3.7"] = {
     "words": {"Closed loop": "Control that measures the result and adjusts.", "Open loop": "Control that acts without measuring, such as a timer.",
               "Set point": "The value a rule compares the sensor with.", "Rest time": "How long a rule waits before it can fire again."},
 }
-GUIDES["0.7"] = {
+GUIDES["1.4"] = {
     "big_idea": "Sensor sockets and posts let students connect any sensor themselves; nothing works until the links are right, which is how they learn wiring.",
     "before": ["Have one I2C breakout per team (AHT20 with headers, or with a Qwiic-to-male-pins cable).", "Check every team's Trainer runs trainer_studio and is online.",
                "Show students where the post numbers are (sticker map on the Coding panel)."],
@@ -725,7 +725,7 @@ GUIDES["0.7"] = {
     "stretch": "Add a second I2C sensor (for example a light sensor breakout) in Socket 2 and find both.",
     "backup": "No breakout: do steps 1 to 3, then demonstrate step 4 with the teacher's sensor.",
 }
-GUIDES["0.8"] = {
+GUIDES["1.3"] = {
     "big_idea": "Volts, ohms and continuity, done in the right order and the right way, find almost every electrical fault.",
     "before": ["Prepare one deliberately broken banana lead per few teams (cut inside the sleeve) and fault cards.", "Check meter batteries.",
                "Keep the meter's A socket covered with tape if students tend to use it."],
@@ -739,7 +739,7 @@ GUIDES["0.8"] = {
     "support": "Give a meter setting card with pictures of each dial position.", "stretch": "Measure the voltage drop on a long lead with the pump running.",
     "backup": "Only one meter: run it as a station while others do 0.7.",
 }
-GUIDES["3.7"] = {
+GUIDES["3.6"] = {
     "big_idea": "Closed-loop automation senses, decides, acts and checks the result again; safety limits stay in charge whatever the rules say.",
     "before": ["Unlock Field Studio controls.", "Fill the tank; check the float.", "Be ready to approve each team's pump rule, or set a test threshold just above today's moisture."],
     "plan": [(10, "Plan the loop."), (10, "Add the rules."), (20, "Test each rule."), (5, "Open versus closed loop.")],
@@ -755,17 +755,17 @@ GUIDES["3.7"] = {
     "backup": "Trainer offline: run the rules in simulation mode and test with simulated readings.",
 }
 FFA.update({
-    "0.7": ["CDE practice: ATMS electrical (wiring and connecting sensors).", "Research SAE idea (invention): add a new sensor to the Trainer.",
+    "1.4": ["CDE practice: ATMS electrical (wiring and connecting sensors).", "Research SAE idea (invention): add a new sensor to the Trainer.",
             "Career Ready Practices: CRP.02, CRP.08."],
-    "0.8": ["CDE practice: ATMS electrical (meter use, troubleshooting) and Tractor Technician-style diagnostics.", "Foundational SAE: workplace safety.",
+    "1.3": ["CDE practice: ATMS electrical (meter use, troubleshooting) and Tractor Technician-style diagnostics.", "Foundational SAE: workplace safety.",
             "Career Ready Practices: CRP.02, CRP.08."],
-    "3.7": ["CDE practice: ATMS (control systems) and Floriculture or Nursery/Landscape (greenhouse management).",
+    "3.6": ["CDE practice: ATMS (control systems) and Floriculture or Nursery/Landscape (greenhouse management).",
             "Research SAE idea: water and energy saved by automation over a month.", "Career Ready Practices: CRP.11, CRP.08, CRP.01."],
 })
-for _c in ("0.7", "0.8", "3.7"):
+for _c in ("1.4", "1.3", "3.6"):
     LABS[_c]["ffa"] = FFA[_c]
 
-LABS["0.9"] = {
+LABS["4.1"] = {
     "hook": "Three computers run code in your kit. You will write code for one of them all year. Before you start, learn the tools, set them up once, "
             "and get every program you will use in this course onto your computer.",
     "goal": "Know which code runs where, set up the Arduino editor and the AgriSenseStudent library, learn its commands, and run your first example.",
@@ -773,9 +773,9 @@ LABS["0.9"] = {
     "safety": ["Plug the Qwiic cable into STUDENT QWIIC on the Controller panel only."],
     "intro": ["THREE COMPUTERS, THREE PROGRAMS. The Trainer's XIAO runs trainer_studio: it reads the sensors, runs the safety rules and talks to the website. "
               "Your teacher installs it; students never change it. The Build Deck's XIAO runs build_deck_node: it sends tray E's readings. "
-              "The UNO R4 WiFi is YOURS: you write and upload code to it in lessons 1.10 and 6.1 to 6.9.",
+              "The UNO R4 WiFi is YOURS: you write and upload code to it all through this unit and in the next one.",
               "THE LIBRARY. AgriSenseStudent is ready-made code that lets your UNO talk to the Trainer through the Qwiic cable with simple commands. "
-              "It also contains every program for this course as examples: ReadSoil, LedFace and AskForWater (lesson 1.10), Lesson6_1 to Lesson6_9 (Unit 6) and Lesson7_3 to Lesson7_5 (Unit 7, IoT)."],
+              "It also contains every program for this course as examples: ReadSoil, LedFace and AskForWater (lesson 4.8), Lesson4_2 to Lesson4_13 (Unit 4) and Lesson5_3 to Lesson5_5 (Unit 5, IoT)."],
     "parts": [
         ("trainer.begin()", "In setup()", "Starts talking to the Trainer", "Call once"),
         ("trainer.update()", "In loop()", "Gets fresh readings; false if no answer", "if (trainer.update()) { ... }"),
@@ -799,7 +799,7 @@ LABS["0.9"] = {
          "do": ["Click Download the student code library on this page and save AgriSenseStudent.zip.",
                 "Arduino IDE: Sketch > Include Library > Add .ZIP Library, choose the zip. Cloud Editor: Libraries > Import, choose the zip.",
                 "Open File > Examples > AgriSenseStudent. Count the examples."],
-         "see": "17 examples: AskForWater, LedFace, ReadSoil, Lesson6_1 to Lesson6_11 and Lesson7_3 to Lesson7_5.", "fix": ["Examples missing: close and reopen the editor after adding the library."],
+         "see": "17 examples: AskForWater, LedFace, ReadSoil, Lesson4_2 to Lesson4_13 (4_8 is AskForWater) and Lesson5_3 to Lesson5_5.", "fix": ["Examples missing: close and reopen the editor after adding the library."],
          "check": "You can see all 17 examples."},
         {"title": "Run your first example", "why": "A working example proves the whole chain: computer, UNO, cable and Trainer.",
          "do": ["Open File > Examples > AgriSenseStudent > ReadSoil. Plug the Qwiic cable into STUDENT QWIIC.",
@@ -820,7 +820,7 @@ LABS["0.9"] = {
     "words": {"Firmware": "The program that runs on a device's controller.", "Library": "Ready-made code you add to your editor.", "Example": "A complete program inside a library you can open and upload."},
     "ffa": ["CDE practice: ATMS emerging technology (programming tools).", "Career Ready Practices: CRP.11."],
 }
-GUIDES["0.9"] = {
+GUIDES["4.1"] = {
     "big_idea": "Three controllers run three programs; students program only the UNO, with one library that holds every course program.",
     "before": ["Install the Arduino IDE (or set up Cloud Editor accounts) and the UNO R4 board package on every computer.",
                "Download AgriSenseStudent.zip from this page and test adding it on one computer.", "Trainer running trainer_studio and online."],
@@ -835,10 +835,10 @@ GUIDES["0.9"] = {
     "support": "Do the setup on the projector step by step while teams follow.", "stretch": "LedFace pixel challenge.",
     "backup": "Computers not ready: do steps 1 and 5 on paper and set up next lesson.",
 }
-FFA["0.9"] = LABS["0.9"]["ffa"]
+FFA["4.1"] = LABS["4.1"]["ffa"]
 import os as _os  # noqa: E402
 try:
     with open(_os.path.join(_os.path.dirname(__file__), "..", "..", "firmware", "AgriSenseStudent", "examples", "ReadSoil", "ReadSoil.ino")) as _f:
-        LABS["0.9"]["steps"][3]["code"] = _f.read()
+        LABS["4.1"]["steps"][3]["code"] = _f.read()
 except OSError:
     pass

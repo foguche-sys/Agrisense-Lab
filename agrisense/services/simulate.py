@@ -16,7 +16,7 @@ SOILS = {
     "fertilized": (30.0, 12.0, 0.25, 1480.0, 6.1, 0.0),
     "salty":      (29.0, 12.0, 0.25, 2140.0, 7.4, 0.0),
 }
-PUMP_PCT_PER_S = 0.10      # % moisture added per second of pumping (Activity 1.4 default)
+PUMP_PCT_PER_S = 0.10      # % moisture added per second of pumping (Activity 2.3 default)
 
 
 def sim_hours(cls, at=None):

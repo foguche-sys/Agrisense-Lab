@@ -1,4 +1,4 @@
-// Lesson 6.3 Decide with if and else: is the soil dry, OK or wet?
+// Lesson 4.4 Decide with if and else: is the soil dry, OK or wet?
 // Shows moisture on the LED bar (1 segment = 5 %) and beeps when it is dry.
 #include <AgriSenseStudent.h>
 

@@ -16,7 +16,7 @@ const uint32_t VALVE_LAG_MS   = 300;    // ... and closes this long after it sto
 const uint32_t FLOW_CHECK_MS  = 3000;   // after the pump starts, pressure must be up by now
 const uint32_t NO_FLOW_HOLD   = 1000;   // pressure must stay low this long to call NO FLOW
 const uint32_t BLOCKED_HOLD   = 500;    // pressure must stay high this long to call BLOCKED (ignores spikes)
-const float    NO_FLOW_KPA    = 10.0f;  // same numbers as the Trainer (lessons 1.4, 3.6)
+const float    NO_FLOW_KPA    = 10.0f;  // same numbers as the Trainer (lessons 2.3, 1.7)
 const float    BLOCKED_KPA    = 150.0f;
 const uint32_t TEST_RUN_MS    = 5000;   // hold the lid button 3 s when idle: 5 s test / priming run
 

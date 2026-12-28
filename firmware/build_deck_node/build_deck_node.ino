@@ -1,5 +1,5 @@
 /*
-  AgriSense Lab - Build deck sensor node (node E), lesson 1.6 "Build your own sensor node"
+  AgriSense Lab - Build deck sensor node (node E), lesson 1.8 "Build your own sensor node"
   Heltec WiFi LoRa 32 V3. Reads the 7-in-1 soil probe (RS485) and the plug-in pods, shows them on the
   screen, and sends the soil reading to the website.
 
@@ -181,7 +181,7 @@ void setup() {
 uint32_t lastRead = 0, lastSend = 0;
 void loop() {
   uint32_t now = millis();
-  bool button = digitalRead(BUTTON) == LOW || digitalRead(0) == LOW;   // press to send now (lesson 1.6, "Go live")
+  bool button = digitalRead(BUTTON) == LOW || digitalRead(0) == LOW;   // press to send now (lesson 1.8, "Go live")
   if (now - lastRead > 2000) { lastRead = now; readAll(); draw(); }
   if (now - lastSend > SEND_EVERY_MS || (button && now - lastSend > 3000) || (lastSend == 0 && now > 8000)) {
     lastSend = now; sendReading(); draw();

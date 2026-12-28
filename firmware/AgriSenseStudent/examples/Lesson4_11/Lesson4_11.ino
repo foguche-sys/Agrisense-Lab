@@ -1,4 +1,4 @@
-// Lesson 6.10 Code a pod yourself: find every chip on the Qwiic (I2C) bus, then read the AIR pod (AHT20)
+// Lesson 4.11 Code a pod yourself: find every chip on the Qwiic (I2C) bus, then read the AIR pod (AHT20)
 // and the LIGHT pod (BH1750) straight from your own code, using the commands in their datasheets.
 // Chain (UNO unplugged): UNO Qwiic -> spare AIR pod -> spare LIGHT pod -> STUDENT QWIIC on the Trainer.
 #include <Wire.h>

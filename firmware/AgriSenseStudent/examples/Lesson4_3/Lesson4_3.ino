@@ -1,4 +1,4 @@
-// Lesson 6.2 Read every sensor: ask the Trainer for all its readings and print them on one line.
+// Lesson 4.3 Read every sensor: ask the Trainer for all its readings and print them on one line.
 #include <AgriSenseStudent.h>
 
 AgriSenseStudent trainer;           // an object that talks to the Trainer

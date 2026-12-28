@@ -1,4 +1,4 @@
-// Lesson 7.4 Control from the cloud: the UNO reads a set point from your "refill-point" feed on the website,
+// Lesson 5.4 Control from the cloud: the UNO reads a set point from your "refill-point" feed on the website,
 // so anyone on the team can change it from a browser. It shows DRY or OK and the LED bar, and checks every 30 s.
 #include <WiFiS3.h>
 #include <ArduinoHttpClient.h>

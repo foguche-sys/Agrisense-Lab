@@ -26,30 +26,22 @@
 <section id="how" class="landsec">
   <h2>What students learn to do</h2>
   <ul class="skills">
-    <li><b>Sense the farm</b><span>Read soil moisture, salt, temperature and pH. Read air, light and water pressure too.</span><small>Lessons 1.2, 3.1, 3.2</small></li>
-    <li><b>Code and connect it</b><span>Program an Arduino from a Chromebook, send readings to the cloud and test when a farm needs long-range radio.</span><small>Lessons 6.1, 7.3, 7.5</small></li>
-    <li><b>Map it</b><span>Color a field map by its readings, draw management zones and open them in real mapping software.</span><small>Lessons 4.3, 5.8</small></li>
-    <li><b>Predict with AI</b><span>Forecast when soil will dry out, train a model to spot a sick leaf and catch a sensor that lies.</span><small>Lessons 2.1, 2.2, 2.3</small></li>
-    <li><b>Act with precision</b><span>Write a plan with a different rate for each zone, run a real pump and automate greenhouse cooling, light and alarms.</span><small>Lessons 4.4, 3.7</small></li>
-    <li><b>Make it pay</b><span>Advise a grower, work out what a sensor pays back and explore careers in precision ag.</span><small>Lessons 5.1, 5.2, 5.5</small></li>
+    <li><b>Sense the farm</b><span>Read soil moisture, salt, temperature and pH. Read air, light and water pressure too.</span><small>Lessons 2.2, 3.1, 3.2</small></li>
+    <li><b>Code and connect it</b><span>Program an Arduino from a Chromebook, send readings to the cloud and test when a farm needs long-range radio.</span><small>Lessons 4.2, 5.3, 5.5</small></li>
+    <li><b>Map it</b><span>Color a field map by its readings, draw management zones and open them in real mapping software.</span><small>Lessons 7.3, 7.6</small></li>
+    <li><b>Predict with AI</b><span>Forecast when soil will dry out, train a model to spot a sick leaf and catch a sensor that lies.</span><small>Lessons 6.1, 6.2, 6.3</small></li>
+    <li><b>Act with precision</b><span>Write a plan with a different rate for each zone, run a real pump and automate greenhouse cooling, light and alarms.</span><small>Lessons 7.4, 3.6</small></li>
+    <li><b>Make it pay</b><span>Advise a grower, work out what a sensor pays back and explore careers in precision ag.</span><small>Lessons 8.3, 8.1, 8.2</small></li>
   </ul>
 </section>
 
 <section id="lessons" class="landsec">
   <h2>{{ LESSON_COUNT }} lessons, from the first plug to a farm plan</h2>
-  <p class="muted">For agriculture, science and computer science classes. The Starter kit runs every hands-on lesson. The Field add-on is optional: it adds logging in every tray and outdoors. Matched to NGSS, CSTA and the AFNR standards: <a href="{{ url_for('public.standards') }}">see the standards map</a>.</p>
-  {% for n, t, d in [('0','Know your kit','Every part, plug and safety check.'),
-                     ('1','Soil and water','Five soils, salt, sensors and smart irrigation.'),
-                     ('2','AI Lab','Predict, classify, find bad data and group zones.'),
-                     ('3','Greenhouse climate and control','Air, light, motors, alarms and automation.'),
-                     ('4','Weather, maps and variable rate','From a forecast to a plan for each zone.'),
-                     ('5','Business, careers and field maps','Growers, soil tests, payback and GIS files.'),
-                     ('6','Code the farm','Program an Arduino, up to a Farm Monitor capstone.'),
-                     ('7','The connected farm','IoT, cloud feeds, radio range and security.'),
-                     ('8','Electrical control and sensing','Meter, wire, control, calibrate and find faults. Ready for ' ~ periods ~ ' class periods.')] %}
-  {% set mine = electrical if n == '8' else by_unit.get(n, []) %}
-  <details class="lu"{% if n == '8' %} id="electrical"{% endif %}><summary><span class="un">Unit {{ n }}</span><span><b>{{ t }}</b><small>{{ d }}</small></span><span class="ct">{{ mine|length }} lessons</span></summary>
-  {% if n == '8' %}<p class="muted">Teach these in this order: {{ periods }} periods of 45 minutes on the Starter kit, at a safe 12 volts with no wall power wiring. Your school provides the multimeters and the soil bench supplies. These lessons are shared with Units 0, 3 and 5, so they keep their numbers.</p>{% endif %}
+  <p class="muted">Teach the units in this order: each one uses what came before. For agriculture, science and computer science classes. The Starter kit runs every hands-on lesson. The Field add-on is optional: it adds logging in every tray and outdoors. Matched to NGSS, CSTA and the AFNR standards: <a href="{{ url_for('public.standards') }}">see the standards map</a>.</p>
+  {% for n, t, d in UNITS %}
+  {% set mine = by_unit.get(n, []) %}
+  <details class="lu"{% if n == '1' %} id="electrical"{% endif %}><summary><span class="un">Unit {{ n }}</span><span><b>{{ t }}</b><small>{{ d }}</small></span><span class="ct">{{ mine|length }} lessons</span></summary>
+  {% if n == '1' %}<p class="muted">About 10 class periods on the Starter kit, at a safe 12 volts with no wall power wiring. Your school provides the multimeters and the soil bench supplies.</p>{% endif %}
   <div class="table-wrap"><table class="t">
     <tr><th>#</th><th>Lesson</th><th>Uses</th><th>Time</th><th>Standards</th></tr>
     {% for l in mine %}<tr><td class="mono">{{ l.code }}</td><td><b>{{ l.title }}</b><br><small>{{ l.summary }}</small>{% if KIT_NOTE.get(l.code) %}<br><small class="muted">{{ KIT_NOTE[l.code] }}</small>{% endif %}</td>

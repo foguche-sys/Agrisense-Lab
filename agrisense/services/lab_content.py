@@ -8,7 +8,7 @@ variable rate). The Field add-on only adds logging in every tray and outdoors.
 
 LABS = {
     # ------------------------------------------------------------------ unit 1: the soil bench
-    "1.1": {
+    "2.1": {
         "hook": "A farmer can walk past five fields and know which one needs water first. Can you do it with five trays of soil, before you look at a single number?",
         "goal": "Predict which soil holds the most water, then check your prediction against the sensors.",
         "need": ["The soil bench (trays A–E)", "Your team's sign-in card", "A pencil"],
@@ -32,7 +32,7 @@ LABS = {
         "challenge": "Push a finger 3 cm into each tray. Does the deeper soil change your ranking?",
         "words": {"Moisture %": "How much of the soil's volume is water.", "Texture": "How coarse or fine the soil grains are (sand, silt, clay)."},
     },
-    "1.2": {
+    "2.2": {
         "hook": "A soil probe gives seven numbers in a second. A farmer who can read them saves water, fertilizer and money. Let's learn what each one means.",
         "goal": "Read moisture, temperature, EC and pH from every tray and explain what each number tells a farmer.",
         "need": ["The soil bench", "The Trainer's soil probe (PROBE socket)", "A paper towel", "The website (Our tray, or the teacher's screen)"],
@@ -58,7 +58,7 @@ LABS = {
                   "pH": "How acidic (below 7) or alkaline (above 7) the soil is. Most crops like 6–7.5.",
                   "Soil temperature": "Seeds sprout and roots grow faster in warm soil."},
     },
-    "1.3": {
+    "1.5": {
         "hook": "In a real field the pump is far away. How do you know it's actually pushing water, and what stops it if the pipe is blocked?",
         "goal": "Wire the pump, pressure sensor and tank switch on the Trainer, and test the NO FLOW safety stop.",
         "need": ["Trainer Board", "Water station tray with pump and float switch", "Pressure sensor and GX12 cables", "4 mm banana leads"],
@@ -82,10 +82,10 @@ LABS = {
         "challenge": "Kink the hose gently (teacher present). What does the BLOCKED alarm need to see?",
         "words": {"kPa": "Kilopascal, a unit of pressure.", "Float switch": "A switch that opens or closes when the water level drops."},
     },
-    "1.4": {
+    "2.3": {
         "hook": "Water costs money and pumps cost electricity. Too little and the crop wilts, too much and it drains away. How many seconds of pumping is just right?",
         "goal": "Measure how much each second of pumping raises moisture, then use it to plan a watering.",
-        "need": ["The water station pump and drip line you wired in lesson 1.3", "The Trainer probe in your tray", "Your teacher's approval for each run", "A calculator"],
+        "need": ["The water station pump and drip line you wired in lesson 1.5", "The Trainer probe in your tray", "Your teacher's approval for each run", "A calculator"],
         "safety": ["Every pump run needs your teacher's OK. Never run the pump without water in the reservoir.",
                    "If anything leaks, press STOP (teacher) and tell your teacher."],
         "steps": [
@@ -107,7 +107,7 @@ LABS = {
         "words": {"Field capacity": "The most water soil can hold after the extra has drained away.",
                   "Refill point": "Water before moisture falls below this, or the crop starts to struggle."},
     },
-    "1.5": {
+    "2.4": {
         "hook": "A field was over-fertilized and another was flooded with salty water. Both look normal. Which plants could still grow there?",
         "goal": "Compare EC in the fertilized and salty trays with plain loam and recommend crops for each.",
         "need": ["The soil bench (trays B, D, E)", "Crop salt-tolerance table (from your teacher or the internet)"],
@@ -127,7 +127,7 @@ LABS = {
         "challenge": "Water tray E (with approval) and track EC for 24 hours. Does the salt go away or just move?",
         "words": {"Salinity": "How salty the soil is.", "Leaching": "Washing salts down below the roots with extra water."},
     },
-    "1.6": {
+    "1.8": {
         "hook": "Every smart farm starts with someone who can build a sensor, test it and trust it. Today that is you.",
         "goal": "Build a working soil sensor node on the build deck, check its power with a meter, and get its readings on the website.",
         "need": ["Build deck (node E) with its power cover and test-jack strip", "Sensor pods: AIR (temperature and humidity) and LIGHT",
@@ -156,15 +156,15 @@ LABS = {
         "questions": ["Why do we check the voltages before plugging in the probe?",
                       "The probe talks over RS485, not a plain wire. Why is that better for a long cable out to a field?",
                       "If two probes in the same soil disagree, which would you trust, and how would you find out?"],
-        "challenge": "Leave your node in tray C for lesson 1.7. Predict what its moisture line will look like after 48 hours.",
+        "challenge": "Leave your node in tray C for lesson 2.7. Predict what its moisture line will look like after 48 hours.",
         "words": {"Node": "A small computer with sensors that sends its readings to the website.",
                   "RS485": "A wiring standard that sends data reliably over long cables.",
                   "Calibration check": "Comparing a sensor with one you trust, to see whether it reads correctly."},
     },
-    "1.7": {
+    "2.7": {
         "hook": "It's 32 °C and there's no rain for a week. Which field runs out of water first, and how many hours does the farmer have?",
         "goal": "Track how fast sandy and clay soils dry over 48 hours and explain the difference.",
-        "need": ["The soil bench", "The Trainer probe left in tray A and your sensor node (lesson 1.6) left in tray C, both logging",
+        "need": ["The soil bench", "The Trainer probe left in tray A and your sensor node (lesson 1.8) left in tray C, both logging",
                  "With the Field add-on: every tray logs itself, so add tray B (loam)", "Graph paper or a spreadsheet"],
         "safety": ["Only your teacher waters the trays during this lab."],
         "steps": [
@@ -185,10 +185,10 @@ LABS = {
         "questions": ["Which tray would need watering most often? How often?",
                       "Was the drying rate the same all the time, or faster at the start?",
                       "How would a sandy field change the way a farmer irrigates?"],
-        "challenge": "Use the AI Lab (lesson 2.1) to fit a line to tray A and predict when it reaches its refill point.",
+        "challenge": "Use the AI Lab (lesson 6.1) to fit a line to tray A and predict when it reaches its refill point.",
         "words": {"Drying rate": "How many % of moisture are lost per hour.", "Pore space": "The gaps between soil grains where water and air sit."},
     },
-    "1.8": {
+    "1.6": {
         "hook": "Farm managers watch dozens of fields from one phone. Build your own control screen for your Trainer.",
         "goal": "Make a dashboard with a chart, a gauge and switches that control your Trainer.",
         "need": ["Your team's Field Studio", "The Trainer (switched on)"],
@@ -207,7 +207,7 @@ LABS = {
         "challenge": "Add a slider for the vent servo, or the grow light, and test it.",
         "words": {"Feed": "A stream of readings or switch states with a name.", "Dashboard": "A screen of live blocks (charts, gauges, switches)."},
     },
-    "1.9": {
+    "2.8": {
         "hook": "Nobody wants to get up at 3 am to water. Teach the system to do it for you, safely.",
         "goal": "Write a rule that waters when moisture drops below your threshold, test it and tune it.",
         "need": ["Field Studio → Rules", "Your tray's refill point (from Our tray)"],
@@ -226,7 +226,7 @@ LABS = {
         "challenge": "Add the 'Cool the greenhouse' rule. Warm the AIR pod gently in your hand and watch whether the fan comes on.",
         "words": {"Threshold": "The value that makes the rule fire.", "Rest time": "How long the rule waits before it may fire again."},
     },
-    "1.10": {
+    "4.8": {
         "hook": "Farm robots and smart pumps run on code someone wrote. Today your code reads the soil and asks for water, and the Trainer decides whether it is safe.",
         "goal": "Program the student Arduino to read soil moisture from the Trainer, show it on the LED grid, and request a safe pump run.",
         "need": ["The student Arduino (UNO R4 WiFi) in its case, plugged into the STUDENT socket", "A Chromebook or laptop with a USB-C cable",
@@ -255,13 +255,13 @@ LABS = {
         "table": ["Test", "What our code asked", "Trainer answer", "Reason given"],
         "rows": ["10 s run, soil dry", "120 s run", "Second run within a minute", "Soil already wet"],
         "questions": ["Why does the Trainer, not your code, have the final say on the pump?",
-                      "How is your code different from the Field Studio rule you wrote in lesson 1.9?",
+                      "How is your code different from the Field Studio rule you wrote in lesson 2.8?",
                       "Describe one bug in a watering program that could flood a field. How would you test for it?"],
         "challenge": "Add the AIR pod reading: only ask for water when the air is above 25 °C and the soil is below the refill point.",
         "words": {"Sketch": "An Arduino program.", "Serial Monitor": "A window that shows what the Arduino prints, line by line.",
                   "Request and response": "One device asks, the other answers yes or no. Safe systems check every request."},
     },
-    "1.11": {
+    "2.9": {
         "hook": "A farm manager hires you as a consultant. They want a watering plan for five fields by Friday, backed by data.",
         "goal": "Use a week of data to recommend a watering schedule for each soil and present it.",
         "need": ["Data → download a week of readings (CSV or Excel)", "A spreadsheet", "Slides or a poster"],
@@ -282,10 +282,10 @@ LABS = {
         "words": {"Schedule": "When and how much to water.", "Consultant": "An expert who advises using evidence."},
     },
     # ------------------------------------------------------------------ unit 2: AI with your own data
-    "2.1": {
+    "6.1": {
         "hook": "Smart irrigation companies sell 'AI that predicts when your field needs water'. You can build the core of it in one lesson, from your own tray.",
         "goal": "Fit a line to your drying curve, predict when your tray reaches its refill point, and check it.",
-        "need": ["AI Lab → 2.1 Predict watering", "A tray that hasn't been watered for a few hours"],
+        "need": ["AI Lab → 6.1 Predict watering", "A tray that hasn't been watered for a few hours"],
         "safety": [],
         "steps": [
             {"title": "Guess first", "do": ["Look at the chart. Without the answer box, guess how many hours until the refill point. Write it down."],
@@ -306,7 +306,7 @@ LABS = {
         "challenge": "Download the data and add a linear trendline in Sheets or Excel. Do you get the same slope?",
         "words": {"Regression": "Finding the line that best fits data so you can predict.", "R²": "0 to 1: how closely the points follow the line."},
     },
-    "2.2": {
+    "6.2": {
         "hook": "Farmers send photos of sick leaves to apps that say 'nitrogen deficiency' in a second. How good are those apps really? Train your own and find out.",
         "goal": "Train an image model on your own leaf photos and measure how often it is right.",
         "need": ["A phone or Chromebook camera", "Leaves: healthy, yellowing, pest-damaged", "Teachable Machine (in Chrome)"],
@@ -315,7 +315,7 @@ LABS = {
             {"title": "Collect photos", "do": ["30+ photos of each kind, in different light and from different angles."], "check": "90+ photos in three folders."},
             {"title": "Train", "do": ["Keep 10 of each kind aside. Train Teachable Machine on the rest."], "check": "The model says 'Training complete'."},
             {"title": "Test on new photos", "do": ["Show it each kept-back photo and tally what it guessed."], "check": "30 test results in the table."},
-            {"title": "Record the results", "do": ["Enter the table on AI Lab → 2.2 and save."], "check": "Accuracy appears in 'Results'."},
+            {"title": "Record the results", "do": ["Enter the table on AI Lab → 6.2 and save."], "check": "Accuracy appears in 'Results'."},
             {"title": "Find its blind spots", "do": ["Which kind does it confuse? Add photos of that kind, retrain and test again."],
              "check": "A second, better result saved."},
         ],
@@ -327,10 +327,10 @@ LABS = {
         "words": {"Training set": "Photos the model learns from.", "Test set": "Photos kept back to check the model honestly.",
                   "Accuracy": "Correct answers ÷ all answers."},
     },
-    "2.3": {
+    "6.3": {
         "hook": "A probe gets kicked out of the soil at night and reports 0 % moisture. An automatic system floods the field. How do you catch lying sensors?",
         "goal": "Compare two ways of spotting bad readings: fixed rules and a learned normal band.",
-        "need": ["AI Lab → 2.3 Sensor check", "Your teacher, if you test by pulling a probe out"],
+        "need": ["AI Lab → 6.3 Sensor check", "Your teacher, if you test by pulling a probe out"],
         "safety": ["Only pull a probe out with your teacher's OK, and push it back in fully afterwards."],
         "steps": [
             {"title": "Pick a sensor", "do": ["Choose moisture first, last 48 h."], "check": "A chart with the learned band."},
@@ -346,10 +346,10 @@ LABS = {
         "challenge": "Try EC and temperature. Which sensor is the most 'boring' (fewest flags)? Why?",
         "words": {"Anomaly": "A reading that doesn't fit the normal pattern.", "Standard deviation": "How spread out the readings usually are."},
     },
-    "2.4": {
+    "6.4": {
         "hook": "Big farms don't water a whole field the same way. They split it into zones. Let an algorithm find the zones in your bench.",
         "goal": "Group trays or field nodes into management zones with k-means and write a plan per zone.",
-        "need": ["AI Lab → 2.4 Zones", "Your logged trays and the class sample data (with the Field add-on: your own field nodes)"],
+        "need": ["AI Lab → 6.4 Zones", "Your logged trays and the class sample data (with the Field add-on: your own field nodes)"],
         "safety": [],
         "steps": [
             {"title": "Look at the four features", "do": ["Read moisture, EC, temperature and drying rate for each tray."], "check": "You can say which tray is most different."},
@@ -364,10 +364,10 @@ LABS = {
         "challenge": "With the field nodes A–D outside, run it again. Do the outdoor zones match the bench?",
         "words": {"Clustering": "Grouping things that are similar, without being told the groups.", "k-means": "A clustering method; k is the number of groups."},
     },
-    "2.5": {
+    "6.5": {
         "hook": "Should a machine be allowed to water a farmer's crop on its own? Some farms already let it. Is that a good idea?",
         "goal": "Use your class's own prediction errors as evidence in a debate about who decides.",
-        "need": ["AI Lab → 2.5 Who decides?", "Your lab journal"],
+        "need": ["AI Lab → 6.5 Who decides?", "Your lab journal"],
         "safety": [],
         "steps": [
             {"title": "Look at the evidence", "do": ["Write the average error for the students, the line and the pump predictions."], "check": "Three numbers."},
@@ -377,7 +377,7 @@ LABS = {
             {"title": "Write your position", "do": ["Claim, evidence (your class's numbers), reasoning, in your journal."], "check": "Journal submitted."},
         ],
         "table": ["Who predicted", "Average error", "How many checked"],
-        "rows": ["Students (pump runs)", "The line (2.1)", "Students' guesses (2.1)"],
+        "rows": ["Students (pump runs)", "The line (6.1)", "Students' guesses (6.1)"],
         "questions": ["What is the cost of watering too early? Too late?", "Who is responsible if an automatic system floods a field?",
                       "What would have to be true before you'd let the model water alone?"],
         "challenge": "Design a rule that lets the model water alone only in safe conditions. What are the conditions?",
@@ -484,7 +484,7 @@ LABS = {
         "questions": ["Why is a buzzer better than a screen message for a blocked line?",
                       "What could go wrong if every small change sounded an alarm?",
                       "How could Knob 1 become the moisture set point for a watering rule?"],
-        "challenge": "With the student Arduino (lesson 1.10), use ledBar() to show moisture on the LED bar automatically.",
+        "challenge": "Write in plain words how a program could show moisture on the LED bar by itself. You will code it in lesson 4.4.",
         "words": {"Set point": "The target a person chooses, for example with a knob.", "Operator panel": "The controls and displays a worker uses to run a machine."},
     },
     "3.5": {
@@ -514,10 +514,10 @@ LABS = {
         "challenge": "Combine 3.3 and 3.5: on a hot, bright afternoon, which runs first, the fan, the vent or the shade? Write your control plan.",
         "words": {"PWM": "Switching power on and off very fast to control speed.", "Torque": "The turning force of a motor."},
     },
-    "3.6": {
+    "1.7": {
         "hook": "A farmer 2 km from the pump can't see a split pipe or a clogged emitter. The pressure gauge can.",
         "goal": "Use pump pressure to tell a healthy irrigation line from a blocked one and a leaking one, and make a troubleshooting chart.",
-        "need": ["Trainer pump loop from lesson 1.3 with the drip line", "Field Studio chart of Pressure", "A spare emitter or a loose fitting"],
+        "need": ["Trainer pump loop from lesson 1.5 with the drip line", "Field Studio chart of Pressure", "A spare emitter or a loose fitting"],
         "safety": ["Teacher approves every pump run. Kink the tube gently and only for a few seconds. Keep water off the Trainer."],
         "steps": [
             {"title": "Normal pressure", "do": ["Run the pump for 10 s (approved). Write the steady pressure."],
@@ -538,7 +538,7 @@ LABS = {
         "words": {"Pressure": "How hard the water pushes on the pipe walls, in kPa.", "Emitter": "The dripper that lets water out at a set rate."},
     },
     # ------------------------------------------------------------------ unit 4: precision farm decisions
-    "4.1": {
+    "7.1": {
         "hook": "Smart irrigation controllers don't just wait for dry soil. They read the weather and water before the crop is stressed.",
         "goal": "Find how air temperature, humidity and light change how fast soil dries, and predict tomorrow's water need from a weather forecast.",
         "need": ["Data → a week of Air temperature, Humidity, Light and tray moisture (your Trainer, or the class sample data)",
@@ -564,14 +564,14 @@ LABS = {
         "words": {"Evapotranspiration": "Water lost from soil (evaporation) plus water lost through plant leaves (transpiration).",
                   "Forecast": "A prediction of tomorrow's weather."},
     },
-    "4.2": {
+    "7.2": {
         "hook": "Farmers can't try three watering plans on the same field in the same week. In simulation, you can.",
         "goal": "Test three watering plans side by side in simulation mode, compare water used and crop stress, then check one plan on the real bench.",
         "need": ["Simulation mode: your teacher sets Data to Simulated on the class page (Teach), and can speed time up", "Our tray and the decision log", "A spreadsheet"],
         "safety": ["In simulation nothing real gets wet. The real-bench check in the last step still needs your teacher's approval."],
         "steps": [
             {"title": "Choose the plans", "do": ["Team plans: A = 20 s every morning (fixed schedule); B = water at the refill point (rule);",
-                                                 "C = water by the weather (lesson 4.1). Each team runs one plan on its simulated tray."],
+                                                 "C = water by the weather (lesson 7.1). Each team runs one plan on its simulated tray."],
              "check": "Every plan has a team."},
             {"title": "Run the trial", "do": ["Run your plan for the whole class period. Record every pump request and the moisture."],
              "check": "A log of runs and moisture readings."},
@@ -589,7 +589,7 @@ LABS = {
         "words": {"Simulation": "A computer model that behaves like the real system so you can test ideas safely.",
                   "Trial": "A fair test of several options under the same conditions."},
     },
-    "4.3": {
+    "7.3": {
         "hook": "Precision agriculture means treating each part of a field differently. That starts with a map.",
         "goal": "Map where your sensors are, colour the map by soil readings, and draw management zones.",
         "need": ["A phone or tablet with a map app (to read GPS coordinates)", "Google My Maps with your school account, or the paper grid on the lab sheet",
@@ -603,7 +603,7 @@ LABS = {
              "check": "Every point labelled."},
             {"title": "Colour the map", "do": ["Colour each point: blue for wet, green for good, orange for dry (use your refill points)."],
              "check": "A coloured map with a key."},
-            {"title": "Draw the zones", "do": ["Draw lines around areas that behave alike. Compare with the zones the AI Lab found in lesson 2.4."],
+            {"title": "Draw the zones", "do": ["Draw lines around areas that behave alike. Compare with the zones the AI Lab found in lesson 6.4."],
              "check": "Two or three zones, with a reason for each boundary."},
         ],
         "table": ["Sensor", "Latitude / grid", "Longitude / grid", "Moisture %", "EC", "Zone"],
@@ -614,10 +614,10 @@ LABS = {
         "challenge": "Add one more layer to your map, such as shade from buildings or where water collects after rain.",
         "words": {"GPS": "Satellite positioning that gives latitude and longitude.", "Management zone": "Part of a field managed the same way."},
     },
-    "4.4": {
+    "7.4": {
         "hook": "Watering a whole field the same way wastes water on wet zones and starves dry ones. Variable-rate irrigation fixes that.",
         "goal": "Write a variable-rate watering plan with a different amount for each zone, and show how much water and money it saves.",
-        "need": ["Your zones from lesson 4.3 (or 2.4)", "Each zone's drying rate (lesson 1.7) and % per second of pumping (lesson 1.4)", "A spreadsheet"],
+        "need": ["Your zones from lesson 7.3 (or 6.4)", "Each zone's drying rate (lesson 2.7) and % per second of pumping (lesson 2.3)", "A spreadsheet"],
         "safety": [],
         "steps": [
             {"title": "Uniform plan", "do": ["Write the water a farmer would use if every zone got the driest zone's amount."],
@@ -634,17 +634,17 @@ LABS = {
         "rows": ["1", "2", "3"],
         "questions": ["Which zone saved the most? Why?", "What would it cost a farmer to switch to variable rate?",
                       "What could make your plan wrong, and how would you find out?"],
-        "challenge": "Add a weather adjustment from lesson 4.1: how should each zone's water change on a hot, dry day?",
+        "challenge": "Add a weather adjustment from lesson 7.1: how should each zone's water change on a hot, dry day?",
         "words": {"Variable-rate irrigation": "Giving each zone a different amount of water.", "Uniform": "The same everywhere."},
     },
 }
 
 
 from .lab_details import apply as _deepen  # noqa: E402  deeper steps for Labs 1-4 (Dec 2026)
-from .lab_unit0 import LABS as _U0  # noqa: E402  Unit 0 (Know Your Kit) comes first
-from .lab_unit5 import LABS as _U5  # noqa: E402  Unit 5: business, careers and communication
-from .lab_unit6 import LABS as _U6  # noqa: E402  Unit 6: Code the Farm
-from .lab_unit7 import LABS as _U7  # noqa: E402  Unit 7: IoT on the farm
+from .lab_unit0 import LABS as _U0  # noqa: E402  Units 0 and 1: the kit and electrical
+from .lab_unit5 import LABS as _U5  # noqa: E402  business, careers, soil tests, calibration, GIS
+from .lab_unit6 import LABS as _U6  # noqa: E402  Unit 4: Code the Farm
+from .lab_unit7 import LABS as _U7  # noqa: E402  Unit 5: IoT on the farm
 from .catalog import LESSONS as _ORDER  # noqa: E402
 _ALL = {**_U0, **_deepen(LABS), **_U5, **_U6, **_U7}
 LABS = {c: _ALL[c] for c, *_ in _ORDER if c in _ALL}
@@ -662,8 +662,8 @@ for _c, _lab in LABS.items():
     _have = {st["title"] for st in _lab["steps"]}
     _lab["steps"] = list(_lab["steps"]) + [dict(x) for x in _XSTEPS.get(_c, []) if x["title"] not in _have]
     if _c in _NOTES:
-        _lab["steps"][-1] = {**_lab["steps"][-1], "tip": _NOTES[_c]} if _c != "7.3" else _lab["steps"][-1]
-        if _c == "7.3":
+        _lab["steps"][-1] = {**_lab["steps"][-1], "tip": _NOTES[_c]} if _c != "5.3" else _lab["steps"][-1]
+        if _c == "5.3":
             _lab["challenge"] = (_lab.get("challenge", "") + " " + _NOTES[_c]).strip()
 from .lesson_figures import F as _F  # noqa: E402
 from .lesson_media import SCIENCE as _SCI, STEPS as _STEPFIGS  # noqa: E402  science section + a picture in each step

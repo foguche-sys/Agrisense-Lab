@@ -97,11 +97,11 @@ def test_leaf_result_saved_for_team(client, db):
 
 
 def test_ai_lessons_seeded_and_added_to_old_databases(db):
-    assert db.val("SELECT COUNT(*) AS n FROM lessons WHERE code LIKE '2.%'") == 5
+    assert db.val("SELECT COUNT(*) AS n FROM lessons WHERE code LIKE '6.%'") == 5
     from agrisense.services.catalog import seed_catalog
-    db.run("DELETE FROM lessons WHERE code = '2.3'")
+    db.run("DELETE FROM lessons WHERE code = '6.3'")
     seed_catalog(db)
-    assert db.val("SELECT equipment FROM lessons WHERE code = '2.3'") == "ai"
+    assert db.val("SELECT equipment FROM lessons WHERE code = '6.3'") == "ai"
 
 
 def test_students_cannot_open_training(client, db):

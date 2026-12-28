@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Sensor check · AI Lab{% endblock %}
 {% from "ai/_ai.html" import ai_head with context %}
 {% block body %}
-{{ ai_head(cls, team, trays, tray, is_student, 'sensor', 'Is the sensor lying?', '2.3', q) }}
+{{ ai_head(cls, team, trays, tray, is_student, 'sensor', 'Is the sensor lying?', '6.3', q) }}
 <form method="get" class="filters">{% for k, v in q.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
   <label for="mt">Sensor</label><select id="mt" name="metric">{% for m, lab in [('moisture','Moisture'),('temp','Soil temperature'),('ec','EC (salts)'),('ph','pH')] %}<option value="{{ m }}" {{ 'selected' if m == metric }}>{{ lab }}</option>{% endfor %}</select>
   <label for="hr">Last</label><select id="hr" name="hours">{% for h in (24, 48, 168) %}<option value="{{ h }}" {{ 'selected' if h == hours }}>{{ h }} h</option>{% endfor %}</select>

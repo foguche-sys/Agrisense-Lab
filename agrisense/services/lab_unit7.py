@@ -1,4 +1,4 @@
-"""Unit 7: The Internet of Things on the farm (Dec 2026). Six labs that use the kit as a complete IoT system: devices,
+"""Unit 5 (file named after the old Unit 7): The Internet of Things on the farm (Dec 2026). Six labs that use the kit as a complete IoT system: devices,
 networks (I2C, RS485, Wi-Fi, LoRa), the cloud (website feeds and the team API), apps (dashboards, rules, alerts) and security.
 
 The team API (routes/api.py): GET /api/v1/feeds, GET/POST /api/v1/feeds/<feed>/data, GET /api/v1/feeds/<feed>/data/last,
@@ -16,7 +16,7 @@ SECRETS = '''// secrets.h  (a second tab in your sketch: the arrow menu > New Ta
 '''
 
 CODE = {}
-CODE["7.3"] = r'''// Lesson 7.3 Send your own data to the cloud: the UNO R4 works out VPD from the AIR pod and posts it
+CODE["5.3"] = r'''// Lesson 5.3 Send your own data to the cloud: the UNO R4 works out VPD from the AIR pod and posts it
 // to your team's "vpd" feed every 60 s over Wi-Fi. Needs: secrets.h (WIFI_SSID, WIFI_PASS, TEAM_KEY),
 // the ArduinoHttpClient library (Library Manager) and a feed called "vpd" (Field Studio > Feeds > New feed).
 #include <WiFiS3.h>
@@ -82,7 +82,7 @@ void loop() {
   delay(EVERY_MS);
 }
 '''
-CODE["7.4"] = r'''// Lesson 7.4 Control from the cloud: the UNO reads a set point from your "refill-point" feed on the website,
+CODE["5.4"] = r'''// Lesson 5.4 Control from the cloud: the UNO reads a set point from your "refill-point" feed on the website,
 // so anyone on the team can change it from a browser. It shows DRY or OK and the LED bar, and checks every 30 s.
 #include <WiFiS3.h>
 #include <ArduinoHttpClient.h>
@@ -141,7 +141,7 @@ void loop() {
   delay(30000);
 }
 '''
-CODE["7.5"] = r'''// Lesson 7.5 How far does Wi-Fi reach? Print the Wi-Fi signal strength (RSSI) every second while you walk.
+CODE["5.5"] = r'''// Lesson 5.5 How far does Wi-Fi reach? Print the Wi-Fi signal strength (RSSI) every second while you walk.
 // Needs only secrets.h with WIFI_SSID and WIFI_PASS (TEAM_KEY can stay as it is).
 #include <WiFiS3.h>
 #include "secrets.h"
@@ -165,7 +165,7 @@ void loop() {
 
 
 def _wifi_upload(key, see):
-    return {"title": "Upload the code", "why": "The same five upload steps as Unit 6, plus a secrets tab for Wi-Fi and the key.",
+    return {"title": "Upload the code", "why": "The same five upload steps as Unit 4, plus a secrets tab for Wi-Fi and the key.",
             "do": UPLOAD[:3] + ["Make a second tab called secrets.h (arrow menu at the right of the tabs > New Tab) and paste the secrets template below into it. "
                                "Fill in the Wi-Fi name, password and your team key (from your teacher or the API & keys tab)."] + UPLOAD[3:]
                   + ["IoT lessons also need the ArduinoHttpClient library once: Tools > Manage Libraries, search ArduinoHttpClient, Install."],
@@ -178,7 +178,7 @@ def _wifi_upload(key, see):
 
 
 LABS = {
-    "7.1": {
+    "5.1": {
         "hook": "A connected farm has dozens of devices sending data to the cloud and getting commands back. Your kit is one. "
                 "Today you take it apart, on paper, into the four layers of the Internet of Things.",
         "goal": "Identify every device, network, cloud service and app in the kit, and trace how one reading becomes one action.",
@@ -223,7 +223,7 @@ LABS = {
                   "Cloud": "Computers on the internet that store and process data.", "Gateway": "A device that passes data between two kinds of network."},
         "ffa": ["CDE practice: ATMS emerging technology (connected systems).", "Career Ready Practices: CRP.11, CRP.04."],
     },
-    "7.2": {
+    "5.2": {
         "hook": "Behind every dashboard is an API: a door that programs use to read and write data. Get your team's key and talk to the cloud directly.",
         "goal": "Make a custom feed, add data to it, make a team key and read your feeds through the API in a browser.",
         "need": ["The website: Field Studio > Feeds and API & keys", "A browser tab", "Your teacher (to make or share the team key)"],
@@ -263,19 +263,19 @@ LABS = {
                   "Header": "Extra information sent with a web request, such as a key.", "GET / POST": "Read data / send data."},
         "ffa": ["CDE practice: ATMS emerging technology (data systems).", "Career Ready Practices: CRP.11, CRP.09 (integrity with data)."],
     },
-    "7.3": {
+    "5.3": {
         "hook": "Your UNO can calculate something the Trainer does not: VPD. Make it an IoT device that sends that value to the cloud every minute, where your dashboard and rules can use it.",
         "goal": "Connect the UNO R4 to Wi-Fi, post a calculated value to your own feed with the team key, and chart it on a dashboard.",
         "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer with the AIR pod", "The team key and the school Wi-Fi name and password (from your teacher)",
                  "A custom feed named vpd (Field Studio > Feeds > New feed, unit kPa)"],
         "safety": ["Keep secrets.h private. Before you share code or a screenshot, remove the Wi-Fi password and key."],
         "intro": ["The UNO R4 WiFi has Wi-Fi built in. WiFiS3 connects it to the network; ArduinoHttpClient sends HTTPS requests; WiFiSSLClient keeps the data encrypted.",
-                  "The program does sense (AIR pod), compute (VPD function from 6.5) and send (POST to /api/v1/feeds/vpd/data). Secrets live in a separate secrets.h tab so the main code can be shared safely."],
+                  "The program does sense (AIR pod), compute (VPD function from 4.6) and send (POST to /api/v1/feeds/vpd/data). Secrets live in a separate secrets.h tab so the main code can be shared safely."],
         "parts": [],
         "steps": [
             {"title": "Make the vpd feed", "why": "The cloud needs somewhere to store your value.", "do": ["Field Studio > Feeds > New feed. Name vpd, unit kPa."],
              "see": "A feed called vpd.", "fix": [], "check": "Feed made."},
-            _wifi_upload("7.3", "Wi-Fi OK, signal … dBm, then once a minute: Sent 1.12 -> HTTP 200 {\"ok\":true,…}."),
+            _wifi_upload("5.3", "Wi-Fi OK, signal … dBm, then once a minute: Sent 1.12 -> HTTP 200 {\"ok\":true,…}."),
             {"title": "Chart it", "why": "The cloud makes your data useful to everyone on the team.",
              "do": ["Add a Line chart widget for the vpd feed to your dashboard.", "Breathe on the AIR pod and watch the next point drop."],
              "see": "A line that grows by one point a minute and dips after you breathe on the pod.", "fix": [], "check": "Chart on the dashboard."},
@@ -292,10 +292,10 @@ LABS = {
                   "Endpoint": "One API address, such as /api/v1/feeds/vpd/data."},
         "ffa": ["Research SAE: cloud-logged climate data for a school greenhouse.", "CDE practice: ATMS emerging technology.", "Career Ready Practices: CRP.11, CRP.09."],
     },
-    "7.4": {
+    "5.4": {
         "hook": "A grower in town changes the watering set point on a phone and the controller in the field follows. That is cloud-to-device control. Build it.",
         "goal": "Make the UNO read a set point from a cloud feed, use it in its decision, and change it from the website while the program runs.",
-        "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer with probe in soil", "secrets.h from 7.3", "A custom feed named refill point (unit %)"],
+        "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer with probe in soil", "secrets.h from 5.3", "A custom feed named refill point (unit %)"],
         "safety": ["The program only displays DRY or OK and the LED bar; it does not run the pump. Any watering still goes through askForWater and the Trainer's checks."],
         "intro": ["So far data went up. Now it comes down: the UNO GETs /api/v1/feeds/refill-point/data/last every 30 seconds and uses the value as its set point. "
                   "If the cloud cannot be reached it keeps the last good value, a key idea in IoT called fail-safe behaviour."],
@@ -304,7 +304,7 @@ LABS = {
             {"title": "Make the set-point feed", "why": "A feed can hold a setting as well as a reading.",
              "do": ["Field Studio > Feeds > New feed. Name refill point, unit %. Open it and add your tray's refill point (for example 20.5)."],
              "see": "The feed shows 20.5.", "fix": [], "check": "Feed made with one value."},
-            _wifi_upload("7.4", "Moisture … %  refill point (from the cloud) 20.5  OK (or DRY), every 30 s."),
+            _wifi_upload("5.4", "Moisture … %  refill point (from the cloud) 20.5  OK (or DRY), every 30 s."),
             {"title": "Change it from the cloud", "why": "This proves cloud-to-device control works.",
              "do": ["On the refill point feed, Add a value above today's moisture (for example 40).", "Within 30 seconds the Serial Monitor should say DRY.",
                     "Add your real refill point back."],
@@ -323,7 +323,7 @@ LABS = {
         "words": {"Set point": "The target value a controller compares with.", "Fail-safe": "Staying safe when something fails.", "Polling": "Asking again and again at set times."},
         "ffa": ["CDE practice: ATMS (remote control systems).", "Career Ready Practices: CRP.08, CRP.11."],
     },
-    "7.5": {
+    "5.5": {
         "hook": "Wi-Fi works in the classroom, but a field can be a mile from the barn. Measure how far Wi-Fi reaches, then see why farms use LoRa radio.",
         "goal": "Measure Wi-Fi signal strength with distance, find where it drops, and compare Wi-Fi with LoRa for farm sensors.",
         "need": ["UNO R4 WiFi on a laptop (battery) with USB", "secrets.h with Wi-Fi name and password", "A tape measure or counted steps",
@@ -338,7 +338,7 @@ LABS = {
             ("LoRa radio", "Field nodes, pump node, gateway", "Slow, small messages, long range (kilometres)", "Node to gateway; needs its antenna fitted before power"),
         ],
         "steps": [
-            _wifi_upload("7.5", "seconds,rssi_dBm and a new line every second, such as 12,-48."),
+            _wifi_upload("5.5", "seconds,rssi_dBm and a new line every second, such as 12,-48."),
             {"title": "Walk test", "why": "Measuring beats guessing.",
              "do": ["Start next to the router (or the classroom's access point). Every 5 m, stop for 5 seconds and write the distance and RSSI.",
                     "Note walls and doors you pass. Stop when it goes below -85 or the board LED stays on."],
@@ -360,10 +360,10 @@ LABS = {
         "words": {"dBm": "A unit of signal power; -50 is stronger than -80.", "LoRa": "Long-range, low-power radio for small messages.", "Range": "How far a signal reaches."},
         "ffa": ["CDE practice: ATMS emerging technology (communications).", "Research SAE: map Wi-Fi coverage of the school farm.", "Career Ready Practices: CRP.07, CRP.11."],
     },
-    "7.6": {
+    "5.6": {
         "hook": "In 2021 a ransomware attack shut down a major meat company for days. Farms are connected now too. How do you keep an IoT farm safe?",
         "goal": "Explain how the kit protects devices and data, practise managing keys safely, and write an IoT security checklist for a farm.",
-        "need": ["The website (API & keys)", "Your UNO program from 7.3 or 7.4", "The checklist sheet"],
+        "need": ["The website (API & keys)", "Your UNO program from 5.3 or 5.4", "The checklist sheet"],
         "safety": [],
         "intro": ["IoT security rests on a few habits: every device and team has its own key; keys are kept secret (secrets.h, never in chat or shared code); "
                   "keys can be revoked and replaced; data travels encrypted (HTTPS); devices only get the permissions they need (student code can ASK for water, not switch the pump); "
@@ -381,7 +381,7 @@ LABS = {
              "do": ["List five ways the kit could be misused (for example a leaked key, a weak Wi-Fi password, someone changing a set point)."],
              "see": "Five risks.", "fix": [], "check": "Risks listed."},
             {"title": "Revoke and replace a key", "why": "Fast key replacement is the first response to a leak.",
-             "do": ["With your teacher, revoke the team key on API & keys. Run your 7.3 program: note the HTTP code.",
+             "do": ["With your teacher, revoke the team key on API & keys. Run your 5.3 program: note the HTTP code.",
                     "Make a new key, put it in secrets.h, upload, and check HTTP 200 again."],
              "see": "HTTP 401 after revoking, 200 after the new key.", "fix": [], "check": "Both codes written."},
             {"title": "Match risks to protections", "why": "Each protection answers a risk.",
@@ -402,7 +402,7 @@ LABS = {
 }
 
 GUIDES = {
-    "7.1": {"big_idea": "The kit is a complete IoT system: things, networks, cloud and apps, each with a job.",
+    "5.1": {"big_idea": "The kit is a complete IoT system: things, networks, cloud and apps, each with a job.",
             "before": ["Make sure the Trainer and Build Deck show Online on School > Devices.", "Print the four-layer sheet."],
             "plan": [(10, "Find the things."), (10, "Name the networks."), (10, "Explore the cloud."), (15, "Draw the four layers.")],
             "expect": ["Trainer and deck RSSI usually -45 to -70 dBm in a classroom."],
@@ -412,7 +412,7 @@ GUIDES = {
             "trouble": [("Devices show Offline", "Check power and Wi-Fi; see the Build Deck guide.")],
             "assess": ["Every part in the right layer.", "Network chains correct."], "support": "Give the four bands pre-drawn with icons.",
             "stretch": "Offline behaviour challenge.", "backup": "No devices online: use the class sample data and the parts table."},
-    "7.2": {"big_idea": "APIs let programs read and write cloud data with a key; JSON is the language they speak.",
+    "5.2": {"big_idea": "APIs let programs read and write cloud data with a key; JSON is the language they speak.",
             "before": ["Decide who may make the team key (you, or one trusted student).", "Plan where students store the key (for example the teacher's shared secure doc, not chat)."],
             "plan": [(10, "Custom feed."), (10, "Team key."), (10, "Read the JSON format."), (15, "Browser API call.")],
             "expect": ["Browser shows JSON with ok, feed, value, created_at."],
@@ -422,7 +422,7 @@ GUIDES = {
             "trouble": [("401", "Key missing, wrong or expired; make a new one."), ("404", "Feed name wrong; copy from the Feeds list.")],
             "assess": ["Custom feed with values.", "Correct JSON read."], "support": "Write the URL pattern on the board.", "stretch": "Count feeds.",
             "backup": "No key allowed: show the API page examples on the projector."},
-    "7.3": {"big_idea": "A student device can become a cloud IoT sensor: sense, compute, send securely with a key.",
+    "5.3": {"big_idea": "A student device can become a cloud IoT sensor: sense, compute, send securely with a key.",
             "before": ["Install ArduinoHttpClient on every computer.", "Give each team its key and the 2.4 GHz Wi-Fi details privately.", "Check the website is awake."],
             "plan": [(10, "Make the vpd feed."), (20, "secrets.h and upload."), (10, "Chart it."), (5, "Alert rule.")],
             "expect": ["HTTP 200 once a minute; occasional -1 if the server was asleep."],
@@ -431,8 +431,8 @@ GUIDES = {
             "trouble": [("Joining Wi-Fi forever", "Wrong password or 5 GHz-only network."), ("HTTP 401", "New key needed.")],
             "assess": ["Values arriving and charted.", "Secrets kept out of shared code."], "support": "Give a filled secrets.h template (without the real values).",
             "stretch": "Dew point feed.", "backup": "No Wi-Fi access for devices: demonstrate with your own device and share the chart."},
-    "7.4": {"big_idea": "Cloud-to-device control lets people change settings remotely; good devices keep working when the cloud fails.",
-            "before": ["Students have 7.3 working (Wi-Fi, key, library)."],
+    "5.4": {"big_idea": "Cloud-to-device control lets people change settings remotely; good devices keep working when the cloud fails.",
+            "before": ["Students have 5.3 working (Wi-Fi, key, library)."],
             "plan": [(5, "Make the set-point feed."), (15, "Upload."), (15, "Change it from the cloud."), (10, "Fail-safe test.")],
             "expect": ["Change shows within 30 s."],
             "answers": ["It saves battery, data and server load; set points change rarely.", "It keeps the last good set point when the cloud fails, as shown after revoking the key.",
@@ -440,7 +440,7 @@ GUIDES = {
             "trouble": [("Value never read", "Feed short name must be refill-point; check spelling.")],
             "assess": ["Remote change demonstrated.", "Fail-safe explained."], "support": "Pair with a team that finished 7.3.", "stretch": "Beep on/off feed.",
             "backup": "Demonstrate from the teacher's device."},
-    "7.5": {"big_idea": "Network choice depends on range and data: Wi-Fi for short and fast, LoRa for long and small.",
+    "5.5": {"big_idea": "Network choice depends on range and data: Wi-Fi for short and fast, LoRa for long and small.",
             "before": ["Plan a safe walking route.", "Charge laptops."],
             "plan": [(10, "Upload."), (20, "Walk test."), (10, "Graph."), (5, "Wi-Fi or LoRa decision.")],
             "expect": ["Signal passes -75 dBm somewhere around 15 to 40 m indoors, depending on walls."],
@@ -449,7 +449,7 @@ GUIDES = {
             "trouble": [("Signal drops at once", "The board joined a far access point; start next to the one it uses.")],
             "assess": ["8+ points graphed.", "Decision uses the measured distance."], "support": "Assign roles: walker, reader, recorder.", "stretch": "Height test.",
             "backup": "Use the Trainer's RSSI on the Devices page at different router distances."},
-    "7.6": {"big_idea": "IoT security is a set of habits and design choices: secret keys, revocation, encryption, least privilege and on-device safety.",
+    "5.6": {"big_idea": "IoT security is a set of habits and design choices: secret keys, revocation, encryption, least privilege and on-device safety.",
             "before": ["Be ready to revoke and remake a team key during class."],
             "plan": [(10, "Spot the risks."), (10, "Revoke and replace."), (10, "Match risks to protections."), (15, "Write the checklist.")],
             "expect": ["HTTP 401 after revoke, 200 after a new key."],

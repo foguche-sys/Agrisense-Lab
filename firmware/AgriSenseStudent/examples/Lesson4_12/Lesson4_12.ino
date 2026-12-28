@@ -1,4 +1,4 @@
-// Lesson 6.11 Add a new sensor yourself: a capacitive soil moisture sensor (v1.2) on the UNO's A0 pin.
+// Lesson 4.12 Add a new sensor yourself: a capacitive soil moisture sensor (v1.2) on the UNO's A0 pin.
 // You wire it, read it, calibrate it in air and water, and check it against the Trainer's 7-in-1 probe.
 // Wiring (UNO headers): sensor GND -> GND, VCC -> 5V, AOUT -> A0. Keep the Qwiic cable in STUDENT QWIIC.
 #include <AgriSenseStudent.h>

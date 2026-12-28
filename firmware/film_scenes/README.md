@@ -25,4 +25,4 @@ Before filming
 
 Scenes that need no code: dashboard fan toggle (V17), rules (V19, V20), approve (V4, V27), AI Lab (V21–V24),
 pump node countdown and BLOCKED (V5, V16: fit the 30 psi pressure sensor first, `SENSOR_FULL_KPA = 206.8`).
-Wi-Fi range walk (V25): the `Lesson7_5` example.
+Wi-Fi range walk (V25): the `Lesson5_5` example.

@@ -10,7 +10,7 @@ Numbers match the bench soils in services/simulate.py and the safety limits in t
 """
 
 D = {
-    "1.1": {
+    "2.1": {
         "intro": ["Soil is made of sand, silt and clay grains, plus organic matter, air and water. Sand grains are big with big gaps, so water drains fast. "
                   "Clay grains are tiny with many tiny gaps that hold water tightly. Loam is a mix, which is why most farmers like it.",
                   "The bench has five trays: A sandy, B loam, C clay, D fertilized loam and E salty loam. A sensor measures moisture as the % of the soil's volume that is water."],
@@ -27,7 +27,7 @@ D = {
                 "Career Ready Practices: CRP.02, CRP.07."],
         "exit": "Which soil held the most water, what was its moisture %, and why?",
     },
-    "1.2": {
+    "2.2": {
         "intro": ["The 7-in-1 probe measures moisture, soil temperature, EC (salts), pH, and estimates of nitrogen (N), phosphorus (P) and potassium (K). "
                   "It answers the Trainer over RS485 in less than a second.",
                   "Each number answers a farm question: moisture (water now?), temperature (plant now?), EC (too salty or enough fertilizer?), pH (can roots take up nutrients?). "
@@ -44,7 +44,7 @@ D = {
                 "Career Ready Practices: CRP.02, CRP.04 (communicate clearly)."],
         "exit": "Explain EC and pH to a farmer in one sentence each.",
     },
-    "1.3": {
+    "1.5": {
         "intro": ["An irrigation line needs three protections: water in the tank (the float), water actually flowing (pressure rises within 2 seconds) and no blockage "
                   "(pressure not above 150 kPa). The Trainer checks all three every time the pump runs and stops it after 30 seconds, then rests it 60 seconds.",
                   "The pump is switched by relay 1 to load jacks L1. The pressure sensor reads the line at the tee; the float switch sits in the tank."],
@@ -63,7 +63,7 @@ D = {
                 "Career Ready Practices: CRP.02, CRP.08."],
         "exit": "Name the three things the Trainer checks before and while the pump runs.",
     },
-    "1.4": {
+    "2.3": {
         "intro": ["To water the right amount you need to know how much one second of pumping adds. The website records each run's moisture before and after "
                   "(the 'Actual' in the decision log) so you can work out a rate in % per second.",
                   "Water takes time to soak down to the probe, so the after reading is taken about 10 minutes later."],
@@ -81,7 +81,7 @@ D = {
                 "Career Ready Practices: CRP.02 (math), CRP.07."],
         "exit": "Your rate is 0.1 % per second. How many seconds do you need to raise moisture by 3 %?",
     },
-    "1.5": {
+    "2.4": {
         "intro": ["EC (electrical conductivity) rises when salts are dissolved in soil water. Fertilizer is a salt, so a fertilized soil reads higher than plain loam. "
                   "Too much salt pulls water out of roots, so plants wilt even in wet soil.",
                   "Fertilizer bags show three numbers: % nitrogen (N), % phosphate (P2O5) and % potash (K2O). A 100 lb bag of 15-15-15 holds 15 lb of N."],
@@ -99,7 +99,7 @@ D = {
                 "Career Ready Practices: CRP.02, CRP.08."],
         "exit": "How many kg of 15-15-15 supply 9 kg of nitrogen?",
     },
-    "1.6": {
+    "1.8": {
         "intro": ["The Build Deck is a stand-alone sensor node, like a soil station in a field. Its XIAO controller reads its own probe through an RS485 module, "
                   "reads the pods on the rail, shows the numbers on its screen and sends a reading to the website every minute (press SEND to send now).",
                   "Data path: probe → RS485 module → XIAO → Wi-Fi → website → tray E on Our tray and dashboards."],
@@ -121,7 +121,7 @@ D = {
                 "Career Ready Practices: CRP.06 (creativity and innovation), CRP.11."],
         "exit": "List the parts a reading passes through from the deck's probe to the website.",
     },
-    "1.7": {
+    "2.7": {
         "intro": ["Soil loses water to evaporation and drainage. The drying rate in % per hour is the slope of the moisture line. "
                   "Sandy soil has big pores and dries quickly; clay holds water tightly and dries slowly."],
         "steps": [{"why": "A prediction makes the result meaningful.", "see": "A prediction with a reason based on texture.", "fix": []},
@@ -133,7 +133,7 @@ D = {
         "ffa": ["CDE practice: Agronomy.", "Research SAE: a 2-week drying study with different mulches.", "Career Ready Practices: CRP.07, CRP.08."],
         "exit": "Which tray dried faster, by how many % per hour, and why?",
     },
-    "1.8": {
+    "1.6": {
         "intro": ["A dashboard is the operator's screen: it shows readings (gauges, charts) and gives controls (toggles, sliders). "
                   "Each widget is linked to one feed, such as your team's moisture or fan."],
         "steps": [{"why": "Each team has its own dashboards.", "see": "Your new dashboard opens empty.", "fix": ["No New button: you are on another team's page; pick your team at the top."]},
@@ -145,7 +145,7 @@ D = {
         "ffa": ["CDE practice: ATMS emerging technology (data and displays).", "Career Ready Practices: CRP.11, CRP.04."],
         "exit": "Which widget would a grower look at first each morning, and why?",
     },
-    "1.9": {
+    "2.8": {
         "intro": ["A rule (an Action) is if-then logic: IF moisture < refill point THEN pump ON for 20 s. The teacher approves any rule that can run the pump, "
                   "and the Trainer's safety limits still apply (30 s maximum, 60 s rest, tank OK)."],
         "steps": [{"why": "The refill point depends on your soil and crop.", "see": "A number from Our tray's advisor, such as 20.5 % for bare salty loam.", "fix": []},
@@ -166,7 +166,7 @@ D = {
                 "Research SAE idea: compare water used by a rule versus a fixed schedule over two weeks.", "Career Ready Practices: CRP.08, CRP.11."],
         "exit": "Write your rule in words and say one way you tuned it.",
     },
-    "1.10": {
+    "4.8": {
         "intro": ["The student Arduino UNO R4 WiFi plugs into STUDENT QWIIC on the Controller panel. The AgriSenseStudent library lets it read the Trainer's soil numbers "
                   "and ASK for a pump run (up to 20 s). The Trainer decides and answers OK or REFUSED with a reason, so student code can never run the pump unsafely."],
         "steps": [{"why": "The editor must see the board before it can upload.", "see": "The board name and port show in the editor.",
@@ -182,7 +182,7 @@ D = {
                 "Career Ready Practices: CRP.06, CRP.11."],
         "exit": "Why can't your code switch the pump on by itself?",
     },
-    "1.11": {
+    "2.9": {
         "intro": ["A recommendation turns data into a decision a farmer can follow: how often to water, how much and why. Good recommendations use numbers, "
                   "show one clear chart and include a warning when something could go wrong."],
         "steps": [{"why": "A week of data shows patterns a single day hides.", "see": "One spreadsheet with a column for each tray.",
@@ -194,7 +194,7 @@ D = {
                 "Career Ready Practices: CRP.04, CRP.12."],
         "exit": "Write your recommendation for sandy soil in one sentence with two numbers.",
     },
-    "2.1": {"intro": ["A straight line fitted to falling moisture gives a slope (how fast it dries) and R² (how well the line fits: 1 is perfect). "
+    "6.1": {"intro": ["A straight line fitted to falling moisture gives a slope (how fast it dries) and R² (how well the line fits: 1 is perfect). "
                       "Following the line forward to the refill point predicts when to water. Checking the prediction later tells you how much to trust it."],
             "steps": [{"why": "Your own guess is the baseline the model must beat.", "see": "A number of hours and a reason.", "fix": []},
                       {"why": "Slope and R² tell you how fast and how reliable.", "see": "A negative slope (drying) and R² above about 0.8 for a steady tray.",
@@ -204,7 +204,7 @@ D = {
                       {"why": "Explaining errors is how models get better.", "see": "A reason with evidence, such as a hotter day.", "fix": []}],
             "ffa": ["CDE practice: ATMS emerging technology (data and AI).", "Research SAE: compare model predictions over a month.", "Career Ready Practices: CRP.07, CRP.11."],
             "exit": "What do the slope and R² tell a farmer?"},
-    "2.2": {"intro": ["An image model learns from labelled examples: healthy, yellowing and pest-damaged leaves. It is tested on photos it has never seen. "
+    "6.2": {"intro": ["An image model learns from labelled examples: healthy, yellowing and pest-damaged leaves. It is tested on photos it has never seen. "
                       "Accuracy is the share it gets right; a confusion table shows which kinds it mixes up."],
             "steps": [{"why": "Variety in photos makes a model that works in real light.", "see": "Three folders of 30+ photos.", "fix": ["All photos look the same: change angle, light and background."]},
                       {"why": "Keeping photos aside is a fair test.", "see": "Training complete.", "fix": []},
@@ -214,7 +214,7 @@ D = {
             "ffa": ["CDE practice: Agronomy (crop health) and ATMS emerging technology.", "Research SAE: a leaf-health model for a crop on the school farm.",
                     "Career Ready Practices: CRP.07, CRP.11."],
             "exit": "Which leaf type did your model confuse most, and what would you add to fix it?"},
-    "2.3": {"intro": ["Sensors sometimes give bad readings: probe out of the soil, frozen values or sudden drops. Rules written in advance catch known faults; "
+    "6.3": {"intro": ["Sensors sometimes give bad readings: probe out of the soil, frozen values or sudden drops. Rules written in advance catch known faults; "
                       "a learned normal band catches anything unusual for that sensor. Each method misses things the other finds."],
             "steps": [{"why": "Moisture has the clearest faults.", "see": "A chart with a shaded normal band.", "fix": []},
                       {"why": "Each flag has a reason.", "see": "A list of flags with reasons.", "fix": []},
@@ -222,7 +222,7 @@ D = {
                       {"why": "Too many false alarms make farmers ignore alarms.", "see": "A choice with a reason.", "fix": []}],
             "ffa": ["CDE practice: ATMS (troubleshooting systems).", "Career Ready Practices: CRP.08, CRP.11."],
             "exit": "Give one bad-reading example and how you would catch it."},
-    "2.4": {"intro": ["k-means clustering groups trays (or field nodes) whose readings are alike into zones. A zone gets one management plan, "
+    "6.4": {"intro": ["k-means clustering groups trays (or field nodes) whose readings are alike into zones. A zone gets one management plan, "
                       "which is how precision farms split a field into management zones."],
             "steps": [{"why": "Knowing the features helps you judge the zones.", "see": "The most different tray named (often E, salty).", "fix": []},
                       {"why": "Two zones is the simplest split.", "see": "Each tray assigned to zone 1 or 2.", "fix": []},
@@ -230,7 +230,7 @@ D = {
                       {"why": "Zones only matter if they change what you do.", "see": "A plan per zone with seconds and how often.", "fix": []}],
             "ffa": ["CDE practice: Agronomy and ATMS (geospatial and data).", "Research SAE: zones on the school plot with the Field add-on.", "Career Ready Practices: CRP.07, CRP.08."],
             "exit": "Why might a farmer choose 3 zones instead of 2?"},
-    "2.5": {"intro": ["Who should decide: the model, the model with a person approving, or the farmer? Use your class's measured prediction errors as evidence, not opinions."],
+    "6.5": {"intro": ["Who should decide: the model, the model with a person approving, or the farmer? Use your class's measured prediction errors as evidence, not opinions."],
             "steps": [{"why": "Evidence first.", "see": "Three average errors.", "fix": []}, {"why": "A clear position makes a good debate.", "see": "A side and a reason.", "fix": []},
                       {"why": "Everyone practises speaking with evidence.", "see": "Each person spoke once.", "fix": []},
                       {"why": "Writing locks in the reasoning.", "see": "A submitted journal entry.", "fix": []}],
@@ -253,7 +253,7 @@ D = {
             "exit": "How many hours at your chosen setting reach a DLI of 14?"},
     "3.3": {"intro": ["One rule (ON above a temperature) makes the fan switch on and off rapidly near the set point. A dead band (ON above one value, OFF below a lower one) "
                       "stops that chatter, saving the fan and power. Greenhouses use the vent first and the fan when the vent is not enough.",
-                      "Writing the rules (you learned this in lesson 1.9): Field Studio > Rules > New rule. Rule 1: When feed air-temp is above your ON point, Then turn ON, Output fan, For 120 s, "
+                      "Writing the rules (you learned this in lesson 2.8): Field Studio > Rules > New rule. Rule 1: When feed air-temp is above your ON point, Then turn ON, Output fan, For 120 s, "
                       "Wait 60 s (the minimum). Rule 2: When feed air-temp is below your OFF point, Then turn OFF, Output fan. Save each and read the sentence the website writes back."],
             "steps": [{"why": "Set points come from your room.", "see": "Two numbers 1 °C apart.", "fix": []},
                       {"why": "A single rule shows the problem.", "see": "Several switches in 5 minutes.", "fix": ["Fan never starts: warm the pod longer, or lower the ON point."]},
@@ -280,7 +280,7 @@ D = {
                      "fix": [], "check": "Two graphs, with the start setting marked."}],
             "ffa": ["CDE practice: ATMS (power and machinery).", "Career Ready Practices: CRP.06, CRP.08."],
             "exit": "How long does 25 turns take at your chosen speed?"},
-    "3.6": {"intro": ["Pressure tells the health of an irrigation line: normal pressure means water flows; high means blocked; low means a leak or a dry pump. "
+    "1.7": {"intro": ["Pressure tells the health of an irrigation line: normal pressure means water flows; high means blocked; low means a leak or a dry pump. "
                       "Technicians record what they found and fixed on a service work order."],
             "steps": [{"why": "Normal is the reference.", "see": "A steady pressure, about 20 to 60 kPa.", "fix": []},
                       {"why": "A blockage raises pressure.", "see": "Pressure rises; BLOCKED stops the pump above 150 kPa.", "fix": []},
@@ -296,21 +296,21 @@ D = {
             "ffa": ["CDE practice: ATMS (troubleshooting, scored like the CDE practicums).", "Placement SAE link: irrigation service technician.",
                     "Career Ready Practices: CRP.08, CRP.02."],
             "exit": "Pressure is high and the pump stops. What is wrong and what do you check first?"},
-    "4.1": {"intro": ["Soil dries faster on hot, dry, bright days. VPD and total light explain much of the change. A scatter plot with a trend line shows how strong the link is."],
+    "7.1": {"intro": ["Soil dries faster on hot, dry, bright days. VPD and total light explain much of the change. A scatter plot with a trend line shows how strong the link is."],
             "steps": [{"why": "Four columns let you compare weather and soil.", "see": "One file, four columns.", "fix": []},
                       {"why": "Daily numbers smooth out the noise.", "see": "One row per day.", "fix": []},
                       {"why": "The stronger link is the better predictor.", "see": "One plot with points closer to the line.", "fix": []},
                       {"why": "A forecast turns into a decision.", "see": "A prediction and water today, tomorrow or wait.", "fix": []}],
             "ffa": ["CDE practice: Agronomy and Environmental and Natural Resources.", "Research SAE: weather-based irrigation scheduling.", "Career Ready Practices: CRP.07, CRP.08."],
             "exit": "Tomorrow is hotter and drier. Water sooner or later? Why?"},
-    "4.2": {"intro": ["A field trial compares plans fairly: same soil, same time, one change. Simulation runs it quickly; the real bench checks it."],
+    "7.2": {"intro": ["A field trial compares plans fairly: same soil, same time, one change. Simulation runs it quickly; the real bench checks it."],
             "steps": [{"why": "One plan per team makes a fair trial.", "see": "Every plan has a team.", "fix": []},
                       {"why": "A log is the evidence.", "see": "Runs and moisture readings logged.", "fix": []},
                       {"why": "Water used and stress time are the two scores.", "see": "Two numbers per plan.", "fix": []},
                       {"why": "Real data checks the model.", "see": "A sentence comparing real and simulated.", "fix": []}],
             "ffa": ["CDE practice: Agronomy.", "Research SAE: a real watering trial on the school plot.", "Career Ready Practices: CRP.07, CRP.12."],
             "exit": "Which plan won, and by how much water?"},
-    "4.3": {"intro": ["A map shows where readings differ. Grid sampling divides a field into equal cells and samples one point in each, so every part of the field is measured. "
+    "7.3": {"intro": ["A map shows where readings differ. Grid sampling divides a field into equal cells and samples one point in each, so every part of the field is measured. "
                       "Coloured points and zone lines turn the map into a plan."],
             "steps": [{"why": "Every reading needs a place.", "see": "A position for every sensor.", "fix": []},
                       {"why": "Labels make the map useful.", "see": "Every point labelled.", "fix": []},
@@ -323,7 +323,7 @@ D = {
                      "see": "Every cell has an ID and a reading.", "fix": [], "check": "A complete grid table."}],
             "ffa": ["CDE practice: Agronomy and ATMS (geospatial).", "Research SAE: grid map of the school plot with the Field add-on.", "Career Ready Practices: CRP.07, CRP.11."],
             "exit": "Why sample in a grid instead of one spot?"},
-    "4.4": {"intro": ["Variable-rate application gives each zone what it needs instead of one rate for the whole field. The savings are water, fertilizer, energy and money. "
+    "7.4": {"intro": ["Variable-rate application gives each zone what it needs instead of one rate for the whole field. The savings are water, fertilizer, energy and money. "
                       "A prescription is the plan that says the rate for each zone."],
             "steps": [{"why": "The uniform plan is the comparison.", "see": "Total seconds per week.", "fix": []},
                       {"why": "Each zone gets its own amount.", "see": "Seconds per zone and a total lower than uniform.", "fix": []},
@@ -352,9 +352,9 @@ def _ex(name):
 
 
 def apply(labs):
-    D["1.10"]["steps"][1]["code"] = _ex("ReadSoil")
-    D["1.10"]["steps"][2]["code"] = _ex("LedFace")
-    D["1.10"]["steps"][3]["code"] = _ex("AskForWater")
+    D["4.8"]["steps"][1]["code"] = _ex("ReadSoil")
+    D["4.8"]["steps"][2]["code"] = _ex("LedFace")
+    D["4.8"]["steps"][3]["code"] = _ex("AskForWater")
     """Merge the deeper instructions into LABS (called once from lab_content)."""
     for code, d in D.items():
         lab = labs.get(code)

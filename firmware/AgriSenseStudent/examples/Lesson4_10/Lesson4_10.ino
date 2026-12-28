@@ -1,4 +1,4 @@
-// Lesson 6.9 Measure the tank with sound: an HC-SR04 ultrasonic sensor on the UNO R4 reads the water level
+// Lesson 4.10 Measure the tank with sound: an HC-SR04 ultrasonic sensor on the UNO R4 reads the water level
 // without touching the water. The speed of sound is corrected with the air temperature from the Trainer's AIR pod.
 // Wiring (UNO headers): HC-SR04 Vcc -> 5V, Gnd -> GND, Trig -> D7, Echo -> D8. Keep the Qwiic cable in STUDENT QWIIC.
 #include <AgriSenseStudent.h>

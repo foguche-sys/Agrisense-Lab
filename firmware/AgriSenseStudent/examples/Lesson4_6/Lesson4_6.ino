@@ -1,4 +1,4 @@
-// Lesson 6.5 Functions: work out VPD (vapour pressure deficit) and judge the air for plants.
+// Lesson 4.6 Functions: work out VPD (vapour pressure deficit) and judge the air for plants.
 #include <AgriSenseStudent.h>
 #include <math.h>
 

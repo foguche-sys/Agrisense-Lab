@@ -17,7 +17,7 @@ readings vary with your soil, room and sensors: treat them as "about right", not
 
 GUIDES = {
     # ------------------------------------------------------------------ Lab 1: soil and water
-    "1.1": {
+    "2.1": {
         "big_idea": "Soils that look the same can hold very different amounts of water, so farmers measure instead of guessing.",
         "before": ["Set up the soil bench (trays A to E) at least one day before, watered and left to drain, so moisture has settled.",
                    "Put the Trainer probe in a tray and check Our tray shows a reading for every tray you will use.",
@@ -38,7 +38,7 @@ GUIDES = {
         "stretch": "Ask them to sort the soils by texture with the 'ribbon test' (how long a ribbon of moist soil holds between finger and thumb).",
         "backup": "No Trainer yet: use Simulated data on the class page. Our tray then shows realistic readings for each soil.",
     },
-    "1.2": {
+    "2.2": {
         "big_idea": "One probe gives four numbers, and each one answers a different farm question.",
         "before": ["Check the Trainer probe reads in tray A. Have paper towels at the bench.",
                    "Plan a rota so only one team moves the probe at a time, or move it yourself while teams record."],
@@ -58,7 +58,7 @@ GUIDES = {
         "stretch": "Ask why EC rises a little as soil dries out (the same salt in less water).",
         "backup": "Simulated data gives realistic EC and pH for each soil if the probe is unavailable.",
     },
-    "1.3": {
+    "1.5": {
         "big_idea": "Good irrigation systems check themselves: pressure and water level tell you the pump is really working.",
         "before": ["Fill the water station reservoir. Check the float switch moves freely.",
                    "Unlock controls for the class on the Teach page so the pump can be tested.",
@@ -67,7 +67,7 @@ GUIDES = {
                  (15, "Pressure test: 10 s pump run, watch pressure rise and fall on the dashboard."),
                  (15, "NO FLOW test with you present: lift the pump out of the water and run 5 s. It should stop by itself."),
                  (5, "Wrap-up: why do we need safety checks in two places?")],
-        "expect": ["Pressure rises within 1 to 2 s of the pump starting and falls back to near 0 when it stops. Note your class's normal value: it is your baseline for lesson 3.6.",
+        "expect": ["Pressure rises within 1 to 2 s of the pump starting and falls back to near 0 when it stops. Note your class's normal value: it is your baseline for lesson 1.7.",
                    "With the pump out of water, the Trainer stops it within about 2 s and shows NO FLOW."],
         "answers": ["It overheats and wears out quickly because water normally cools and lubricates it.",
                     "Pressure rises above the normal value: that is the BLOCKED alarm.",
@@ -80,7 +80,7 @@ GUIDES = {
         "stretch": "Ask what the float switch protects against that the pressure sensor cannot.",
         "backup": "If the pump is out of action, demonstrate once at the front with one Trainer, and teams record from the class screen.",
     },
-    "1.4": {
+    "2.3": {
         "big_idea": "Watering is measurable: each second of pumping adds a predictable amount of moisture, so you can plan instead of guess.",
         "before": ["Reservoir full; drip line over each team's tray; controls unlocked.",
                    "Approve requests promptly. Plan for a 10-minute soak after each run: use it for the calculation step."],
@@ -98,7 +98,7 @@ GUIDES = {
         "stretch": "Ask whether % per second would change if the soil were already wet. Why?",
         "backup": "In Simulated mode, pump runs add moisture at the same rate, so the lesson works without water.",
     },
-    "1.5": {
+    "2.4": {
         "big_idea": "Salt and too much fertilizer can't be seen but can be measured, and they decide which crops can grow.",
         "before": ["Check trays B, D and E read EC. Prepare or print a crop salt-tolerance table (search 'crop salt tolerance table extension').",
                    "Remind students to wash hands after the salty tray."],
@@ -115,7 +115,7 @@ GUIDES = {
         "stretch": "Convert EC to dS/m (÷ 1,000) and compare with published thresholds.",
         "backup": "Simulated data keeps the EC differences between B, D and E.",
     },
-    "1.6": {
+    "1.8": {
         "big_idea": "A sensor node is just power, a controller and sensors; checking each part in order is how engineers build things they can trust.",
         "before": ["Day 1: check the build deck, the AIR and LIGHT pods, the soil probe and the 12 V adapter are in the case.",
                    "One multimeter per team (school supply), set to DC volts, with 2 mm leads.",
@@ -138,7 +138,7 @@ GUIDES = {
         "stretch": "Measure the 5 V jack with the pods connected and disconnected. Does the voltage drop under load?",
         "backup": "If the deck is not ready, do the meter steps on the Trainer's front panel (posts 1 to 5 and the L2 fan jacks with the fan ON) and use the Trainer probe for the go-live step.",
     },
-    "1.7": {
+    "2.7": {
         "big_idea": "Sand dries fastest and clay slowest, so each soil needs its own watering schedule.",
         "before": ["Water trays A and C (and B with the Field add-on) to near field capacity, then leave the probes logging.",
                    "Tell other classes and cleaners not to water the bench for 48 hours.",
@@ -158,7 +158,7 @@ GUIDES = {
         "stretch": "Plot the natural log of moisture against time. Is it a straighter line?",
         "backup": "Turn on Simulated data with a high speed: 48 hours runs in under an hour.",
     },
-    "1.8": {
+    "1.6": {
         "big_idea": "A dashboard turns live data into decisions, and controls only work when a responsible adult allows them.",
         "before": ["Unlock controls for the class on the Teach page. Water in the water station.",
                    "Check the Trainer is online (green on the Teach page)."],
@@ -174,7 +174,7 @@ GUIDES = {
         "stretch": "Add a chart of two feeds together and explain what the pattern shows.",
         "backup": "Simulated data feeds the gauge and chart; the toggles still record the switch on the website.",
     },
-    "1.9": {
+    "2.8": {
         "big_idea": "Automation is a rule plus safety limits; people still choose the threshold and check it works.",
         "before": ["Teams need their tray's refill point (shown on Our tray).",
                    "Be ready to approve each team's pump rule once (Teach page → Approve rule).",
@@ -193,7 +193,7 @@ GUIDES = {
         "stretch": "Add the 'Cool the greenhouse' rule and explain how two rules could clash.",
         "backup": "Simulated mode at high speed makes the rule fire within one class period.",
     },
-    "1.10": {
+    "4.8": {
         "big_idea": "Code can ask for actions, but a safe system checks every request against fixed rules.",
         "before": ["Import AgriSenseStudent.zip once into each Arduino Cloud account (Lessons page → Student Arduino library).",
                    "Check the Chromebooks can reach Arduino Cloud and see the board over USB-C (install the Arduino Cloud Agent if asked).",
@@ -213,7 +213,7 @@ GUIDES = {
         "stretch": "The challenge: add the AIR pod reading so it asks for water only when warm and dry.",
         "backup": "No working board: show the ReadSoil and AskForWater code and the expected Serial Monitor output, and discuss the safety answers.",
     },
-    "1.11": {
+    "2.9": {
         "big_idea": "Good recommendations use data, show numbers and say how confident you are.",
         "before": ["Make sure a week of data exists for logged trays, or point teams to the class sample data.",
                    "Book projector time for the presentations."],
@@ -231,7 +231,7 @@ GUIDES = {
         "backup": "Class sample data covers all five soils for a full week.",
     },
     # ------------------------------------------------------------------ Lab 2: AI with your own data
-    "2.1": {
+    "6.1": {
         "big_idea": "A prediction is only useful if you check it; the error tells you how much to trust the model.",
         "before": ["Leave at least one tray unwatered for several hours so it shows a clear drying curve.",
                    "Plan when to come back for the check (when the tray reaches its refill point)."],
@@ -249,7 +249,7 @@ GUIDES = {
         "stretch": "The challenge: a spreadsheet trendline and comparison of slopes.",
         "backup": "Simulated data at high speed lets the check happen in the same lesson.",
     },
-    "2.2": {
+    "6.2": {
         "big_idea": "An AI model is only as good as its training photos, and it must be tested on photos it has never seen.",
         "before": ["Collect leaves the day before: healthy, yellowing and pest-damaged (school garden or a garden centre).",
                    "Check Teachable Machine opens in Chrome on student devices and the camera works."],
@@ -266,7 +266,7 @@ GUIDES = {
         "stretch": "Add a fourth class and explain the change in accuracy.",
         "backup": "No leaves: use photos of three kinds of objects (e.g. seed types) to learn the same method.",
     },
-    "2.3": {
+    "6.3": {
         "big_idea": "Data can lie: good systems check readings before acting on them.",
         "before": ["Make sure moisture has 48 hours of data. If you want a clear fault, pull a probe out briefly the day before (and push it back in)."],
         "plan": [(10, "Pick a sensor and read the band."), (15, "List flags and their reasons."), (10, "Rules versus learned band."), (10, "Decide and discuss.")],
@@ -280,7 +280,7 @@ GUIDES = {
         "stretch": "Compare EC and temperature flags and explain which sensor is most stable.",
         "backup": "Sample data includes a probe-pulled event.",
     },
-    "2.4": {
+    "6.4": {
         "big_idea": "Clustering finds groups in data so a farmer can manage zones instead of every plant separately.",
         "before": ["Check a week of data exists for the trays, or use the class sample data."],
         "plan": [(10, "Read the four features."), (10, "Run with 2 zones."), (10, "Try 3 zones."), (15, "Plan per zone and discuss.")],
@@ -294,9 +294,9 @@ GUIDES = {
         "stretch": "The challenge: compare outdoor node zones with the bench (Field add-on).",
         "backup": "Sample data works for the whole lesson.",
     },
-    "2.5": {
+    "6.5": {
         "big_idea": "Whether a machine should decide depends on evidence of how often it is wrong and what a mistake costs.",
-        "before": ["Make sure the class has saved predictions (lessons 1.4 and 2.1) so the AI Lab shows real errors.",
+        "before": ["Make sure the class has saved predictions (lessons 2.3 and 6.1) so the AI Lab shows real errors.",
                    "Arrange the room for a debate; prepare three side cards."],
         "plan": [(8, "Read the evidence."), (7, "Take a side."), (20, "Debate: two minutes per side, one minute to answer."), (10, "Write the position.")],
         "expect": ["The line is often closer than student guesses, but both make errors of hours.",
@@ -395,9 +395,9 @@ GUIDES = {
         "stretch": "The combined fan / vent / shade control plan.",
         "backup": "If the motor fails, use a class video or demonstrate with one Trainer at the front.",
     },
-    "3.6": {
+    "1.7": {
         "big_idea": "Pressure tells you the health of an irrigation line from far away: high means blocked, low means leaking.",
-        "before": ["Pump loop from lesson 1.3 with the drip line. A spare emitter or a fitting you can loosen (from the school's drip kit).",
+        "before": ["Pump loop from lesson 1.5 with the drip line. A spare emitter or a fitting you can loosen (from the school's drip kit).",
                    "Towel and tray to catch leak water. You approve every run."],
         "plan": [(10, "Normal pressure."), (10, "Blocked line with you present."), (10, "Leak test."), (15, "Troubleshooting chart and discussion.")],
         "expect": ["Blocked: pressure rises well above normal; the BLOCKED alarm comes on (the class rule uses 150 kPa).",
@@ -410,10 +410,10 @@ GUIDES = {
         "assess": ["Four rows with pressure numbers.", "Chart has at least three problems with a first check for each."],
         "support": "Give the chart columns already drawn.",
         "stretch": "Write the half-pressure alert rule from the challenge.",
-        "backup": "Use the class's normal and NO FLOW numbers from lesson 1.3 and discuss the leak case.",
+        "backup": "Use the class's normal and NO FLOW numbers from lesson 1.5 and discuss the leak case.",
     },
     # ------------------------------------------------------------------ Lab 4: precision farm decisions
-    "4.1": {
+    "7.1": {
         "big_idea": "Weather drives water use, so a forecast can tell you when to water before the soil is dry.",
         "before": ["A week of air temperature, humidity, light and moisture in Data, or the class sample data.",
                    "Print or project tomorrow's local forecast."],
@@ -430,7 +430,7 @@ GUIDES = {
         "stretch": "Check the prediction the next day and calculate the error.",
         "backup": "Class sample data has a full week of weather and moisture.",
     },
-    "4.2": {
+    "7.2": {
         "big_idea": "Simulation lets you test ideas fairly and safely before using real resources.",
         "before": ["On the Teach page set Data to Simulated and choose a speed (e.g. 60× so an hour of class is 2.5 days).",
                    "Assign plan A, B or C to each team. Turn simulation off before the real-bench check."],
@@ -447,7 +447,7 @@ GUIDES = {
         "stretch": "Plan D in the challenge.",
         "backup": "This lesson needs no hardware except the final check, which can be a class demonstration.",
     },
-    "4.3": {
+    "7.3": {
         "big_idea": "Maps show where conditions differ, which is the start of precision agriculture.",
         "before": ["Choose indoors (bench on the paper grid) or outdoors (school garden with phones).",
                    "If outdoors, check phone map apps show coordinates (long-press on a point), and set boundaries for where students may go."],
@@ -462,9 +462,9 @@ GUIDES = {
         "stretch": "Add a shade or wet-spot layer.",
         "backup": "Paper grid and the class sample map data work without phones or the Field add-on.",
     },
-    "4.4": {
+    "7.4": {
         "big_idea": "Variable-rate watering puts water only where it is needed, saving water and money.",
-        "before": ["Teams need their zones (4.3 or 2.4), drying rates (1.7) and % per second (1.4). Give the local water and electricity prices."],
+        "before": ["Teams need their zones (7.3 or 6.4), drying rates (2.7) and % per second (2.3). Give the local water and electricity prices."],
         "plan": [(15, "Day 1: uniform plan."), (30, "Day 1: variable-rate plan per zone."),
                  (20, "Day 2: savings in water and money."), (25, "Day 2: pitches.")],
         "expect": ["Variable rate often saves 20 to 40 % of the water when zones differ a lot (sandy versus clay).",

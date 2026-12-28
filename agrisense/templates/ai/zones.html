@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block title %}Zones · AI Lab{% endblock %}
 {% from "ai/_ai.html" import ai_head with context %}
 {% block body %}
-{{ ai_head(cls, team, trays, tray, is_student, 'zones', 'Which beds behave alike?', '2.4', q) }}
+{{ ai_head(cls, team, trays, tray, is_student, 'zones', 'Which beds behave alike?', '6.4', q) }}
 <form method="get" class="filters">{% for k, v in q.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
   <label for="kk">Zones</label><select id="kk" name="k"><option value="2" {{ 'selected' if k == 2 }}>2</option><option value="3" {{ 'selected' if k == 3 }}>3</option></select>
   <label for="hz">Using the last</label><select id="hz" name="hours">{% for h, lab in [(24,'day'),(168,'week'),(720,'month')] %}<option value="{{ h }}" {{ 'selected' if h == hours }}>{{ lab }}</option>{% endfor %}</select>

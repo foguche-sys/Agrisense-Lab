@@ -1,10 +1,10 @@
 # AgriSenseStudent (Arduino library)
 
 Lets the student's **Arduino UNO R4 WiFi** talk to the AgriSense Trainer through the **STUDENT** Qwiic socket.
-Used in lesson 1.10 "Code it yourself".
+Used in lesson 4.8 "Code it yourself".
 
 ## Install (teacher, once per school Arduino account)
-1. Download `AgriSenseStudent.zip` from the website (lesson 1.10, "Download the examples").
+1. Download `AgriSenseStudent.zip` from the website (lesson 4.8, "Download the examples").
 2. Arduino Cloud Editor: **Libraries** (left bar) → **Import** → choose the zip. In the desktop Arduino IDE: **Sketch → Include Library → Add .ZIP Library**.
 3. Open **Examples → AgriSenseStudent → ReadSoil**, choose the board **Arduino UNO R4 WiFi**, press **Upload**.
 4. Open the **Serial Monitor** at 115200. You should see `Moisture 23.4 %  Soil temp 19.2 C ...` every 2 seconds.

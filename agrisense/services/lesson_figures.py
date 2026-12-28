@@ -124,36 +124,36 @@ F = {
     "web_devices": (L + "web_devices_studio.jpg", "Field Studio Devices: which components your Trainer has (screenshot)"),
     "web_teach": (L + "web_teach.jpg", "The teacher's Live bench: every tray, pump requests and controls (screenshot)"),
     "web_data": (L + "web_data.jpg", "Data explorer: pick feeds and a time range, then download (screenshot)"),
-    "web_predict": (L + "web_ai_predict.jpg", "AI Lab 2.1: the drying line and its prediction (screenshot)"),
-    "web_leaf": (L + "web_ai_leaf.jpg", "AI Lab 2.2: record your leaf model's test results (screenshot)"),
-    "web_sensor": (L + "web_ai_sensor.jpg", "AI Lab 2.3: flagged readings and the learned normal band (screenshot)"),
-    "web_zones": (L + "web_ai_zones.jpg", "AI Lab 2.4: k-means zones from your trays (screenshot)"),
+    "web_predict": (L + "web_ai_predict.jpg", "AI Lab 6.1: the drying line and its prediction (screenshot)"),
+    "web_leaf": (L + "web_ai_leaf.jpg", "AI Lab 6.2: record your leaf model's test results (screenshot)"),
+    "web_sensor": (L + "web_ai_sensor.jpg", "AI Lab 6.3: flagged readings and the learned normal band (screenshot)"),
+    "web_zones": (L + "web_ai_zones.jpg", "AI Lab 6.4: k-means zones from your trays (screenshot)"),
 }
 
 BY_LESSON = {
     "0.1": ["case", "trainer", "bench", "labels_trainer", "labels_power_coding", "waterstation", "student_port", "labels_deck"],
     "0.2": ["meter", "labels_power_coding", "coding_pins"],
     "0.3": ["data_path", "trainer", "labels_trainer"],
-    "0.4": ["plug_probe", "plug_pressure", "plug_float", "pressure_tee", "labels_power_coding"],
-    "0.5": ["outputs_b", "outputs_a", "gx12_link", "tb6612", "meter"],
-    "0.6": ["waterstation_parts", "valve_classroom", "deck_rail", "student_port", "labels_deck"],
-    "0.7": ["socket_3d", "sockets_wiring", "coding_under", "coding_pins", "web_devices"],
-    "0.8": ["meter", "plug_pump", "coding_pins"],
-    "0.9": ["three", "setup_loop", "student_port"],
-    "1.1": ["bench", "texture"], "1.2": ["plug_probe", "bands", "ec"], "1.3": ["waterstation", "plug_pump", "plug_pressure", "plug_float", "pressure"],
-    "1.4": ["bands", "waterstation", "web_teach"], "1.5": ["ec", "bench"], "1.6": ["labels_deck", "deck_rail", "deck_rs485", "deck_xiao", "data_path", "xiao_boot"],
-    "1.7": ["drying", "texture", "web_data"], "1.8": ["web_dashboard", "web_feeds"], "1.9": ["web_rules", "loop", "bands"],
-    "1.10": ["student_port", "setup_loop", "three"], "1.11": ["web_data", "drying"],
-    "2.1": ["web_predict", "drying"], "2.2": ["web_leaf"], "2.3": ["web_sensor"], "2.4": ["web_zones", "zones"], "2.5": ["web_predict"],
+    "1.1": ["plug_probe", "plug_pressure", "plug_float", "pressure_tee", "labels_power_coding"],
+    "1.2": ["outputs_b", "outputs_a", "gx12_link", "tb6612", "meter"],
+    "0.4": ["waterstation_parts", "valve_classroom", "deck_rail", "student_port", "labels_deck"],
+    "1.4": ["socket_3d", "sockets_wiring", "coding_under", "coding_pins", "web_devices"],
+    "1.3": ["meter", "plug_pump", "coding_pins"],
+    "4.1": ["three", "setup_loop", "student_port"],
+    "2.1": ["bench", "texture"], "2.2": ["plug_probe", "bands", "ec"], "1.5": ["waterstation", "plug_pump", "plug_pressure", "plug_float", "pressure"],
+    "2.3": ["bands", "waterstation", "web_teach"], "2.4": ["ec", "bench"], "1.8": ["labels_deck", "deck_rail", "deck_rs485", "deck_xiao", "data_path", "xiao_boot"],
+    "2.7": ["drying", "texture", "web_data"], "1.6": ["web_dashboard", "web_feeds"], "2.8": ["web_rules", "loop", "bands"],
+    "4.8": ["student_port", "setup_loop", "three"], "2.9": ["web_data", "drying"],
+    "6.1": ["web_predict", "drying"], "6.2": ["web_leaf"], "6.3": ["web_sensor"], "6.4": ["web_zones", "zones"], "6.5": ["web_predict"],
     "3.1": ["vpd", "trainer"], "3.2": ["trainer", "outputs_b"], "3.3": ["dead_band", "web_rules", "outputs_a"], "3.4": ["outputs_a", "web_dashboard"],
-    "3.5": ["tb6612", "outputs_a"], "3.6": ["pressure", "pressure_tee", "waterstation_parts"], "3.7": ["loop", "web_rules", "dead_band"],
-    "4.1": ["web_data", "vpd"], "4.2": ["web_teach", "bands"], "4.3": ["zones", "web_zones"], "4.4": ["zones", "roi"],
-    "5.1": ["careers", "field_kit"], "5.2": ["zones", "roi"], "5.3": ["ec", "bands"], "5.4": ["calibration", "plug_probe"], "5.5": ["roi"],
-    "5.6": ["ec"], "5.7": ["zones"], "5.8": ["zones", "field_kit"],
-    "6.1": ["setup_loop", "student_port"], "6.2": ["student_port", "data_path"], "6.3": ["bands", "outputs_a"], "6.4": ["drying"], "6.5": ["vpd"],
-    "6.6": ["web_data"], "6.7": ["states", "waterstation"], "6.8": ["student_port", "outputs_a"], "6.9": ["student_port", "waterstation"], "6.10": ["student_port", "how_i2c"], "6.11": ["student_port", "plug_probe"],
-    "7.1": ["iot_layers", "field_kit", "render_outdoor", "antenna_boxes"], "7.2": ["api", "web_feeds"], "7.3": ["api", "vpd", "web_dashboard"],
-    "7.4": ["api", "loop"], "7.5": ["rssi", "antennas", "field_kit"], "7.6": ["iot_layers", "api"],
+    "3.5": ["tb6612", "outputs_a"], "1.7": ["pressure", "pressure_tee", "waterstation_parts"], "3.6": ["loop", "web_rules", "dead_band"],
+    "7.1": ["web_data", "vpd"], "7.2": ["web_teach", "bands"], "7.3": ["zones", "web_zones"], "7.4": ["zones", "roi"],
+    "8.3": ["careers", "field_kit"], "8.1": ["zones", "roi"], "2.5": ["ec", "bands"], "1.9": ["calibration", "plug_probe"], "8.2": ["roi"],
+    "2.6": ["ec"], "7.5": ["zones"], "7.6": ["zones", "field_kit"],
+    "4.2": ["setup_loop", "student_port"], "4.3": ["student_port", "data_path"], "4.4": ["bands", "outputs_a"], "4.5": ["drying"], "4.6": ["vpd"],
+    "4.7": ["web_data"], "4.9": ["states", "waterstation"], "4.13": ["student_port", "outputs_a"], "4.10": ["student_port", "waterstation"], "4.11": ["student_port", "how_i2c"], "4.12": ["student_port", "plug_probe"],
+    "5.1": ["iot_layers", "field_kit", "render_outdoor", "antenna_boxes"], "5.2": ["api", "web_feeds"], "5.3": ["api", "vpd", "web_dashboard"],
+    "5.4": ["api", "loop"], "5.5": ["rssi", "antennas", "field_kit"], "5.6": ["iot_layers", "api"],
 }
 
 
@@ -162,6 +162,6 @@ def figures(code):
 
 
 # Science of the hidden parts: placed right after each lesson's first two pictures.
-for _c, _ks in {'0.2': ['how_polyfuse'], '0.3': ['how_i2c', 'how_rs485', 'how_adc'], '0.4': ['how_soilprobe', 'how_rs485', 'how_adc', 'how_pressure', 'how_float', 'how_i2c'], '0.5': ['how_relay', 'how_hbridge', 'how_pwm', 'how_servo'], '0.6': ['how_float', 'how_pressure'], '1.2': ['how_soilprobe'], '1.3': ['how_relay', 'how_pressure', 'how_float'], '1.6': ['how_rs485', 'how_soilprobe'], '3.2': ['how_pwm'], '3.3': ['how_relay', 'how_servo'], '3.4': ['how_adc'], '3.5': ['how_hbridge', 'how_pwm'], '3.6': ['how_pressure'], '6.1': [], '7.1': ['how_i2c']}.items():
+for _c, _ks in {'0.2': ['how_polyfuse'], '0.3': ['how_i2c', 'how_rs485', 'how_adc'], '1.1': ['how_soilprobe', 'how_rs485', 'how_adc', 'how_pressure', 'how_float', 'how_i2c'], '1.2': ['how_relay', 'how_hbridge', 'how_pwm', 'how_servo'], '0.4': ['how_float', 'how_pressure'], '2.2': ['how_soilprobe'], '1.5': ['how_relay', 'how_pressure', 'how_float'], '1.8': ['how_rs485', 'how_soilprobe'], '3.2': ['how_pwm'], '3.3': ['how_relay', 'how_servo'], '3.4': ['how_adc'], '3.5': ['how_hbridge', 'how_pwm'], '1.7': ['how_pressure'], '4.2': [], '5.1': ['how_i2c']}.items():
     _cur = BY_LESSON.setdefault(_c, [])
     BY_LESSON[_c] = _cur[:2] + [k for k in _ks if k not in _cur] + _cur[2:]

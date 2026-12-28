@@ -1,4 +1,4 @@
-// Lesson 1.10, steps "Ask for water" and "Test the safety".
+// Lesson 4.8, steps "Ask for water" and "Test the safety".
 // When the soil is below THRESHOLD, ask the Trainer for a RUN_SECONDS pump run. The Trainer answers
 // OK or REFUSED with a reason. Try RUN_SECONDS = 120, then ask twice in a minute: what happens?
 #include <AgriSenseStudent.h>

@@ -1,4 +1,4 @@
-// Lesson 6.8 Capstone: Farm Monitor. A starting point that combines what you learned:
+// Lesson 4.13 Capstone: Farm Monitor. A starting point that combines what you learned:
 // LED grid face, LED bar gauge, tank alarm and a CSV log. Add your own feature (see the lab page).
 #include <AgriSenseStudent.h>
 #include "Arduino_LED_Matrix.h"

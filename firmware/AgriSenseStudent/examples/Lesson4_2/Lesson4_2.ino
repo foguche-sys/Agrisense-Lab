@@ -1,4 +1,4 @@
-// Lesson 6.1 Hello, farm: your first program on the UNO R4 WiFi.
+// Lesson 4.2 Hello, farm: your first program on the UNO R4 WiFi.
 // It blinks the board's own LED and prints a message to the Serial Monitor.
 
 void setup() {

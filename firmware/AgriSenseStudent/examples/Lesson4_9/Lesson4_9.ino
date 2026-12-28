@@ -1,4 +1,4 @@
-// Lesson 6.7 Safe automatic watering: a state machine that asks for water, waits for it to soak in, then checks.
+// Lesson 4.9 Safe automatic watering: a state machine that asks for water, waits for it to soak in, then checks.
 // The Trainer still decides: it refuses unless your teacher unlocked the controls, the tank is OK and the pump has rested.
 #include <AgriSenseStudent.h>
 

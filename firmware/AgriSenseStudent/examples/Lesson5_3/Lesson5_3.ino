@@ -1,4 +1,4 @@
-// Lesson 7.3 Send your own data to the cloud: the UNO R4 works out VPD from the AIR pod and posts it
+// Lesson 5.3 Send your own data to the cloud: the UNO R4 works out VPD from the AIR pod and posts it
 // to your team's "vpd" feed every 60 s over Wi-Fi. Needs: secrets.h (WIFI_SSID, WIFI_PASS, TEAM_KEY),
 // the ArduinoHttpClient library (Library Manager) and a feed called "vpd" (Field Studio > Feeds > New feed).
 #include <WiFiS3.h>

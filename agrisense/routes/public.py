@@ -8,7 +8,6 @@ from .. import auth
 from ..db import jdump, new_id, now
 from ..rbac import PLATFORM_ROLES, home_for
 from ..services import kits as K
-from ..services.catalog import ELECTRICAL_UNIT
 from ..services import privacy as PRIV
 from ..services.training import is_teacherish
 from .util import db, err, ok
@@ -20,13 +19,10 @@ bp = Blueprint("public", __name__)
 def landing():
     plans = db().q("SELECT * FROM plans ORDER BY COALESCE(price_cents, 99999999)")
     lessons = db().q("SELECT * FROM lessons ORDER BY seq, code")
-    by_code = {x["code"]: x for x in lessons}
     by_unit = {}
     for x in lessons:
         by_unit.setdefault(x["code"].split(".")[0], []).append(x)
-    return render_template("public/landing.html", plans=plans, by_unit=by_unit,
-                           electrical=[by_code[c] for c, _ in ELECTRICAL_UNIT if c in by_code],
-                           periods=sum(n for _, n in ELECTRICAL_UNIT))
+    return render_template("public/landing.html", plans=plans, by_unit=by_unit)
 
 
 @bp.route("/kits")

@@ -54,14 +54,14 @@ GUIDES = {
                     ("Two classes share one kit", "That's fine: each class has its own teams. Use the class switcher at the top of Teach.")],
     },
     "m4": {
-        "intro": "Lessons 1.1 and 1.2 need no wiring: students read the soil bench and write a claim with evidence.",
+        "intro": "Lessons 2.1 and 2.2 need no wiring: students read the soil bench and write a claim with evidence.",
         "why": "These lessons build the habits for everything later: predict, measure, explain with numbers.",
         "steps": {
-            "assign": ("Teach → Lessons. Open lesson 1.1, set dates and points, and press Assign. Repeat for 1.2.",
+            "assign": ("Teach → Lessons. Open lesson 2.1, set dates and points, and press Assign. Repeat for 2.2.",
                        "The lessons show 'Assigned' and appear on students' 'My class' pages, with the lab instructions and a printable sheet."),
             "sim": ("On the live bench, switch simulation on. Try the 'dry spell' event and a faster speed.",
                     "A purple SIMULATED DATA banner appears for you and your students, and the readings change faster."),
-            "journal": ("Sign in as a test student, open lesson 1.1 and submit a short journal. Then Teach → Gradebook: open it, score it and add feedback.",
+            "journal": ("Sign in as a test student, open lesson 2.1 and submit a short journal. Then Teach → Gradebook: open it, score it and add feedback.",
                         "The journal shows 'Graded' with your score on the student's page."),
         },
         "trouble": [("Readings say 'stale'", "The bench hasn't reported for 15 minutes: check power and Wi-Fi, or use simulation for the lesson."),
@@ -89,12 +89,12 @@ GUIDES = {
             "offline": ("If a node shows 'offline': 1) is its power on? 2) is the gateway powered and on Wi-Fi? 3) is the node within range of the gateway?",
                         "You can name the three checks without looking."),
             "probe": ("A moisture reading near 0 % usually means the probe is out of the soil, not that the soil is bone dry. Push it back in fully.",
-                      "You can explain this to a student, and AI Lab lesson 2.3 shows it on a chart."),
+                      "You can explain this to a student, and AI Lab lesson 6.3 shows it on a chart."),
             "help": ("Every page has the support email at the bottom. Include the class name, the device serial and a photo.",
                      "You know where to find it."),
         },
         "trouble": [("Everything is offline", "The gateway or the school Wi-Fi is down. Use simulation mode for today's lesson."),
-                    ("A reading looks impossible", "Check AI Lab → 2.3 Sensor check: it flags readings outside the sensor's range.")],
+                    ("A reading looks impossible", "Check AI Lab → 6.3 Sensor check: it flags readings outside the sensor's range.")],
     },
 }
 
@@ -113,8 +113,8 @@ WORKSHOP = [
     ("1:45", "15 min", "Break", ""),
     ("2:00", "60 min", "Field nodes and the gateway", "Power a field node, pair it with the gateway, find its readings on the website, set up the pump node."),
     ("3:00", "45 min", "Lunch", ""),
-    ("3:45", "60 min", "Irrigation lessons in practice", "Teach lessons 1.4 and 1.9 to each other: predict → water → check, approving runs, a smart irrigation rule."),
-    ("4:45", "45 min", "The AI Lab", "Lessons 2.1 (predict watering) and 2.3 (sensor check) on real data; how to run the 2.5 debate."),
+    ("3:45", "60 min", "Irrigation lessons in practice", "Teach lessons 2.3 and 2.8 to each other: predict → water → check, approving runs, a smart irrigation rule."),
+    ("4:45", "45 min", "The AI Lab", "Lessons 6.1 (predict watering) and 6.3 (sensor check) on real data; how to run the 6.5 debate."),
     ("5:30", "30 min", "Plan your unit", "Each teacher maps lessons onto their calendar and standards, and leaves with a plan for the first month."),
 ]
 WORKSHOP_BRING = ["A laptop or Chromebook with Chrome", "Your class list (or a made-up one) to practise setup",
@@ -122,9 +122,9 @@ WORKSHOP_BRING = ["A laptop or Chromebook with Chrome", "Your class list (or a m
 
 # ---------------------------------------------------------------- Level 3: the classroom project
 PROJECT_IDEAS = [
-    "A full irrigation unit: lessons 1.4, 1.7, 1.9 and 1.11 with one class, ending in student recommendations.",
-    "The AI unit: lessons 2.1–2.5, with the class's own predictions checked over two weeks.",
-    "A school-garden deployment: field nodes A–D outside for a month, with zones (lesson 2.4) and a watering plan.",
+    "A full irrigation unit: lessons 2.3, 2.7, 2.8 and 2.9 with one class, ending in student recommendations.",
+    "The AI unit: lessons 6.1–6.5, with the class's own predictions checked over two weeks.",
+    "A school-garden deployment: field nodes A–D outside for a month, with zones (lesson 6.4) and a watering plan.",
     "Your own idea, using the kit with a real local farm question.",
 ]
 PROJECT_WRITEUP = [

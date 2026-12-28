@@ -51,7 +51,7 @@ def hub():
                            q=_args(cls, tray))
 
 
-# ---------------------------------------------------------------- 2.1 predict
+# ---------------------------------------------------------------- 6.1 predict
 @bp.route("/predict", methods=["GET", "POST"])
 def predict():
     cls, team, trays, tray, is_student = ctx()
@@ -107,7 +107,7 @@ def predict_csv():
                     headers={"Content-Disposition": f"attachment; filename=tray-{tray['letter']}-drying-curve.csv"})
 
 
-# ---------------------------------------------------------------- 2.3 is the sensor lying?
+# ---------------------------------------------------------------- 6.3 is the sensor lying?
 @bp.route("/sensor")
 def sensor():
     cls, team, trays, tray, is_student = ctx()
@@ -137,7 +137,7 @@ def sensor():
                            metric=metric, hours=hours, alerts=alerts, q=_args(cls, tray))
 
 
-# ---------------------------------------------------------------- 2.4 which beds behave alike?
+# ---------------------------------------------------------------- 6.4 which beds behave alike?
 @bp.route("/zones")
 def zones():
     cls, team, trays, tray, is_student = ctx()
@@ -148,7 +148,7 @@ def zones():
                            features=ai.FEATURES, q=_args(cls, tray))
 
 
-# ---------------------------------------------------------------- 2.2 is this leaf healthy?
+# ---------------------------------------------------------------- 6.2 is this leaf healthy?
 @bp.route("/leaf", methods=["GET", "POST"])
 def leaf():
     cls, team, trays, tray, is_student = ctx()
@@ -176,7 +176,7 @@ def leaf():
                            classes=ai.LEAF_CLASSES, q=_args(cls, tray))
 
 
-# ---------------------------------------------------------------- 2.5 should AI decide?
+# ---------------------------------------------------------------- 6.5 should AI decide?
 @bp.route("/decide")
 def decide():
     cls, team, trays, tray, is_student = ctx()

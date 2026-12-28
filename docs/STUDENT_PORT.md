@@ -4,7 +4,7 @@
 | Board | Sketch | What it does |
 | --- | --- | --- |
 | Trainer (XIAO ESP32S3 Radio Board, 2026; or Heltec V3) | `firmware/trainer_studio` (v1.4.0) | Trainer outputs and sensors (v1.3 adds the knobs and the motor for Lab 3); **STUDENT port** I2C target at 0x42 on D0/D1 (XIAO) or GPIO 38/39 (Heltec); v1.4 adds a status screen and the XIAO pins |
-| Student Arduino UNO R4 WiFi | `firmware/AgriSenseStudent` library + examples | Reads the Trainer, asks for pump runs (lesson 1.10) |
+| Student Arduino UNO R4 WiFi | `firmware/AgriSenseStudent` library + examples | Reads the Trainer, asks for pump runs (lesson 4.8) |
 | Build deck, node E, and field nodes A-D (XIAO Radio Board or Heltec V3) | `firmware/build_deck_node` (v1.1.0) | Soil probe + pods on its screen; sends to the website over **Wi-Fi** (Starter) or LoRa to the gateway (Field add-on) |
 
 ## Safety: who decides

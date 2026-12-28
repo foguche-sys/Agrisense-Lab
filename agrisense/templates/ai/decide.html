@@ -1,15 +1,15 @@
 {% extends "base.html" %}{% block title %}Who decides? · AI Lab{% endblock %}
 {% from "ai/_ai.html" import ai_head with context %}
 {% block body %}
-{{ ai_head(cls, team, trays, tray, is_student, 'decide', 'Should AI decide when to water?', '2.5', q) }}
+{{ ai_head(cls, team, trays, tray, is_student, 'decide', 'Should AI decide when to water?', '6.5', q) }}
 <div class="grid g3">
   <div class="card"><div class="stat-label">Students' moisture predictions (pump runs)</div>
     {% if s.pump_n %}<div class="big">{{ s.pump_err }} <span class="unit">% off on average</span></div><small class="muted">{{ s.pump_close }} of {{ s.pump_n }} within 2 %</small>
     {% else %}<p class="muted">No checked pump runs yet.</p>{% endif %}</div>
-  <div class="card"><div class="stat-label">The line's "hours until water" (lesson 2.1)</div>
+  <div class="card"><div class="stat-label">The line's "hours until water" (lesson 6.1)</div>
     {% if s.line_n %}<div class="big">{{ s.line_err }} <span class="unit">h off on average</span></div><small class="muted">{{ s.line_n }} checked predictions</small>
     {% else %}<p class="muted">No checked predictions yet.</p>{% endif %}</div>
-  <div class="card"><div class="stat-label">Students' own guesses (lesson 2.1)</div>
+  <div class="card"><div class="stat-label">Students' own guesses (lesson 6.1)</div>
     {% if s.stud_n %}<div class="big">{{ s.stud_err }} <span class="unit">h off on average</span></div><small class="muted">{{ s.stud_n }} checked guesses</small>
     {% else %}<p class="muted">No checked guesses yet.</p>{% endif %}</div>
 </div>
@@ -29,6 +29,6 @@
       <li>What is the cost of a mistake in each direction: watering too early, or too late?</li>
       <li>Who is responsible if an automatic system floods a field or lets a crop wilt?</li>
       <li>What would have to be true before you let the model water on its own?</li></ol>
-    <p class="hint" style="margin-top:10px">Write your position as a claim, evidence and reasoning in your lab journal for lesson 2.5.</p></div>
+    <p class="hint" style="margin-top:10px">Write your position as a claim, evidence and reasoning in your lab journal for lesson 6.5.</p></div>
 </div>
 {% endblock %}

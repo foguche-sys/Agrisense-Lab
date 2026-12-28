@@ -1,4 +1,4 @@
-// Lesson 1.10, step "Read the soil": print the Trainer's soil reading every 2 seconds.
+// Lesson 4.8, step "Read the soil": print the Trainer's soil reading every 2 seconds.
 // Open the Serial Monitor at 115200 and compare with "Our tray" on the website.
 #include <AgriSenseStudent.h>
 

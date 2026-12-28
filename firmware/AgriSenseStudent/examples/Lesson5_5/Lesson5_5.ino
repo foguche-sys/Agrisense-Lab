@@ -1,4 +1,4 @@
-// Lesson 7.5 How far does Wi-Fi reach? Print the Wi-Fi signal strength (RSSI) every second while you walk.
+// Lesson 5.5 How far does Wi-Fi reach? Print the Wi-Fi signal strength (RSSI) every second while you walk.
 // Needs only secrets.h with WIFI_SSID and WIFI_PASS (TEAM_KEY can stay as it is).
 #include <WiFiS3.h>
 #include "secrets.h"

@@ -1,4 +1,4 @@
-"""Unit 6: Code the Farm (Dec 2026). Eight coding labs on the student Arduino UNO R4 WiFi with the AgriSenseStudent library,
+"""Unit 4 (file named after the old Unit 6): Code the Farm (Dec 2026). Eight coding labs on the student Arduino UNO R4 WiFi with the AgriSenseStudent library,
 from a first program to a safe automatic watering program. Every lab gives students the full code (step "code") and the same
 code ships as an example in AgriSenseStudent.zip (File > Examples > AgriSenseStudent > Lesson6_x).
 
@@ -14,7 +14,7 @@ UPLOAD = ["Plug the UNO R4's USB-C cable into your computer and its Qwiic cable 
           "Open Tools > Serial Monitor and set it to 115200 baud."]
 
 CODE = {}
-CODE["6.1"] = r'''// Lesson 6.1 Hello, farm: your first program on the UNO R4 WiFi.
+CODE["4.2"] = r'''// Lesson 4.2 Hello, farm: your first program on the UNO R4 WiFi.
 // It blinks the board's own LED and prints a message to the Serial Monitor.
 
 void setup() {
@@ -33,7 +33,7 @@ void loop() {                       // loop() runs again and again, forever
   delay(1000);
 }
 '''
-CODE["6.2"] = r'''// Lesson 6.2 Read every sensor: ask the Trainer for all its readings and print them on one line.
+CODE["4.3"] = r'''// Lesson 4.3 Read every sensor: ask the Trainer for all its readings and print them on one line.
 #include <AgriSenseStudent.h>
 
 AgriSenseStudent trainer;           // an object that talks to the Trainer
@@ -68,7 +68,7 @@ void loop() {
   delay(2000);                      // a new line every 2 seconds
 }
 '''
-CODE["6.3"] = r'''// Lesson 6.3 Decide with if and else: is the soil dry, OK or wet?
+CODE["4.4"] = r'''// Lesson 4.4 Decide with if and else: is the soil dry, OK or wet?
 // Shows moisture on the LED bar (1 segment = 5 %) and beeps when it is dry.
 #include <AgriSenseStudent.h>
 
@@ -106,7 +106,7 @@ void loop() {
   delay(3000);
 }
 '''
-CODE["6.4"] = r'''// Lesson 6.4 Loops and arrays: smooth noisy readings with an average of the last 10.
+CODE["4.5"] = r'''// Lesson 4.5 Loops and arrays: smooth noisy readings with an average of the last 10.
 #include <AgriSenseStudent.h>
 
 const int N = 10;                   // how many readings to average
@@ -143,7 +143,7 @@ void loop() {
   delay(2000);
 }
 '''
-CODE["6.5"] = r'''// Lesson 6.5 Functions: work out VPD (vapour pressure deficit) and judge the air for plants.
+CODE["4.6"] = r'''// Lesson 4.6 Functions: work out VPD (vapour pressure deficit) and judge the air for plants.
 #include <AgriSenseStudent.h>
 #include <math.h>
 
@@ -182,7 +182,7 @@ void loop() {
   delay(3000);
 }
 '''
-CODE["6.6"] = r'''// Lesson 6.6 Data logger: print a CSV line every 10 seconds, ready to paste into a spreadsheet.
+CODE["4.7"] = r'''// Lesson 4.7 Data logger: print a CSV line every 10 seconds, ready to paste into a spreadsheet.
 #include <AgriSenseStudent.h>
 
 const unsigned long EVERY_MS = 10000;   // log every 10 s
@@ -211,7 +211,7 @@ void loop() {
   delay(EVERY_MS);
 }
 '''
-CODE["6.7"] = r'''// Lesson 6.7 Safe automatic watering: a state machine that asks for water, waits for it to soak in, then checks.
+CODE["4.9"] = r'''// Lesson 4.9 Safe automatic watering: a state machine that asks for water, waits for it to soak in, then checks.
 // The Trainer still decides: it refuses unless your teacher unlocked the controls, the tank is OK and the pump has rested.
 #include <AgriSenseStudent.h>
 
@@ -269,7 +269,7 @@ void loop() {
   delay(3000);
 }
 '''
-CODE["6.8"] = r'''// Lesson 6.8 Capstone: Farm Monitor. A starting point that combines what you learned:
+CODE["4.13"] = r'''// Lesson 4.13 Capstone: Farm Monitor. A starting point that combines what you learned:
 // LED grid face, LED bar gauge, tank alarm and a CSV log. Add your own feature (see the lab page).
 #include <AgriSenseStudent.h>
 #include "Arduino_LED_Matrix.h"
@@ -324,7 +324,7 @@ def _upload_step(code_key, extra_see):
             "check": "The code uploaded and the Serial Monitor shows its first lines."}
 
 
-CODE["6.9"] = r'''// Lesson 6.9 Measure the tank with sound: an HC-SR04 ultrasonic sensor on the UNO R4 reads the water level
+CODE["4.10"] = r'''// Lesson 4.10 Measure the tank with sound: an HC-SR04 ultrasonic sensor on the UNO R4 reads the water level
 // without touching the water. The speed of sound is corrected with the air temperature from the Trainer's AIR pod.
 // Wiring (UNO headers): HC-SR04 Vcc -> 5V, Gnd -> GND, Trig -> D7, Echo -> D8. Keep the Qwiic cable in STUDENT QWIIC.
 #include <AgriSenseStudent.h>
@@ -393,7 +393,7 @@ void loop() {
 '''
 
 
-CODE["6.10"] = r'''// Lesson 6.10 Code a pod yourself: find every chip on the Qwiic (I2C) bus, then read the AIR pod (AHT20)
+CODE["4.11"] = r'''// Lesson 4.11 Code a pod yourself: find every chip on the Qwiic (I2C) bus, then read the AIR pod (AHT20)
 // and the LIGHT pod (BH1750) straight from your own code, using the commands in their datasheets.
 // Chain (UNO unplugged): UNO Qwiic -> spare AIR pod -> spare LIGHT pod -> STUDENT QWIIC on the Trainer.
 #include <Wire.h>
@@ -494,7 +494,7 @@ void loop() {
 }
 '''
 
-CODE["6.11"] = r'''// Lesson 6.11 Add a new sensor yourself: a capacitive soil moisture sensor (v1.2) on the UNO's A0 pin.
+CODE["4.12"] = r'''// Lesson 4.12 Add a new sensor yourself: a capacitive soil moisture sensor (v1.2) on the UNO's A0 pin.
 // You wire it, read it, calibrate it in air and water, and check it against the Trainer's 7-in-1 probe.
 // Wiring (UNO headers): sensor GND -> GND, VCC -> 5V, AOUT -> A0. Keep the Qwiic cable in STUDENT QWIIC.
 #include <AgriSenseStudent.h>
@@ -556,7 +556,7 @@ void loop() {
 
 
 LABS = {
-    "6.1": {
+    "4.2": {
         "hook": "Every smart farm machine runs a program someone wrote. Today you write and upload your first one: a light that blinks and a message to your computer.",
         "goal": "Upload a program to the UNO R4 WiFi, blink its LED, print to the Serial Monitor, and change the code to make it your own.",
         "need": ["UNO R4 WiFi and its USB-C cable", "A Chromebook or laptop with the Arduino editor (Cloud Editor or IDE)", "This page (the code is below)"],
@@ -564,7 +564,7 @@ LABS = {
         "intro": ["A program is a list of instructions. Arduino programs have two parts: setup() runs once when the board starts, loop() runs again and again forever.",
                   "Each line ends with a semicolon ;. Text after // is a comment for humans; the board ignores it. delay(1000) waits 1000 milliseconds, which is 1 second."],
         "steps": [
-            _upload_step("6.1", "The small LED on the UNO blinks once a second and the Serial Monitor prints LED on, LED off."),
+            _upload_step("4.2", "The small LED on the UNO blinks once a second and the Serial Monitor prints LED on, LED off."),
             {"title": "Read the code", "why": "You must understand code before you change it.",
              "do": ["Find setup() and loop(). Which lines run once and which run forever?", "Find the two delay lines. What would delay(250) do?"],
              "see": "You can explain each line to a partner.", "fix": [], "check": "Every line labelled once or forever on your sheet."},
@@ -583,7 +583,7 @@ LABS = {
                   "setup()": "Runs once at the start.", "loop()": "Runs again and again forever."},
         "ffa": ["CDE practice: ATMS emerging technology (programming).", "Career Ready Practices: CRP.11, CRP.06."],
     },
-    "6.2": {
+    "4.3": {
         "hook": "A farm controller is only as good as the data it reads. Your UNO can read every sensor on the Trainer through one small cable. Let's prove it.",
         "goal": "Use the AgriSenseStudent library to read every Trainer sensor and print them, then check them against the website.",
         "need": ["UNO R4 WiFi, USB-C cable and Qwiic cable", "Trainer Board running, probe in soil, AIR and LIGHT pods plugged in", "The website (Our tray)"],
@@ -592,7 +592,7 @@ LABS = {
                   "trainer.update() fetches fresh readings; trainer.moisture(), trainer.ec(), trainer.airTemp() and the others give each number.",
                   "Always check the data is real before you use it: trainer.probeOk() is false if the probe is not answering, hasAir() and hasLight() say if the pods are there."],
         "steps": [
-            _upload_step("6.2", "A header line, then a new line every 2 seconds with moisture, soil temperature, EC, pH, air, humidity, light and pressure."),
+            _upload_step("4.3", "A header line, then a new line every 2 seconds with moisture, soil temperature, EC, pH, air, humidity, light and pressure."),
             {"title": "Check against the website", "why": "Two sources agreeing is how you trust data.",
              "do": ["Open Our tray on the website. Compare moisture, EC and pH with your Serial Monitor."], "see": "Within about 1 % moisture of the website.", "fix": [],
              "check": "Three values compared in the table."},
@@ -610,7 +610,7 @@ LABS = {
                   "Function call": "Using a command, such as trainer.moisture()."},
         "ffa": ["CDE practice: ATMS emerging technology (data and sensors).", "Career Ready Practices: CRP.11, CRP.07."],
     },
-    "6.3": {
+    "4.4": {
         "hook": "Farmers make the same decision every day: is the soil dry, OK or too wet? Teach your UNO to make it, show it on the LED bar and sound the alarm when it is dry.",
         "goal": "Use if, else if and else to classify moisture, drive the LED bar as a gauge and beep when the soil is dry.",
         "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer running with probe in soil", "Your tray's refill point and field capacity (Our tray advisor)"],
@@ -622,7 +622,7 @@ LABS = {
             {"title": "Set your numbers", "why": "Every tray has its own refill point.",
              "do": ["Read your tray's refill point and field capacity on Our tray.", "Change REFILL_POINT and FIELD_CAPACITY at the top of the code."],
              "see": "Two numbers changed in the code.", "fix": [], "check": "Your numbers are in the code."},
-            _upload_step("6.3", "The LED bar shows moisture (24 % = 5 segments) and the Serial Monitor says DRY, OK or WET every 3 seconds."),
+            _upload_step("4.4", "The LED bar shows moisture (24 % = 5 segments) and the Serial Monitor says DRY, OK or WET every 3 seconds."),
             {"title": "Test every branch", "why": "Untested branches hide bugs.",
              "do": ["Lift the probe out of the soil (or set REFILL_POINT above today's moisture): you should hear the beep and see DRY.",
                     "Push it back in: OK.", "Set FIELD_CAPACITY below today's moisture: WET."],
@@ -637,7 +637,7 @@ LABS = {
         "words": {"Condition": "A test that is true or false.", "Branch": "One path of an if/else.", "Constant": "A value that does not change while the program runs."},
         "ffa": ["CDE practice: ATMS (control logic).", "Career Ready Practices: CRP.08, CRP.11."],
     },
-    "6.4": {
+    "4.5": {
         "hook": "Sensor readings jump around a little. A farm controller that watered every time a reading dipped would waste water. Smooth the data with an average.",
         "goal": "Store the last 10 readings in an array, use a for loop to work out the average, lowest and highest, and see how smoothing helps.",
         "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer running with probe in soil"],
@@ -645,7 +645,7 @@ LABS = {
         "intro": ["An array holds many values under one name: readings[0] to readings[9]. A for loop repeats code a set number of times: for (int i = 0; i < count; i++) visits every slot.",
                   "A moving average keeps only the latest 10 readings: each new reading replaces the oldest. The % (modulo) operator wraps the position back to 0 after 9."],
         "steps": [
-            _upload_step("6.4", "Four numbers per line: now, average, lowest, highest. The average changes more slowly than 'now'."),
+            _upload_step("4.5", "Four numbers per line: now, average, lowest, highest. The average changes more slowly than 'now'."),
             {"title": "Make noise", "why": "Smoothing only matters when data is noisy.",
              "do": ["Gently wiggle the probe for 10 seconds, then leave it still.", "Watch 'now' and 'average'."],
              "see": "'Now' jumps; the average moves less.", "fix": [], "check": "A sentence comparing the two."},
@@ -662,7 +662,7 @@ LABS = {
         "words": {"Array": "A list of values under one name.", "for loop": "Code that repeats a set number of times.", "Moving average": "The average of the latest few readings."},
         "ffa": ["CDE practice: ATMS emerging technology (data handling).", "Career Ready Practices: CRP.08, CRP.11."],
     },
-    "6.5": {
+    "4.6": {
         "hook": "Greenhouse growers watch VPD, not just temperature. Write a function that turns air temperature and humidity into VPD and tells you if the air is good for plants.",
         "goal": "Write and use functions that calculate VPD and judge it, using the AIR pod's live readings.",
         "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer with the AIR pod plugged in", "Your VPD results from lesson 3.1 (if done)"],
@@ -671,7 +671,7 @@ LABS = {
                   "Writing it once means you can use it anywhere, and fix it in one place.",
                   "VPD = SVP × (1 - RH ÷ 100), where SVP = 0.6108 × e^(17.27 × T ÷ (T + 237.3)) kPa. Good greenhouse air is about 0.8 to 1.2 kPa."],
         "steps": [
-            _upload_step("6.5", "A line every 3 seconds with air temperature, humidity, VPD and a judgement such as 'good for plants'."),
+            _upload_step("4.6", "A line every 3 seconds with air temperature, humidity, VPD and a judgement such as 'good for plants'."),
             {"title": "Check by hand", "why": "Testing a function against a hand calculation catches mistakes.",
              "do": ["Take one line's temperature and humidity and work out VPD with a calculator (lesson 3.1 method).", "Compare with the program's VPD."],
              "see": "Your hand answer matches within 0.02 kPa.", "fix": [], "check": "Hand and program values in the table."},
@@ -688,7 +688,7 @@ LABS = {
         "words": {"Function": "A named block of code with inputs and an output.", "Return": "The answer a function gives back.", "Parameter": "An input to a function."},
         "ffa": ["CDE practice: Floriculture or Nursery/Landscape (greenhouse climate) and ATMS.", "Career Ready Practices: CRP.02, CRP.11."],
     },
-    "6.6": {
+    "4.7": {
         "hook": "Researchers and farmers both need a record. Turn your UNO into a data logger that writes a spreadsheet-ready line every 10 seconds, then graph it.",
         "goal": "Log sensor data as CSV, copy it into a spreadsheet and make a graph.",
         "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer running", "A spreadsheet (Google Sheets or Excel)"],
@@ -696,7 +696,7 @@ LABS = {
         "intro": ["CSV means comma-separated values: one line per reading, commas between the columns, and a header line with the column names. Every spreadsheet can open it.",
                   "millis() counts milliseconds since the board started; dividing by 1000 gives seconds. unsigned long is a type that can hold very big counts."],
         "steps": [
-            _upload_step("6.6", "A header line, then a line every 10 seconds such as 30,23.4,21.0,310,6.8,22.5,45,350."),
+            _upload_step("4.7", "A header line, then a line every 10 seconds such as 30,23.4,21.0,310,6.8,22.5,45,350."),
             {"title": "Collect data", "why": "A graph needs enough points.",
              "do": ["Let it run for 5 minutes. During that time, water the tray lightly (with your teacher) or breathe on the AIR pod."],
              "see": "About 30 lines.", "fix": [], "check": "At least 30 lines logged."},
@@ -714,7 +714,7 @@ LABS = {
         "words": {"CSV": "Comma-separated values, a simple spreadsheet format.", "Header": "The first line with column names.", "millis()": "Milliseconds since the board started."},
         "ffa": ["Research SAE: log data for an experiment and record it in AET.", "CDE practice: Agronomy (data).", "Career Ready Practices: CRP.07, CRP.11."],
     },
-    "6.7": {
+    "4.9": {
         "hook": "An automatic watering program must never flood the field or run the pump dry, even if the code has a bug. Write one that asks, waits and checks, and let the Trainer keep it safe.",
         "goal": "Write a state machine that asks for water when dry, waits for it to soak in, then checks the result, handling every answer the Trainer can give.",
         "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer with the water station connected and the tank filled", "Your teacher, to unlock the controls"],
@@ -727,7 +727,7 @@ LABS = {
         "steps": [
             {"title": "Set your numbers", "why": "Use your tray's refill point.", "do": ["Change REFILL_POINT to your tray's refill point. Keep RUN_SECONDS at 10."],
              "see": "Your number in the code.", "fix": [], "check": "Numbers set."},
-            _upload_step("6.7", "Watching. Moisture … every 3 seconds; when dry it asks and prints the Trainer's answer."),
+            _upload_step("4.9", "Watching. Moisture … every 3 seconds; when dry it asks and prints the Trainer's answer."),
             {"title": "Locked, then unlocked", "why": "The safety system must win over the code.",
              "do": ["With controls locked, make it ask (set REFILL_POINT above today's moisture). Read the answer.",
                     "Your teacher unlocks the controls. Read the next answer and watch the state change to SOAKING."],
@@ -747,17 +747,17 @@ LABS = {
                   "Interlock": "A safety rule outside your code that stops unsafe actions."},
         "ffa": ["CDE practice: ATMS (control systems and safety).", "Research SAE idea: compare your code's water use with a timer.", "Career Ready Practices: CRP.08, CRP.03 (safety)."],
     },
-    "6.8": {
+    "4.13": {
         "hook": "Your final coding challenge: build a Farm Monitor a grower would actually want on the wall, then present it like an engineer.",
         "goal": "Start from the Farm Monitor code, add at least two features of your own, test them and present your design.",
-        "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer running with pods and water station", "Your code from 6.2 to 6.7"],
-        "safety": ["Any watering feature must use askForWater (never anything else) and the 6.7 soaking wait."],
+        "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC", "Trainer running with pods and water station", "Your code from 4.3 to 4.9"],
+        "safety": ["Any watering feature must use askForWater (never anything else) and the 4.9 soaking wait."],
         "intro": ["The starting code shows a face on the LED grid, moisture on the LED bar, beeps when the tank is low and logs CSV. "
                   "Good projects pick a real user (a greenhouse worker, a gardener), add features they need, and test each one."],
         "steps": [
-            _upload_step("6.8", "A happy or sad face, the LED bar following moisture, and a CSV line every 5 seconds."),
+            _upload_step("4.13", "A happy or sad face, the LED bar following moisture, and a CSV line every 5 seconds."),
             {"title": "Choose your features", "why": "Engineers design for a user.",
-             "do": ["Pick at least two: VPD alarm (6.5), smoothed moisture (6.4), safe watering (6.7), very-dry warning (6.3), light check (lights on at night?), your own idea.",
+             "do": ["Pick at least two: VPD alarm (4.6), smoothed moisture (4.5), safe watering (4.9), very-dry warning (4.4), light check (lights on at night?), your own idea.",
                     "Write who it is for and why each feature helps them."],
              "see": "Two features and a user written down.", "fix": [], "check": "Design written."},
             {"title": "Build and test", "why": "Add one feature at a time so bugs are easy to find.",
@@ -775,7 +775,7 @@ LABS = {
         "words": {"Feature": "Something the program does for the user.", "Test case": "A check of what should happen for a given input.", "Iteration": "Improving a design step by step."},
         "ffa": ["Research SAE (invention): your Farm Monitor; record hours in AET.", "CDE practice: ATMS emerging technology.", "Career Ready Practices: CRP.06, CRP.04, CRP.12."],
     },
-    "6.9": {
+    "4.10": {
         "hook": "Farmers lose crops when a water tank runs dry overnight. Can you measure how much water is left without putting anything in the water?",
         "goal": "Wire an ultrasonic sensor to the UNO, measure distance by echo, correct for air temperature, and turn it into a tank water level.",
         "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC (for the air temperature)", "HC-SR04 ultrasonic sensor (add-on part) and 4 female-to-male jumper wires",
@@ -797,8 +797,8 @@ LABS = {
              "fix": ["Not sure which is which: the pin names are printed on the sensor's front, under the two round cans."],
              "check": "Your partner checks all four wires against the list."},
             {"title": "Upload the code", "why": "Every program goes through the same five steps: connect, choose the board, paste, upload, watch.",
-             "do": UPLOAD + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson6_9."],
-             "code": CODE["6.9"], "see": "A header line, then a line every second such as 21.4,344.3,19.8,10.2.",
+             "do": UPLOAD + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson4_10."],
+             "code": CODE["4.10"], "see": "A header line, then a line every second such as 21.4,344.3,19.8,10.2.",
              "fix": ["'No echo': point the sensor straight down at a flat surface at least 2 cm away.",
                      "Distance stuck at 0 or jumping wildly: Trig and Echo are swapped, or a jumper is loose.",
                      "air_C stays 20.0: the AIR pod or the Qwiic cable is not connected; the code then assumes 20 °C."],
@@ -837,7 +837,7 @@ LABS = {
 }
 
 GUIDES = {
-    "6.1": {"big_idea": "A program is instructions in order; setup runs once and loop forever, and changing code safely is how students learn it.",
+    "4.2": {"big_idea": "A program is instructions in order; setup runs once and loop forever, and changing code safely is how students learn it.",
             "before": ["Install the Arduino IDE or set up the Cloud Editor and the UNO R4 board package on every computer.", "Test one UNO upload yourself."],
             "plan": [(10, "Hook and setup/loop explanation."), (15, "Upload the blink program."), (10, "Read the code."), (10, "Make it yours.")],
             "expect": ["Most first uploads fail on the port choice or a charge-only cable."],
@@ -846,7 +846,7 @@ GUIDES = {
             "trouble": [("Board not listed", "Install Arduino UNO R4 Boards in Boards Manager."), ("Upload fails", "Double-press the UNO's reset button and upload again.")],
             "assess": ["Program uploaded and changed.", "Can explain setup and loop."], "support": "Pair students; one types, one reads the code aloud.",
             "stretch": "Morse code SOS challenge.", "backup": "No boards yet: use the Arduino Cloud simulator or Wokwi with an UNO."},
-    "6.2": {"big_idea": "Libraries give simple commands to read real sensors; good code checks that data is real before using it.",
+    "4.3": {"big_idea": "Libraries give simple commands to read real sensors; good code checks that data is real before using it.",
             "before": ["Add AgriSenseStudent.zip to each computer (Sketch > Include Library > Add .ZIP Library).", "Trainer running trainer_studio, online, probe in soil."],
             "plan": [(15, "Upload and read all sensors."), (15, "Check against the website."), (15, "Test the checks.")],
             "expect": ["Serial values match Our tray within about 1 % moisture and 0.1 pH."],
@@ -856,7 +856,7 @@ GUIDES = {
             "trouble": [("No answer from the Trainer", "Cable in the Coding Qwiic socket, or the Trainer is not running trainer_studio.")],
             "assess": ["All readings printed and checked."], "support": "Give a half-filled comparison table.", "stretch": "Neat labelled output.",
             "backup": "Trainer offline: students read the code and predict output; run when it is back."},
-    "6.3": {"big_idea": "if/else turns readings into decisions, and every branch must be tested.",
+    "4.4": {"big_idea": "if/else turns readings into decisions, and every branch must be tested.",
             "before": ["Have each team's refill point and field capacity from Our tray."],
             "plan": [(10, "Conditions explained."), (10, "Set numbers and upload."), (20, "Test every branch."), (5, "Exit ticket.")],
             "expect": ["LED bar segments = moisture ÷ 5 rounded."],
@@ -865,7 +865,7 @@ GUIDES = {
             "trouble": [("LED bar does nothing", "Trainer offline or not running trainer_studio.")],
             "assess": ["All three branches demonstrated."], "support": "Provide a flowchart of the if/else chain.", "stretch": "Very-dry branch.",
             "backup": "Use fixed test numbers in place of trainer.moisture() to test branches."},
-    "6.4": {"big_idea": "Arrays and loops let a program remember and summarise readings; smoothing trades speed for stability.",
+    "4.5": {"big_idea": "Arrays and loops let a program remember and summarise readings; smoothing trades speed for stability.",
             "before": ["Nothing extra; probe in soil."],
             "plan": [(10, "Arrays, loops, moving average."), (10, "Upload."), (15, "Make noise, change N."), (10, "Questions.")],
             "expect": ["Average lags 'now' by several readings at N = 10."],
@@ -874,7 +874,7 @@ GUIDES = {
             "trouble": [("Average wrong at the start", "It averages only 'count' readings until the array is full; that is correct.")],
             "assess": ["N comparison recorded.", "Explains modulo."], "support": "Draw the array as 10 boxes on the board.", "stretch": "Decide on the average.",
             "backup": "Use a list of numbers on paper to trace the loop."},
-    "6.5": {"big_idea": "Functions package a calculation so it can be reused and tested.",
+    "4.6": {"big_idea": "Functions package a calculation so it can be reused and tested.",
             "before": ["AIR pod plugged into the Coding panel Qwiic socket."],
             "plan": [(10, "Functions and VPD."), (10, "Upload."), (15, "Check by hand."), (10, "Change the air.")],
             "expect": ["VPD 0.8 to 1.6 kPa in a typical classroom; breath drops it."],
@@ -883,7 +883,7 @@ GUIDES = {
             "trouble": [("No AIR pod reading", "Re-seat the Qwiic plug with the Trainer powered off.")],
             "assess": ["Hand check matches.", "Explains inputs and output."], "support": "Give a worked VPD example.", "stretch": "Dew point function.",
             "backup": "Hard-code a temperature and humidity to test the function."},
-    "6.6": {"big_idea": "A logger turns readings into a dataset; CSV moves data into any spreadsheet.",
+    "4.7": {"big_idea": "A logger turns readings into a dataset; CSV moves data into any spreadsheet.",
             "before": ["Check students can paste into Google Sheets or Excel."],
             "plan": [(10, "CSV and millis()."), (15, "Upload and collect."), (15, "Spreadsheet and chart."), (5, "Questions.")],
             "expect": ["About 30 lines in 5 minutes."],
@@ -892,7 +892,7 @@ GUIDES = {
             "trouble": [("Pasted into one column", "Data > Split text to columns, comma.")],
             "assess": ["Chart made from their own log."], "support": "Model the copy-paste on the projector.", "stretch": "Log on change only.",
             "backup": "Use the website Data download as the dataset instead."},
-    "6.7": {"big_idea": "Safe automation asks, waits and checks; the Trainer's interlocks protect the pump even when student code is wrong.",
+    "4.9": {"big_idea": "Safe automation asks, waits and checks; the Trainer's interlocks protect the pump even when student code is wrong.",
             "before": ["Fill the tank; float lifted = OK.", "Keep controls locked at the start; unlock during step 3."],
             "plan": [(10, "State machines."), (10, "Upload."), (15, "Locked then unlocked."), (10, "Check the result.")],
             "expect": ["Locked: REFUSED. Unlocked and dry: OK, 10 s run, SOAKING for 5 minutes."],
@@ -902,7 +902,7 @@ GUIDES = {
             "trouble": [("Always REFUSED: offline", "Trainer has no Wi-Fi; check its screen.")],
             "assess": ["Both answers recorded.", "Before and after moisture."], "support": "Draw the two states and arrows on the board.", "stretch": "ALARM state.",
             "backup": "Without the water station, test the locked and too-soon answers only."},
-    "6.8": {"big_idea": "Engineering is designing for a user, building one feature at a time and testing each.",
+    "4.13": {"big_idea": "Engineering is designing for a user, building one feature at a time and testing each.",
             "before": ["Print a simple design sheet: user, features, tests.", "Allow two class periods."],
             "plan": [(10, "Upload the starter."), (15, "Choose features."), (40, "Build and test."), (25, "Present.")],
             "expect": ["Most teams add VPD or smoothed moisture first."],
@@ -910,24 +910,24 @@ GUIDES = {
             "trouble": [("Code stops compiling after many changes", "Go back to the last version that worked and add one change at a time.")],
             "assess": ["Two working, tested features.", "Clear presentation with a test result."], "support": "Offer a menu of features with hints.", "stretch": "A full-day log and chart.",
             "backup": "If hardware fails, present the design and code walkthrough."},
-    "6.9": {"big_idea": "Distance by echo is time × speed ÷ 2; sound speed changes with temperature, and a level is the tank depth minus that distance.",
+    "4.10": {"big_idea": "Distance by echo is time × speed ÷ 2; sound speed changes with temperature, and a level is the tank depth minus that distance.",
             "before": ["One HC-SR04 and 4 female-to-male jumper wires per team (about $3 to $4 each; add-on, not in the base kit).",
                        "Fill the tank or a bucket. Wide containers work best: the sound spreads out about 15°.", "Have rulers ready."],
             "plan": [(5, "Hook: a tank that runs dry at night."), (10, "Wire the sensor."), (10, "Upload."), (10, "Ruler check."), (10, "Tank and temperature.")],
             "expect": ["Distances within about 1 cm of the ruler from 5 to 50 cm.", "A 30 °C change shifts a 30 cm reading by about 1.6 cm (about 0.18 % per °C)."],
             "answers": ["The sound travels to the water and back, so time × speed is twice the distance.",
                         "Nothing to rust, foul or leak, and the sensor never touches the water a crop or animal will drink.",
-                        "Send the level to a custom feed (7.3) and add a rule or alert when it drops below a refill level."],
+                        "Send the level to a custom feed (5.3) and add a rule or alert when it drops below a refill level."],
             "trouble": [("No echo", "Sensor not facing straight down, closer than 2 cm, or Echo and Trig swapped."),
                         ("Readings jump", "Narrow container: echoes off the walls. Use a bucket or raise the sensor."),
                         ("Upload works but nothing prints", "Serial Monitor at 115200 baud; press reset.")],
             "assess": ["Ruler check within 1 cm.", "Level falls and rises with the water.", "Explains the ÷ 2."],
-            "support": "Give a printed wiring card with the four wires coloured.", "stretch": "Litres challenge, then post the level to the cloud with 7.3's code.",
+            "support": "Give a printed wiring card with the four wires coloured.", "stretch": "Litres challenge, then post the level to the cloud with 5.3's code.",
             "backup": "No sensors yet: run the formulas on the example echo times and measure a hallway with a phone's measure app for comparison."},
 }
 
 
-LABS["6.10"] = {
+LABS["4.11"] = {
     "hook": "Every sensor you have used so far, the Trainer read for you. A real engineer can talk to a sensor chip directly. Today your own code finds the chips on the wire and reads them.",
     "goal": "Run an I2C scan to find every chip on the Qwiic bus (0x23, 0x38, 0x42), then read the AIR and LIGHT pods directly with their datasheet commands and check them against the Trainer.",
     "need": ["UNO R4 WiFi and its USB-C cable", "A spare AIR pod (AHT20, Qwiic) and a spare LIGHT pod (BH1750, Qwiic): add-on parts, so the Trainer's own pods stay where they are",
@@ -951,8 +951,8 @@ LABS["6.10"] = {
          "fix": ["A plug will not go in: turn it over; Qwiic plugs fit one way only and click."],
          "check": "Your partner follows the chain from the UNO to the Trainer."},
         {"title": "Scan the bus", "why": "Before you read a chip, prove it is there and learn its address.",
-         "do": ["Plug the UNO's USB-C cable into your computer. Leave the Qwiic chain as you built it."] + UPLOAD[1:] + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson6_10.", "Read the first lines in the Serial Monitor and write each address you see."],
-         "code": CODE["6.10"], "see": "Scanning the Qwiic bus... found 0x23 LIGHT pod, found 0x38 AIR pod, found 0x42 the Trainer, 3 devices found.",
+         "do": ["Plug the UNO's USB-C cable into your computer. Leave the Qwiic chain as you built it."] + UPLOAD[1:] + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson4_11.", "Read the first lines in the Serial Monitor and write each address you see."],
+         "code": CODE["4.11"], "see": "Scanning the Qwiic bus... found 0x23 LIGHT pod, found 0x38 AIR pod, found 0x42 the Trainer, 3 devices found.",
          "fix": ["0 devices found: the first cable is not in the UNO's Qwiic socket, or a plug is not clicked in.",
                  "Only 0x42: the pods are not in the chain; check both pod cables.",
                  "'AgriSenseStudent.h: No such file': add the library once with Sketch > Include Library > Add .ZIP Library > AgriSenseStudent.zip."],
@@ -985,8 +985,8 @@ LABS["6.10"] = {
             "Career Ready Practices: CRP.04, CRP.08."],
 }
 
-LABS["6.11"] = {
-    "hook": "Lesson 0.7 said 'this is how you add a new sensor to a controller'. Today you do the whole job yourself: a sensor that is not in the kit, from its pin labels to calibrated numbers.",
+LABS["4.12"] = {
+    "hook": "Lesson 1.4 said 'this is how you add a new sensor to a controller'. Today you do the whole job yourself: a sensor that is not in the kit, from its pin labels to calibrated numbers.",
     "goal": "Add a capacitive soil moisture sensor to the UNO: read its pinout, wire it, write and upload the code, calibrate it in air and water, check it against the 7-in-1 probe, and make the code catch a loose wire.",
     "need": ["UNO R4 WiFi with Qwiic to STUDENT QWIIC (to compare with the 7-in-1 probe)", "Capacitive soil moisture sensor v1.2 with its 3-wire cable, or 3 female-to-male jumper wires (add-on part)",
              "A cup of water and a paper towel", "Your tray with the 7-in-1 probe in the soil", "A small cup of water for light watering (with your teacher)"],
@@ -1012,8 +1012,8 @@ LABS["6.11"] = {
          "fix": ["The cable's colours are not standard: follow the pin names on the board, not the colours."],
          "check": "Your partner checks all three wires against the card."},
         {"title": "Upload the code", "why": "Read the code first: find where it reads A0, averages, and turns raw numbers into %.",
-         "do": UPLOAD + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson6_11.", "Hold the sensor in the air and write the raw number."],
-         "code": CODE["6.11"], "see": "A header line, then a line every 2 s such as 517,1.2,24.6.",
+         "do": UPLOAD + ["Or open it ready-made: File > Examples > AgriSenseStudent > Lesson4_12.", "Hold the sensor in the air and write the raw number."],
+         "code": CODE["4.12"], "see": "A header line, then a line every 2 s such as 517,1.2,24.6.",
          "fix": ["'unsteady: check the AOUT wire': the AOUT wire is loose or in the wrong socket.",
                  "raw stays at 0 or 1023: AOUT is in GND or 5V by mistake; unplug and check.",
                  "'no probe': the Qwiic cable is not in STUDENT QWIIC, or the 7-in-1 probe is not answering."],
@@ -1042,7 +1042,7 @@ LABS["6.11"] = {
              "My % and probe % 3 minutes after watering", "With the AOUT wire loose"],
     "questions": ["Why does a wetter soil give a lower raw number with this sensor?", "Why can your % and the probe's % differ but still both be useful?",
                   "Name the five questions you answer before adding any new sensor.", "Why does a capacitive sensor last longer in soil than one with two bare metal prongs?"],
-    "challenge": "Fit a line between your % and the probe's % (lesson 5.4) so your sensor reads like the probe, or send your reading to a custom feed with lesson 7.3's code.",
+    "challenge": "Fit a line between your % and the probe's % (lesson 1.9) so your sensor reads like the probe, or, once you have done lesson 5.3, send your reading to a custom feed.",
     "exit": "List the five questions you answer to add any sensor, and your answers for this one.",
     "words": {"Analog signal": "A voltage that can be any value in a range, like a dimmer.", "analogRead()": "An Arduino command that turns 0 to 5 V on a pin into a number from 0 to 1023.",
               "Calibration": "Matching a sensor's raw numbers to known real values.", "Floating input": "A pin with nothing connected: it picks up noise and reads random numbers.",
@@ -1051,10 +1051,10 @@ LABS["6.11"] = {
             "Career Ready Practices: CRP.04, CRP.06, CRP.08."],
 }
 
-GUIDES["6.10"] = {
+GUIDES["4.11"] = {
     "big_idea": "Chips on an I2C bus are found by address and read with commands from their datasheets; libraries only hide those steps.",
     "before": ["One spare AIR pod (Adafruit AHT20 4566, about $4.50), one spare LIGHT pod (Adafruit BH1750 4681, about $4.50) and 2 extra Qwiic cables per team (add-on parts).",
-               "Trainer running trainer_studio with its own pods plugged in. Upload Lesson6_10 once yourself and check the scan shows 0x23, 0x38 and 0x42."],
+               "Trainer running trainer_studio with its own pods plugged in. Upload Lesson4_11 once yourself and check the scan shows 0x23, 0x38 and 0x42."],
     "plan": [(5, "Hook: who reads the sensor?"), (10, "Chain the pods."), (10, "Scan the bus."), (10, "Read the pods and compare."), (10, "Unplug it, exit ticket.")],
     "expect": ["Scan: 0x23, 0x38, 0x42 (3 devices).", "My air °C within about 1 °C of the Trainer's AIR pod; humidity +10 to +30 %RH after breathing; lux under 10 covered, hundreds to thousands with a torch."],
     "answers": ["They would both answer at once and garble the data; the master could not tell them apart.",
@@ -1068,10 +1068,10 @@ GUIDES["6.10"] = {
     "backup": "No spare pods yet: run the scan with only the Trainer (0x42 found) and walk through the AHT20 byte maths on paper with example bytes.",
 }
 
-GUIDES["6.11"] = {
+GUIDES["4.12"] = {
     "big_idea": "Adding any sensor is five questions: what it measures, its power, its signal, its pins and its calibration; then trust it only after comparing and breaking it.",
     "before": ["One capacitive soil moisture sensor v1.2 with its 3-wire cable per team (about $2 to $3 each; add-on part).", "Cups of water and paper towels; trays watered 1 to 2 days before so the soil is mid-moist.",
-               "Upload Lesson6_11 once yourself and note your sensor's dry and wet raw numbers."],
+               "Upload Lesson4_12 once yourself and note your sensor's dry and wet raw numbers."],
     "plan": [(10, "Hook and the five questions."), (10, "Read the pinout."), (10, "Wire it."), (15, "Upload and read the code."), (15, "Calibrate."), (20, "Compare with the probe."), (10, "Break it, exit ticket.")],
     "expect": ["Dry raw about 480 to 560; wet raw about 240 to 300 (varies by sensor).", "After calibrating: air 0 to 3 %, water 97 to 100 %.",
                "Both sensors rise within a minute or two of watering; values differ because one is an index and one is water content."],
@@ -1083,6 +1083,6 @@ GUIDES["6.11"] = {
                 ("raw 0 or 1023", "AOUT wire in GND or 5V."), ("Reading drifts upward in a wet tray", "Water above the max line has wet the electronics: dry it and push in less deeply.")],
     "assess": ["Sensor card correct.", "Calibrated readings near 0 % and 100 %.", "Both sensors respond to watering.", "Explains how the code catches a loose wire."],
     "support": "Give a printed sensor card with the five questions and a wiring card with three coloured wires.",
-    "stretch": "Fit a line to the probe (5.4) or post to a feed (7.3); add a second sensor at another depth.",
+    "stretch": "Fit a line to the probe (1.9) or post to a feed (5.3); add a second sensor at another depth.",
     "backup": "No sensors yet: run the steps with the knob on the Trainer as a stand-in 'sensor' on paper, and calibrate the example numbers from the part card.",
 }

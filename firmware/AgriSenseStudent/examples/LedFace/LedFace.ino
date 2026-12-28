@@ -1,4 +1,4 @@
-// Lesson 1.10, step "Show it on the LED grid": a happy face when the soil is fine, a sad face when it is dry.
+// Lesson 4.8, step "Show it on the LED grid": a happy face when the soil is fine, a sad face when it is dry.
 // Change REFILL_POINT to your tray's refill point (Our tray on the website).
 #include <AgriSenseStudent.h>
 #include "Arduino_LED_Matrix.h"
