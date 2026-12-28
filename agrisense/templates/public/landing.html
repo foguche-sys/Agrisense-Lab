@@ -35,6 +35,16 @@
   </ul>
 </section>
 
+<section id="electrical" class="landsec">
+  <div class="twocol"><h2>Electrical control and sensing</h2>
+  <div><p>A ready unit of <b>{{ electrical|sum(attribute=2) }} class periods</b>, 45 minutes each. Students measure, wire, control and find faults on the Trainer board.</p>
+  <p>It runs on the Starter kit at a safe 12 volts. No wall power wiring. Your school provides the multimeters and the soil bench supplies.</p></div></div>
+  <ol class="eunit">
+    {% for title, code, n, what in electrical %}<li><b>{{ title }}</b><span>{{ what }}</span><small>Lesson {{ code }}</small><small>{{ n }} period{{ '' if n == 1 else 's' }}</small></li>
+    {% endfor %}
+  </ol>
+</section>
+
 <section id="lessons" class="landsec">
   <h2>{{ LESSON_COUNT }} lessons, from the first plug to a farm plan</h2>
   <p class="muted">For agriculture, science and computer science classes. The Starter kit runs every hands-on lesson. The Field add-on is optional: it adds logging in every tray and outdoors. Matched to NGSS, CSTA and the AFNR standards: <a href="{{ url_for('public.standards') }}">see the standards map</a>.</p>

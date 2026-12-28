@@ -15,3 +15,14 @@ def test_every_lesson_is_listed(client, db):
 
 def test_field_map_files_open(client):
     assert client.get("/static/fieldmap.js").status_code == 200 and client.get("/static/fieldmap.css").status_code == 200
+
+
+def test_electrical_unit_is_ten_periods_of_real_lessons(client, db):
+    from agrisense.services.catalog import ELECTRICAL_UNIT
+    h = client.get("/").get_data(as_text=True)
+    assert "Electrical control and sensing" in h and "10 class periods" in h
+    for code, periods, _ in ELECTRICAL_UNIT:
+        x = db.one("SELECT duration FROM lessons WHERE code = ?", code)
+        assert x and x["duration"] == ("45 min" if periods == 1 else f"{periods} × 45 min"), code
+        assert f"Lesson {code}<" in h
+    assert sum(p for _, p, _ in ELECTRICAL_UNIT) == 10
