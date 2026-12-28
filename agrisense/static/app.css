@@ -283,3 +283,4 @@ pre.code { background: #0f1b16; color: #e6f2ec; border-radius: 8px; padding: 12p
 
 .eunit { list-style: none; margin: 22px 0 0; padding: 0; } .eunit li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 84px 76px; gap: 6px 20px; align-items: baseline; padding: 13px 4px; border-top: 1px solid var(--line); } .eunit li:last-child { border-bottom: 1px solid var(--line); } .eunit small { color: var(--muted); font-size: 15px; } .eunit small:last-child { text-align: right; }
 @media (max-width: 760px) { .eunit li { grid-template-columns: minmax(0, 1fr) auto; } .eunit b, .eunit span { grid-column: 1 / -1; } }
+.landsec { scroll-margin-top: 90px; }
