@@ -19,7 +19,10 @@ bp = Blueprint("public", __name__)
 def landing():
     plans = db().q("SELECT * FROM plans ORDER BY COALESCE(price_cents, 99999999)")
     lessons = db().q("SELECT * FROM lessons ORDER BY seq, code")
-    return render_template("public/landing.html", plans=plans, lessons=lessons)
+    by_unit = {}
+    for x in lessons:
+        by_unit.setdefault(x["code"].split(".")[0], []).append(x)
+    return render_template("public/landing.html", plans=plans, by_unit=by_unit)
 
 
 @bp.route("/kits")

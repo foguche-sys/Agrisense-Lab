@@ -14,7 +14,7 @@ PER_STUDENT_STARTER = 13              # Starter + licence, 3 sections x 24 stude
 
 WHY = [   # short benefit tiles near the top of /kits
     ("Hands-on from day one", "Students plug in real sensors, a pump and a fan in the first lesson."),
-    ("Real farm decisions", "They measure the soil, decide when to water, and check if they were right."),
+    ("The whole precision ag loop", "They sense soil, air and light, map zones, predict with AI, act, and check if they were right."),
     ("Works on Chromebooks", "Everything runs in the browser, including coding the student Arduino."),
     ("Ready to teach", f"{N_LESSONS} lessons mapped to NGSS, CSTA and AFNR, with training and PD hours."),
 ]

@@ -1,48 +1,59 @@
-{% extends "base.html" %}{% block title %}Precision agriculture lab for schools{% endblock %}
+{% extends "base.html" %}{% block title %}Precision and digital agriculture lab for schools{% endblock %}
 {% block body %}
-<section class="hero">
+<link rel="stylesheet" href="{{ url_for('static', filename='fieldmap.css') }}">
+<section class="hero land">
   <div>
-    <div class="eyebrow">AgriSense Lab · by AgriSense Hub</div>
-    <h1>Students measure real soil, decide when to water, and check whether they were right.</h1>
-    <p class="lead">A hands-on Trainer board with a real pump, fan and sensors, a student Arduino your class codes from a Chromebook, and a soil bench of five soils. This website ties it together: live readings, step-by-step lessons, an AI Lab, and dashboards students build themselves.</p>
-    <div class="row" style="margin-top:20px">
+    <h1>Teach precision agriculture with a farm on the bench</h1>
+    <p class="lead">Students sense, map, code, predict and act, the way digital farms do. AgriSense Lab is a hands-on kit, {{ LESSON_COUNT }} lessons and a website with live readings, an AI Lab and dashboards that students build themselves.</p>
+    <div class="row" style="margin-top:24px">
       <a class="btn primary" href="{{ url_for('public.pilot') }}">Join the fall 2027 pilot</a>
       <a class="btn" href="{{ url_for('public.kits') }}">See kits &amp; pricing</a>
-      <a class="btn ghost" href="{{ url_for('public.student_code') }}">I'm a student →</a>
+      <a class="btn ghost" href="{{ url_for('public.student_code') }}">I'm a student</a>
     </div>
   </div>
-  <div class="card">
-    <div class="row between"><b>Period 3 · live bench</b><span class="pill ok"><span class="dot"></span>Online</span></div>
-    <div class="grid g3" style="margin-top:14px;gap:10px">
-      {% for l, s, m, dry in [('A','Sandy',8.4,true),('B','Loam',24.1,false),('C','Clay',33.6,false)] %}
-      <div class="card flat" style="padding:12px"><small class="faint">TRAY {{ l }}</small><div><b>{{ s }}</b></div>
-        <div class="stat" style="font-size:26px">{{ m }}<span class="unit">%</span></div>
-        <div class="meter {{ 'dry' if dry }}"><span style="width:{{ (m/45*100)|round }}%"></span></div>
-        <span class="pill {{ 'warn' if dry else 'ok' }}">{{ 'Too dry' if dry else 'OK' }}</span></div>
-      {% endfor %}
-    </div>
-    <p class="muted" style="margin:12px 0 0;font-size:13px">Example only. Your bench shows your own trays.</p>
-  </div>
+  <figure><img src="{{ url_for('static', filename='img/kits/classroom.jpg') }}" width="1200" height="878" alt="Mockup of a classroom: benches with green Trainer panels, a water station, soil trays with sensors, a field node and a laptop with the class dashboard">
+  <figcaption>A mockup of your class, drawn from our own panel designs.</figcaption></figure>
 </section>
 
-<section id="how" class="grid g4" style="margin-top:20px">
-  {% for t, d in [('Build', 'Wire the probe, pump and sensors on the Trainer board. Every plug is keyed, so 12 V only goes where it should.'),
-                  ('Measure', 'The soil probe reads moisture, temperature, EC and pH in seconds, and the readings appear here live.'),
-                  ('Decide', 'The advisor shows each tray\'s refill point for its soil and crop. Teams predict the result, request water, and the teacher approves.'),
-                  ('Check', 'The probe reads the tray after the water soaks in, and the decision log shows prediction against result.')] %}
-  <div class="card"><div class="eyebrow">{{ loop.index }}</div><h3>{{ t }}</h3><p class="muted" style="margin:0">{{ d }}</p></div>
+<section id="precision" class="landsec">
+  <div class="twocol"><h2>One field is never just one field</h2>
+  <div><p><b>Precision agriculture</b> means measuring each part of a field and giving it only what it needs.</p>
+  <p><b>Digital agriculture</b> is the bigger picture: sensors, maps, software, AI and machines that share data.</p></div></div>
+  <div data-fieldmap></div>
+  <p class="muted" style="margin-top:14px">Your students do this themselves: they read the soil, find the zones in the AI Lab and write a plan for each one. Read more from <a href="https://www.nsf.gov/science-matters/advancing-farming-cutting-edge-technologies" target="_blank" rel="noopener">the National Science Foundation</a>.</p>
+</section>
+
+<section id="how" class="landsec">
+  <h2>What students learn to do</h2>
+  <ul class="skills">
+    <li><b>Sense the farm</b><span>Read soil moisture, salt, temperature and pH. Read air, light and water pressure too.</span><small>Lessons 1.2, 3.1, 3.2</small></li>
+    <li><b>Code and connect it</b><span>Program an Arduino from a Chromebook, send readings to the cloud and test when a farm needs long-range radio.</span><small>Lessons 6.1, 7.3, 7.5</small></li>
+    <li><b>Map it</b><span>Color a field map by its readings, draw management zones and open them in real mapping software.</span><small>Lessons 4.3, 5.8</small></li>
+    <li><b>Predict with AI</b><span>Forecast when soil will dry out, train a model to spot a sick leaf and catch a sensor that lies.</span><small>Lessons 2.1, 2.2, 2.3</small></li>
+    <li><b>Act with precision</b><span>Write a plan with a different rate for each zone, run a real pump and automate greenhouse cooling, light and alarms.</span><small>Lessons 4.4, 3.7</small></li>
+    <li><b>Make it pay</b><span>Advise a grower, work out what a sensor pays back and explore careers in precision ag.</span><small>Lessons 5.1, 5.2, 5.5</small></li>
+  </ul>
+</section>
+
+<section id="lessons" class="landsec">
+  <h2>{{ LESSON_COUNT }} lessons, from the first plug to a farm plan</h2>
+  <p class="muted">For agriculture, science and computer science classes. The Starter kit runs every hands-on lesson. The Field add-on is optional: it adds logging in every tray and outdoors. Matched to NGSS, CSTA and the AFNR standards: <a href="{{ url_for('public.standards') }}">see the standards map</a>.</p>
+  {% for n, t, d in [('0','Know your kit','Every part, plug and safety check.'),
+                     ('1','Soil and water','Five soils, salt, sensors and smart irrigation.'),
+                     ('2','AI Lab','Predict, classify, find bad data and group zones.'),
+                     ('3','Greenhouse climate and control','Air, light, motors, alarms and automation.'),
+                     ('4','Weather, maps and variable rate','From a forecast to a plan for each zone.'),
+                     ('5','Business, careers and field maps','Growers, soil tests, payback and GIS files.'),
+                     ('6','Code the farm','Program an Arduino, up to a Farm Monitor capstone.'),
+                     ('7','The connected farm','IoT, cloud feeds, radio range and security.')] %}
+  {% set mine = by_unit.get(n, []) %}
+  <details class="lu"><summary><span class="un">Unit {{ n }}</span><span><b>{{ t }}</b><small>{{ d }}</small></span><span class="ct">{{ mine|length }} lessons</span></summary>
+  <div class="table-wrap"><table class="t">
+    <tr><th>#</th><th>Lesson</th><th>Uses</th><th>Time</th><th>Standards</th></tr>
+    {% for l in mine %}<tr><td class="mono">{{ l.code }}</td><td><b>{{ l.title }}</b><br><small>{{ l.summary }}</small>{% if KIT_NOTE.get(l.code) %}<br><small class="muted">{{ KIT_NOTE[l.code] }}</small>{% endif %}</td>
+      <td><span class="pill">{{ EQUIPMENT.get(l.equipment, l.equipment) }}</span></td><td>{{ l.duration }}</td><td><small class="mono">{{ l.standards }}</small></td></tr>{% endfor %}
+  </table></div></details>
   {% endfor %}
-</section>
-
-<section id="lessons" style="margin-top:40px">
-  <h2>{{ LESSON_COUNT }} lessons</h2>
-  <p class="muted">Unit 0 (Know Your Kit) teaches every part and connection of the kit first. Lab 1 (soil and water) and Lab 3 (greenhouse climate and control) run on the Starter kit. Lab 2 is the AI Lab. Lab 4 brings it together: weather, simulation, maps and variable-rate watering. The Field add-on is optional: it adds logging in every tray and outdoors.
-  Aligned to NGSS, CSTA and the AFNR Power, Structural &amp; Technical Systems pathway: <a href="{{ url_for('public.standards') }}">see the standards map</a>.</p>
-  <div class="card table-wrap"><table class="t">
-    <tr><th>#</th><th>Lesson</th><th>Uses</th><th>Kit</th><th>Time</th><th>Standards</th></tr>
-    {% for l in lessons %}<tr><td class="mono">{{ l.code }}</td><td><b>{{ l.title }}</b><br><small>{{ l.summary }}</small></td>
-      <td><span class="pill">{{ EQUIPMENT.get(l.equipment, l.equipment) }}</span></td><td><span class="pill ok">Starter</span>{% if KIT_NOTE.get(l.code) %}<br><small class="muted">{{ KIT_NOTE[l.code] }}</small>{% endif %}</td><td>{{ l.duration }}</td><td><small class="mono">{{ l.standards }}</small></td></tr>{% endfor %}
-  </table></div>
 </section>
 
 <section id="plans" style="margin-top:40px">
@@ -60,3 +71,4 @@
   <p class="muted" style="margin-top:12px">Website licences. Hardware kits (Starter, Field add-on) are on <a href="{{ url_for('public.kits') }}">Kits and pricing</a>. Schools pay by purchase order.</p>
 </section>
 {% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='fieldmap.js') }}"></script>{% endblock %}
