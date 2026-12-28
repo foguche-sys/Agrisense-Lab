@@ -246,3 +246,12 @@ document.addEventListener("click", (e) => {
   const code = b.closest(".code-wrap").querySelector("pre code").innerText;
   navigator.clipboard.writeText(code).then(() => { const t = b.textContent; b.textContent = "Copied"; setTimeout(() => (b.textContent = t), 1500); });
 });
+
+// A link to a folded unit (for example /#electrical) opens it
+(function () {
+  var show = function () {
+    var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); }
+  };
+  window.addEventListener("hashchange", show); show();
+})();

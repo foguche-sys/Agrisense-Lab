@@ -145,18 +145,9 @@ from .lesson_extras import EXTRA_STEPS as _XS  # noqa: E402  extra hands-on step
 LESSONS = [(c, t, k, sm, d, e, st, list(p) + [x["title"] for x in _XS.get(c, []) if x["title"] not in p])
            for c, t, k, sm, d, e, st, p in LESSONS]
 
-# "Electrical control and sensing": a ready 10-period unit on the front page, built from lessons above (nothing is renumbered).
-ELECTRICAL_UNIT = [  # lesson, 45-minute periods, what students do
-    ("0.2", 1, "Power the board in the right order and measure 3.3, 5 and 12 volts."),
-    ("0.3", 1, "Follow a signal from a knob to the website, and a command back to the fan."),
-    ("0.4", 1, "Connect each sensor and prove that it works."),
-    ("0.5", 1, "Control a fan, a motor and a light through relays and drivers."),
-    ("0.7", 1, "Wire a sensor, break the link and fix it."),
-    ("0.8", 1, "Use volts, ohms and continuity to find a planted fault."),
-    ("5.4", 1, "Check a sensor against known points and correct a reading."),
-    ("3.6", 1, "Use pressure to tell a healthy line from a blocked or leaking one."),
-    ("3.7", 2, "Let sensors run the pump, fan, light and alarms, then test every rule."),
-]
+# Unit 8 on the front page, "Electrical control and sensing": lessons shared with Units 0, 3 and 5, in teaching order,
+# with their 45-minute periods. Lesson codes stay the same.
+ELECTRICAL_UNIT = [("0.2", 1), ("0.3", 1), ("0.4", 1), ("0.5", 1), ("0.7", 1), ("0.8", 1), ("5.4", 1), ("3.6", 1), ("3.7", 2)]
 
 KIT_NOTE = {  # what the optional Field add-on changes; every lesson runs on the Starter kit (or the Virtual plan, in simulation)
     "1.7": "Field add-on: logs every tray, so loam joins the comparison",

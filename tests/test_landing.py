@@ -9,8 +9,9 @@ def test_landing_tells_the_whole_story(client):
 
 def test_every_lesson_is_listed(client, db):
     h = client.get("/").get_data(as_text=True)
+    from agrisense.services.catalog import ELECTRICAL_UNIT
     n = db.one("SELECT COUNT(*) AS n FROM lessons")["n"]
-    assert h.count('<td class="mono">') == n
+    assert h.count('<td class="mono">') == n + len(ELECTRICAL_UNIT)          # Unit 8 lists shared lessons a second time
 
 
 def test_field_map_files_open(client):
@@ -20,9 +21,10 @@ def test_field_map_files_open(client):
 def test_electrical_unit_is_ten_periods_of_real_lessons(client, db):
     from agrisense.services.catalog import ELECTRICAL_UNIT
     h = client.get("/").get_data(as_text=True)
-    assert "Electrical control and sensing" in h and "10 class periods" in h
-    for code, periods, _ in ELECTRICAL_UNIT:
+    unit = h.split('id="electrical"')[1].split("</details>")[0]
+    assert "Unit 8" in unit and "Electrical control and sensing" in unit and "10 periods" in unit and "9 lessons" in unit
+    for code, periods in ELECTRICAL_UNIT:
         x = db.one("SELECT duration FROM lessons WHERE code = ?", code)
         assert x and x["duration"] == ("45 min" if periods == 1 else f"{periods} × 45 min"), code
-        assert f"Lesson {code}<" in h
-    assert sum(p for _, p, _ in ELECTRICAL_UNIT) == 10
+        assert f'<td class="mono">{code}</td>' in unit
+    assert sum(p for _, p in ELECTRICAL_UNIT) == 10

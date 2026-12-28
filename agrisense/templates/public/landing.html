@@ -35,16 +35,6 @@
   </ul>
 </section>
 
-<section id="electrical" class="landsec">
-  <div class="twocol"><h2>Electrical control and sensing</h2>
-  <div><p>A ready unit of <b>{{ electrical|sum(attribute=2) }} class periods</b>, 45 minutes each. Students measure, wire, control and find faults on the Trainer board.</p>
-  <p>It runs on the Starter kit at a safe 12 volts. No wall power wiring. Your school provides the multimeters and the soil bench supplies.</p></div></div>
-  <ol class="eunit">
-    {% for title, code, n, what in electrical %}<li><b>{{ title }}</b><span>{{ what }}</span><small>Lesson {{ code }}</small><small>{{ n }} period{{ '' if n == 1 else 's' }}</small></li>
-    {% endfor %}
-  </ol>
-</section>
-
 <section id="lessons" class="landsec">
   <h2>{{ LESSON_COUNT }} lessons, from the first plug to a farm plan</h2>
   <p class="muted">For agriculture, science and computer science classes. The Starter kit runs every hands-on lesson. The Field add-on is optional: it adds logging in every tray and outdoors. Matched to NGSS, CSTA and the AFNR standards: <a href="{{ url_for('public.standards') }}">see the standards map</a>.</p>
@@ -55,9 +45,11 @@
                      ('4','Weather, maps and variable rate','From a forecast to a plan for each zone.'),
                      ('5','Business, careers and field maps','Growers, soil tests, payback and GIS files.'),
                      ('6','Code the farm','Program an Arduino, up to a Farm Monitor capstone.'),
-                     ('7','The connected farm','IoT, cloud feeds, radio range and security.')] %}
-  {% set mine = by_unit.get(n, []) %}
-  <details class="lu"><summary><span class="un">Unit {{ n }}</span><span><b>{{ t }}</b><small>{{ d }}</small></span><span class="ct">{{ mine|length }} lessons</span></summary>
+                     ('7','The connected farm','IoT, cloud feeds, radio range and security.'),
+                     ('8','Electrical control and sensing','Meter, wire, control, calibrate and find faults. Ready for ' ~ periods ~ ' class periods.')] %}
+  {% set mine = electrical if n == '8' else by_unit.get(n, []) %}
+  <details class="lu"{% if n == '8' %} id="electrical"{% endif %}><summary><span class="un">Unit {{ n }}</span><span><b>{{ t }}</b><small>{{ d }}</small></span><span class="ct">{{ mine|length }} lessons</span></summary>
+  {% if n == '8' %}<p class="muted">Teach these in this order: {{ periods }} periods of 45 minutes on the Starter kit, at a safe 12 volts with no wall power wiring. Your school provides the multimeters and the soil bench supplies. These lessons are shared with Units 0, 3 and 5, so they keep their numbers.</p>{% endif %}
   <div class="table-wrap"><table class="t">
     <tr><th>#</th><th>Lesson</th><th>Uses</th><th>Time</th><th>Standards</th></tr>
     {% for l in mine %}<tr><td class="mono">{{ l.code }}</td><td><b>{{ l.title }}</b><br><small>{{ l.summary }}</small>{% if KIT_NOTE.get(l.code) %}<br><small class="muted">{{ KIT_NOTE[l.code] }}</small>{% endif %}</td>
