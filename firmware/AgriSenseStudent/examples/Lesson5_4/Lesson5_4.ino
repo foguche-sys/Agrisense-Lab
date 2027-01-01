@@ -5,7 +5,7 @@
 #include <AgriSenseStudent.h>
 #include "secrets.h"
 
-const char HOST[] = "agrisense-lab.onrender.com";
+const char HOST[] = "lab.agrisensehub.com";
 WiFiSSLClient tls;
 HttpClient http(tls, HOST, 443);
 AgriSenseStudent trainer;

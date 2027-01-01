@@ -7,7 +7,7 @@ UNO R4 WiFi code uses WiFiS3 (built in) and ArduinoHttpClient (Library Manager).
 """
 from .lab_unit6 import UPLOAD
 
-SITE = "agrisense-lab.onrender.com"
+SITE = "lab.agrisensehub.com"
 SECRETS = '''// secrets.h  (a second tab in your sketch: the arrow menu > New Tab > secrets.h)
 // Never share this file or paste it in chat. Your teacher can revoke the key if it leaks.
 #define WIFI_SSID "school-wifi-name"
@@ -25,7 +25,7 @@ CODE["5.3"] = r'''// Lesson 5.3 Send your own data to the cloud: the UNO R4 work
 #include <math.h>
 #include "secrets.h"
 
-const char HOST[] = "agrisense-lab.onrender.com";
+const char HOST[] = "lab.agrisensehub.com";
 const char FEED[] = "vpd";                    // the feed's short name
 const unsigned long EVERY_MS = 60000;         // one value a minute
 
@@ -89,7 +89,7 @@ CODE["5.4"] = r'''// Lesson 5.4 Control from the cloud: the UNO reads a set poin
 #include <AgriSenseStudent.h>
 #include "secrets.h"
 
-const char HOST[] = "agrisense-lab.onrender.com";
+const char HOST[] = "lab.agrisensehub.com";
 WiFiSSLClient tls;
 HttpClient http(tls, HOST, 443);
 AgriSenseStudent trainer;

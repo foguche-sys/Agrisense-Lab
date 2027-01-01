@@ -7,7 +7,7 @@
 #include <math.h>
 #include "secrets.h"
 
-const char HOST[] = "agrisense-lab.onrender.com";
+const char HOST[] = "lab.agrisensehub.com";
 const char FEED[] = "vpd";                    // the feed's short name
 const unsigned long EVERY_MS = 60000;         // one value a minute
 

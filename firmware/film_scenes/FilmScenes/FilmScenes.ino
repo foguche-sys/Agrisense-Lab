@@ -16,7 +16,7 @@
 #include "Arduino_LED_Matrix.h"
 #include "secrets.h"
 
-const char HOST[] = "agrisense-lab.onrender.com";
+const char HOST[] = "lab.agrisensehub.com";
 const char FEED[] = "film-test";             // make it first: Field Studio > Feeds > New feed > "film-test"
 
 WiFiSSLClient tls;
